@@ -3,6 +3,7 @@ name = "evocfd"
 version = "0.1.0rc2+minimal.1"
 description = "EvoCFD command-line runtime with deterministic OpenFOAM verification and skills"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7,<3", "pyyaml>=6,<7"]
 

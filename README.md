@@ -21,8 +21,8 @@ For a complete case or a new requirement and mesh, follow [Run a case](docs/RUN_
 
 The [verification and skills guide](docs/VERIFICATION_AND_SKILLS.md) shows how to run a static check, read its findings, and trace a known skill from a run to its definition and tool constraints. The original skill entry hashes and source identifiers are in [skill_provenance.json](docs/skill_provenance.json).
 
-The manuscript evidence includes 73 benchmark cases, run-level indexes, redacted execution records, and offline reproduction of the main statistical results. Its separate record is `[PUBLIC_DATA_RECORD_URL_OR_DOI]`. Start at `evidence-core/REVIEWER_GUIDE.md` for worked examples that follow official runs through traces or stderr and solver logs. The dataset describes the historical configuration and skill coverage for each batch. This runnable snapshot was assembled later from rc2.
+The manuscript evidence includes 73 benchmark cases, run-level indexes, redacted execution records, and offline reproduction of the main statistical results. Its separate record is [the paired release](https://github.com/Noname-Ori/EvoCFD/releases/tag/review-20261204-public). Start at `evidence-core/REVIEWER_GUIDE.md` for worked examples that follow official runs through traces or stderr and solver logs. The dataset describes the historical configuration and skill coverage for each batch. This runnable snapshot was assembled later from rc2.
 
-The paired source release is identified by `[PUBLIC_CODE_RELEASE_URL]` in the archive metadata and the manuscript. Both links are placeholders in this candidate.
+The paired source release is identified by [the paired release](https://github.com/Noname-Ori/EvoCFD/releases/tag/review-20261204-public) in the archive metadata and the manuscript. The source and evidence are paired by the release tag.
 
-See [license status](LICENSE_PENDING.md). The author license is pending for this candidate.
+The source code is licensed under the [MIT License](LICENSE). Author-generated evidence data use [CC BY 4.0](DATA_LICENSE.md); third-party terms remain separate. See the [manuscript run-selection audit](docs/MANUSCRIPT_RUN_SELECTION.md).
