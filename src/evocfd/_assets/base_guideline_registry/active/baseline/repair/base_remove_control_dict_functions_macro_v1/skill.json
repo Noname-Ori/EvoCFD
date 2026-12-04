@@ -1,0 +1,173 @@
+{
+  "skill_id": "base_remove_control_dict_functions_macro_v1",
+  "skill_type": "repair",
+  "intent": "Disable optional `system/controlDict/functions` post-processing when it crashes or obscures main solver validation.",
+  "retrieval_keys": {
+    "error_types": [
+      "post_end_process_abort",
+      "function_object_sampled_object_missing"
+    ],
+    "files": [
+      "system/controlDict"
+    ],
+    "target_entries": [
+      "functions"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [
+      "functionObject",
+      "post-processing",
+      "postProcessing",
+      "malloc_consolidate",
+      "double free",
+      "corrupted size",
+      "regionSizeDistribution",
+      "fieldAverage"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_macro",
+      "structural_dictionary_repair",
+      "optional_post_processing",
+      "smoke_run"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [],
+    "required_tools": [
+      "inspect_control_dict_functions",
+      "remove_control_dict_functions",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_control_dict_functions",
+      "remove_control_dict_functions",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not apply when post-processing outputs are an explicit required deliverable.",
+      "Do not delete postProcessing directories or function include files.",
+      "Do not change physical fields, fvSchemes, fvSolution, mesh files, or solver controls."
+    ],
+    "apply_when": [
+      "The current objective is main solver execution, smoke validation, or regression testing rather than post-processing output.",
+      "The solver reaches End and then aborts during functionObject execution or process teardown.",
+      "A functionObject failure blocks validation and the functionObjects are optional post-processing."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "medium",
+      "generalization_basis": [
+        "openfoam_case_structure",
+        "optional_function_object_semantics"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/controlDict"
+        ],
+        "target_entries": [
+          "functions"
+        ],
+        "physics_tags": [],
+        "error_types": [],
+        "log_patterns": [
+          "functionObject",
+          "post-processing",
+          "postProcessing",
+          "malloc_consolidate",
+          "regionSizeDistribution"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [
+          "post_processing_required"
+        ],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "remove_optional_controlDict_functions",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "remove_optional_controlDict_functions",
+      "summary": "Remove the optional controlDict functions block so main solver validation is not coupled to post-processing functionObjects.",
+      "primary_target_entry": "functions"
+    },
+    "required_evidence": [
+      "system/controlDict contains a functions block",
+      "post-processing is not required for the current experiment",
+      "runtime or static evidence points at functionObjects, sampled objects, or post-End teardown abort"
+    ],
+    "anti_conditions": [
+      "The user explicitly asks to preserve post-processing outputs.",
+      "The functionObject creates data needed by the solver itself rather than after-run analysis."
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not apply when post-processing outputs are an explicit required deliverable.",
+    "Do not delete postProcessing directories or function include files.",
+    "Do not change physical fields, fvSchemes, fvSolution, mesh files, or solver controls."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "inspect-functions",
+      "tool_name": "inspect_control_dict_functions",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "remove-functions",
+      "tool_name": "remove_control_dict_functions",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "inspect_control_dict_functions records the pre-removal functionObjects",
+    "remove_control_dict_functions removes only system/controlDict/functions or selected direct functionObjects",
+    "validate_case_static succeeds or reports an independent non-post-processing finding",
+    "the next solver run no longer executes the removed functionObjects"
+  ],
+  "history": []
+}

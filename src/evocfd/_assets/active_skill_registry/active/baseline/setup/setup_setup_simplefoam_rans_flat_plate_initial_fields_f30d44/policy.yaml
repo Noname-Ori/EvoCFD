@@ -1,0 +1,164 @@
+skill_mode: guidance
+apply_when:
+- A reference case with initial field values is available (e.g., simpleCar)
+- Mesh is present in constant/polyMesh
+- User has provided boundary requirements for inlet, outlet, plate, top, front, back
+- system/controlDict exists with application simpleFoam
+- constant/transportProperties and constant/turbulenceProperties are present
+- constant/polyMesh contains a valid boundary file with at least one patch of type
+  wall, one of type patch (inlet), one of type patch (outlet), and two of type empty
+- The case is a simpleFoam incompressible steady RAS case with a mesh present in constant/polyMesh.
+- The user has provided boundary requirements (patch types) or the mesh patches have
+  recognizable names.
+- The 0/ directory exists but field files may be missing or incorrect.
+- User has provided boundary condition requirements for each patch (type and value)
+- Solver is simpleFoam
+- Case is incompressible RANS turbulent steady
+- Field files (0/U, 0/p, 0/k, 0/epsilon, 0/nut) exist and are valid OpenFOAM field
+  files.
+- Mesh boundary is accessible at constant/polyMesh/boundary.
+- Case was constructed from a reference case with different patch names.
+- Mesh boundary has patches named or typed as inlet, outlet, wall, empty.
+- The working directory is a valid OpenFOAM case with system/controlDict, system/fvSchemes,
+  system/fvSolution, constant/transportProperties, constant/turbulenceProperties,
+  and constant/polyMesh.
+- A valid mesh exists in constant/polyMesh
+- A reference simpleFoam RANS case is available with initial field files (0.orig/U,
+  0.orig/p, 0.orig/k, 0.orig/epsilon, 0.orig/nut) or equivalent
+- The user has provided or confirmed the boundary requirements (patch types) for the
+  new mesh
+- Reference case field files (U, p, k, epsilon, nut, etc.) are present in the 0/ directory
+  (e.g., copied from 0.orig or a reference case).
+- The mesh boundary patches are known (via inspect_mesh_boundary).
+- system/controlDict exists and application is simpleFoam
+- mesh at constant/polyMesh is valid
+- 0/ directory may contain placeholder or missing field files
+- The case contains a mesh in constant/polyMesh.
+- Initial field files 0/U, 0/p, 0/k, 0/epsilon, 0/nut (or others) have been written.
+- The user has provided boundary requirements (patch roles and types).
+- Mesh boundary must be inspected (inspect_mesh_boundary) to identify patch names
+  and types.
+- 'Patch roles must be inferred (infer_patch_roles) or manually decided: wall, empty,
+  inlet, outlet, etc.'
+- The nut field file must exist or be about to be created.
+- Mesh must be present and readable at constant/polyMesh.
+- User must specify boundary requirements for each logical patch (inlet, outlet, top/bottom
+  walls, cyclicAMI pair).
+- Case must be set up with system files (controlDict, fvSchemes, fvSolution) already
+  present.
+- Case is being set up from a reference case.
+- Mesh is present and has been inspected via inspect_mesh_boundary.
+- The fvOptions file exists and contains blocks that may reference cellZones.
+avoid_when:
+- Do not modify mesh files
+- Do not overwrite existing field files unless necessary
+- case requires compressible or multiphase physics
+- mesh is not 2D with empty front/back
+- user has specified exact field values that conflict with reference values
+- Do not hardcode physical values (velocity, pressure, turbulence) without user confirmation;
+  when no user values are given, use sensible defaults but clearly warn that they
+  must be verified
+- Do not overwrite existing field files without creating a backup
+- field files already complete and validated
+- mesh has cyclic or moving mesh patches
+- Do not change physical constant files (transportProperties, turbulenceProperties)
+  unless explicitly required.
+- Do not edit mesh files.
+- Do not hardcode user-specific values like inlet velocity, turbulence quantities,
+  or viscosity without evidence from user intent or reference.
+- Do not overwrite existing 0/ field files if they already match the mesh and user
+  requirements without confirmation.
+- existing 0/ field files already match the mesh and user requirements
+- the case is not incompressible or not steady RAS
+- the case uses a different solver (e.g., pimpleFoam, reactingFoam)
+- the mesh patches are unknown or the user intent is unclear
+- Do not edit constant/polyMesh files
+- Do not hardcode internalField values without evidence from user or reference
+- Do not write field files with patches that do not exist in mesh unless they will
+  be removed by reconciliation
+- mesh is missing
+- solver is not simpleFoam or field files are already fully reconciled
+- user provides no boundary role information
+- Do not manually edit field files before running reconcile_boundary_fields.
+- Do not skip static validation after reconciliation.
+- mesh_boundary_exactly_matches_field_boundary
+- Do not overwrite mesh files.
+- Do not remove function objects that are explicitly required by the user.
+- Do not set boundary condition values without confirming with user if not specified.
+- mesh has cyclic or symmetry patches that require special handling
+- Do not hardcode specific internal field values (e.g., U=10, k=0.375, epsilon=0.125)
+  without user confirmation
+- Do not modify the mesh files (constant/polyMesh/*)
+- the reference case has identical patch names and the user confirms no changes
+- the user has already provided explicit field file contents
+- Do not attempt to create new field files from scratch with create_field_file for
+  boundary reconciliation when reference fields are already available.
+- Do not manually edit boundaryField patches if reconcile_boundary_fields can handle
+  the mismatch.
+- mesh patches exactly match the reference case patches
+- Do not delete existing field files without backing up
+- Do not edit protected mesh files (constant/polyMesh/*)
+- Do not hardcode physical values (velocity, turbulent kinetic energy, omega, nut)
+  - use the user's provided Reynolds number and turbulence parameters, or mark them
+  as placeholders
+- Do not write field files before confirming the mesh patch names with inspect_mesh_boundary
+- boundaryField types already exist and exactly match the expected pattern
+- mesh patch names differ from wing, inlet, outlet, front, back
+- physics includes compressible, multiphase, or transient
+- solver is not simpleFoam
+- Do not apply symmetry type to a mesh patch of type patch; use zeroGradient or slip
+  conditions instead.
+- Do not blindly overwrite field files without checking the mesh boundary.
+- Do not edit the mesh files (constant/polyMesh/*).
+- the mesh boundary exactly matches the field boundaryField entries and no type mismatches
+  are present
+- Do not assume patch names without inspecting the mesh boundary.
+- Do not change the type of a patch without confirming its role (e.g., empty patches
+  must remain empty).
+- Do not remove value entries from calculated patches.
+- all patches are already correctly defined with value entries
+- nut field is not present
+- turbulence model does not require nut (e.g., laminar)
+- Do not add solver-specific features (e.g., relaxation factors) unless required by
+  the user.
+- Do not apply turbulence or wall function boundary conditions for a laminar simulation.
+- Do not modify protected mesh files (constant/polyMesh/*).
+- Do not overwrite existing field files without first inspecting content.
+- mesh does not contain cyclicAMI boundaries
+- simulationType is not laminar
+- user boundary requirements are incomplete or ambiguous
+- Do not modify blocks that reference cellZones present in the mesh.
+- Do not remove fvOptions blocks that do not reference a cellZone.
+- Do not remove the entire fvOptions file unless empty after removal.
+- the mesh contains the cellZone referenced by the fvOptions block
+- user requests to keep the fvOptions block even if the cellZone is missing
+required_error_types:
+- setup_openfoam_case
+- boundary_field_inconsistent
+- boundary_patch_type_mismatch
+- boundary_patch_value_missing
+required_tools:
+- infer_patch_roles
+- inspect_mesh_boundary
+- create_field_file
+- reconcile_boundary_fields
+- write_openfoam_file
+- validate_case_static
+allowed_tools:
+- infer_patch_roles
+- inspect_case
+- inspect_mesh_boundary
+- reconcile_boundary_fields
+- validate_case_static
+- write_openfoam_file
+- create_field_file
+- patch_boundary_field
+- read_openfoam_file
+- patch_dictionary_entry
+- remove_dictionary_block
+- validate_openfoam_file_content
+- inspect_openfoam_dict
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+automatic_adoption: disabled_until_review

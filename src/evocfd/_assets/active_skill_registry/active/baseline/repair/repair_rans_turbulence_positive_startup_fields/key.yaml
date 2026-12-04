@@ -1,0 +1,61 @@
+skill_id: repair_rans_turbulence_positive_startup_fields
+skill_type: repair
+retrieval:
+  error_types:
+  - turbulence_initial_field_nonpositive
+  - solver_numerical_instability
+  - floating_point_exception
+  log_patterns:
+  - bounding k
+  - bounding epsilon
+  - bounding omega
+  - bounding nuTilda
+  - Foam::divide
+  - Floating point exception
+  affected_files:
+  - 0/k
+  - 0/epsilon
+  - 0/omega
+  - 0/nuTilda
+  - 0/nut
+  - constant/turbulenceProperties
+  target_entries:
+  - internalField
+  - boundaryField
+  - RASModel
+  fields:
+  - k
+  - epsilon
+  - omega
+  - nuTilda
+  - nut
+  solvers:
+  - simpleFoam
+  - rhoSimpleFoam
+  - pimpleFoam
+  - rhoPimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - rans
+  - ras
+  - turbulent
+  - external_aero
+  - wall_bounded
+  - compressible
+  mesh_conditions: []
+  task_tags:
+  - repair
+  - rans
+  - turbulence_startup
+  - positive_startup_fields
+  - floating_point_exception
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

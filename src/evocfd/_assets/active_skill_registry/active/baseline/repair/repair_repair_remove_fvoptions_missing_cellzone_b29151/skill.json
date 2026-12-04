@@ -1,0 +1,118 @@
+{
+  "skill_id": "repair_repair_remove_fvoptions_missing_cellzone_b29151",
+  "skill_type": "repair",
+  "intent": "Resolve the fatal static validation error \"fvOptions block references missing cellZone\" by removing the entire fvOptions file when the referenced cellZone does not exist in the mesh and the fvOptions file contains only the problematic block(s).",
+  "retrieval_keys": {
+    "error_types": [
+      "fvoptions_missing_cell_zone"
+    ],
+    "files": [
+      "system/fvOptions"
+    ],
+    "target_entries": [
+      "porosity1"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [
+      "fvOptions block porosity1 references missing cellZone: porousZone"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "cellZone"
+    ],
+    "physics_tags": [],
+    "mesh_conditions": [
+      "no cellZones"
+    ],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "fvoptions_missing_cell_zone"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "validate_case_static",
+      "write_openfoam_file"
+    ],
+    "allowed_tools": [
+      "inspect_mesh_boundary",
+      "read_openfoam_file",
+      "validate_case_static",
+      "write_openfoam_file",
+      "analyze_solver_log",
+      "run_openfoam_solver"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not delete the file if the user intends to use fvOptions",
+      "Do not remove fvOptions if it contains other required blocks",
+      "fvOptions contains other functional blocks not related to missing cellZones",
+      "user explicitly needs fvOptions for physics",
+      "do not edit protected mesh files",
+      "do not apply without matching current failure evidence"
+    ],
+    "apply_when": [
+      "The static validation error is fvoptions_missing_cell_zone",
+      "The mesh has no cellZones (verify with inspect_mesh_boundary or inspect_openfoam_dict)",
+      "The fvOptions file contains only the block(s) that reference the missing cellZone and no other blocks"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "remove_fvoptions_missing_cellzone",
+      "summary": "When fvOptions references a cellZone that is missing from the mesh and the file contains only the problematic block(s), remove the entire fvOptions file to pass static validation and enable solver execution.",
+      "target_entries": [
+        "porosity1"
+      ],
+      "fields": [],
+      "solvers": [],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [
+        "cellZone"
+      ],
+      "error_types": [
+        "fvoptions_missing_cell_zone"
+      ],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not delete the file if the user intends to use fvOptions",
+    "Do not remove fvOptions if it contains other required blocks",
+    "fvOptions contains other functional blocks not related to missing cellZones",
+    "user explicitly needs fvOptions for physics",
+    "do not edit protected mesh files",
+    "do not apply without matching current failure evidence"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "After removal, run validate_case_static",
+    "Ensure no more fvOptions-related errors",
+    "If solver is run, confirm it starts without fvOptions errors",
+    "apply generated MCP repair actions",
+    "validate_case_static returns success",
+    "run_openfoam_solver returns success when execution is available"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 0.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

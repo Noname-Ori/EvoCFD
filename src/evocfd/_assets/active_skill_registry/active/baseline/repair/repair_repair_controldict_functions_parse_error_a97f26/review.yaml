@@ -1,0 +1,100 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment shows a successful repair of a dictionary parse error
+      in system/controlDict by patching the functions block to empty. This is reusable
+      as a guidance skill for similar parse errors in the functions block.
+    segment_id: tmr-workflow-2dcj-004:repair:1
+merged_candidates:
+- proposal_id: proposal-repair_repair_controldict_functions_parse_error_stray_b_7c670e-8a902956
+  candidate_skill_id: repair_repair_controldict_functions_parse_error_stray_b_7c670e
+  similarity: 1.0
+  source_trace_ids:
+  - tmr-workflow-2dml-004
+  created_at: '2026-06-20T15:29:53.652646+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_controldict_functions_parse_error_remove__042724-23aabea6
+  candidate_skill_id: repair_repair_controldict_functions_parse_error_remove__042724
+  similarity: 1.0
+  source_trace_ids:
+  - tmr-workflow-2dzp-005
+  created_at: '2026-06-20T16:07:46.537783+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_controldict_functions_parse_error_69cc7a-f9935953
+  candidate_skill_id: repair_repair_controldict_functions_parse_error_69cc7a
+  similarity: 1.0
+  source_trace_ids:
+  - tmr-workflow-2dcj-005
+  created_at: '2026-06-20T16:20:34.102691+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_clear_controldict_functions_stray_brace_0d35e1-385e9642
+  candidate_skill_id: repair_repair_clear_controldict_functions_stray_brace_0d35e1
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260621-batch005-fallback-probe
+  created_at: '2026-06-21T12:54:30.909327+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_controldict_functions_stray_brace_648790-92c51371
+  candidate_skill_id: repair_repair_controldict_functions_stray_brace_648790
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-2dzp-20260621-batch006-expanded-fallback
+  created_at: '2026-06-21T13:36:22.568917+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_dictionary_parse_error_284f40-1dff9deb
+  candidate_skill_id: repair_dictionary_parse_error_284f40
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-2danw-20260622-batch014-regression
+  created_at: '2026-06-21T16:16:13.105388+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_controldict_functions_parse_error_a97f26
+    candidate_skill_id: repair_dictionary_parse_error_284f40
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_dictionary_parse_error_ba00a5-6e668972
+  candidate_skill_id: repair_dictionary_parse_error_ba00a5
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-2dwmh-20260622-batch014-regression
+  created_at: '2026-06-21T16:24:30.900051+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_controldict_functions_parse_error_a97f26
+    candidate_skill_id: repair_dictionary_parse_error_ba00a5
+    similarity: 0.8333333333333334
+    threshold: 0.62
+maintenance:
+  latest_mcp_audit:
+    action: mcp_audit_repair
+    actions:
+    - cleared_guidance_tool_plan_templates
+    created_at: '2026-06-24T03:31:38.822978+00:00'
+    diagnostics:
+    - skill_id: repair_repair_controldict_functions_parse_error_a97f26
+      severity: error
+      issue_type: tool_plan_missing_required_argument
+      message: 'patch_dictionary_block action is missing required argument(s): relative_path,
+        block_name, block_body'
+      evidence:
+        tool_name: patch_dictionary_block
+        missing:
+        - relative_path
+        - block_name
+        - block_body

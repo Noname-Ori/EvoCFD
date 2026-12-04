@@ -1,0 +1,21 @@
+skill_mode: guidance
+apply_when: []
+avoid_when:
+- do not edit protected mesh files
+- do not override explicit user boundary requirements
+required_error_types: []
+required_tools:
+- infer_patch_roles
+- inspect_case
+- reconcile_boundary_fields
+- validate_case_static
+allowed_tools:
+- infer_patch_roles
+- inspect_case
+- inspect_openfoam_dict
+- read_openfoam_file
+- reconcile_boundary_fields
+- validate_case_static
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

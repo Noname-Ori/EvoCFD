@@ -1,0 +1,18 @@
+allowed_tools:
+- infer_patch_roles
+- inspect_mesh_boundary
+- read_openfoam_file
+- reconcile_boundary_fields
+- validate_case_static
+- write_openfoam_file
+- create_field_file
+- inspect_openfoam_dict
+- patch_dictionary_block
+- remove_dictionary_block
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

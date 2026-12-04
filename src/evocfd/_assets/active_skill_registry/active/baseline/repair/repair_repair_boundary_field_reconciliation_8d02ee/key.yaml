@@ -1,0 +1,41 @@
+skill_id: repair_repair_boundary_field_reconciliation_8d02ee
+skill_type: repair
+retrieval:
+  error_types:
+  - boundary_field_inconsistent
+  - missing_boundary_field
+  log_patterns:
+  - 'field contains patches not present in mesh: cyclicAMI'
+  - 'field file has no parseable boundaryField: 0/cellToRegion'
+  - 'field is missing mesh patches: solid1_b_bottom, solid1_b_frontAndBack, solid1_bottom,
+    solid1_frontAndBack, solid2_b_frontAndBack, solid2_b_top, solid2_frontAndBack,
+    solid2_top'
+  - missing mesh patches
+  affected_files:
+  - 0/T
+  - 0/cellToRegion
+  target_entries:
+  - boundaryField
+  fields:
+  - T
+  - cellToRegion
+  solvers:
+  - laplacianFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - cyclicAMI
+  - empty
+  - patch
+  - wall
+  physics_tags:
+  - conduction
+  - cyclicAMI
+  - multi_region
+  - steady
+  - thermal
+  mesh_conditions: []
+  task_tags: []
+negative_matches:
+  error_types: []
+  log_patterns: []

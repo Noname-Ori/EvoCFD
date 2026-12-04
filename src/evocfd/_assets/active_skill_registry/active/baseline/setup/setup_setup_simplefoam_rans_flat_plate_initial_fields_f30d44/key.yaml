@@ -1,0 +1,112 @@
+skill_id: setup_setup_simplefoam_rans_flat_plate_initial_fields_f30d44
+skill_type: setup
+retrieval:
+  error_types:
+  - setup_openfoam_case
+  - boundary_field_inconsistent
+  - boundary_patch_type_mismatch
+  - boundary_patch_value_missing
+  log_patterns:
+  - field contains patches not present in mesh
+  - field is missing mesh patches
+  affected_files:
+  - 0/U
+  - 0/epsilon
+  - 0/k
+  - 0/nut
+  - 0/p
+  - system/controlDict
+  - system/fvOptions
+  - 0/omega
+  - constant/transportProperties
+  target_entries:
+  - application
+  - boundaryField
+  - dimensions
+  - functions
+  - internalField
+  - porosity1
+  - U
+  - boundaryField.*.type:calculated
+  - boundaryField.*.value
+  - nu
+  - cellZone
+  fields:
+  - U
+  - epsilon
+  - k
+  - nut
+  - p
+  - omega
+  solvers:
+  - simpleFoam
+  equation_families:
+  - RANS
+  - incompressible
+  - RAS
+  matrix_types: []
+  mesh_features:
+  - 2D
+  - empty
+  - flat_plate
+  - patch
+  - symmetryPlane
+  - wall
+  - inlet
+  - outlet
+  - symmetry
+  - 2d
+  - patch_mismatch
+  - 2D_mesh
+  - empty_patches
+  - cyclicAMI
+  - cellZones
+  physics_tags:
+  - external_flow
+  - flat_plate
+  - incompressible
+  - rans
+  - steady
+  - turbulent
+  - zero_pressure_gradient
+  - internal_flow
+  - 2d
+  - RAS
+  - mixing_layer
+  - ami
+  - laminar
+  - steady_state
+  mesh_conditions:
+  - patches:back,bottom,center,front,inlet,outlet,top
+  - patches:inlet,outlet,plate,top,front,back
+  - patches:back,front,inlet,outlet,wing
+  - patches:empty
+  - patches:inlet
+  - patches:outlet
+  - patches:wall
+  - patches include wall, inlet, outlet, symmetry, empty
+  - patches:back,bottom,center1,center2,front,inlet,outlet,top
+  - 2d
+  - empty_patches
+  - inlet_patch
+  - outlet_patch
+  - wall_patches
+  - patches:back,bottom,front,inlet1,inlet2,innerWall,outlet,top
+  - 'patches: wing, inlet, outlet, front, back'
+  - patches_with_types:wall,empty,symmetryPlane,patch
+  - contains cyclicAMI patches
+  - patches:AMI1,AMI2,bottom,frontAndBack,left,right,top
+  task_tags:
+  - openfoam_case
+  - setup
+  - setup_openfoam_case
+  - boundary_reconciliation
+  - field_mapping
+  - field_reconciliation
+  - initial_field_reconciliation
+  - setup_initial_fields
+  - initial_field_creation
+  - reference_case_adaptation
+negative_matches:
+  error_types: []
+  log_patterns: []

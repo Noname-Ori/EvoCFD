@@ -1,0 +1,78 @@
+review_status: refine
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: 'This segment demonstrates a reusable pattern: after constructing
+      a case from a reference with mesh, the initial boundary fields are reconciled
+      to the mesh patches using reconcile_boundary_fields with apply_missing=true.
+      This is a safe, deterministic step that resolves missing patch errors and ensures
+      all field files cover the mesh boundary.'
+    segment_id: e2e-tmr-2dwmh-20260621-batch013-background:setup:0
+maintenance:
+  latest:
+    action: refine
+    score: 42
+    threshold: 45
+    created_at: '2026-06-24T11:29:32.861187+00:00'
+merged_candidates:
+- proposal_id: proposal-setup_setup_initial_rans_fields_simplefoam_84e53c-ae7844e9
+  candidate_skill_id: setup_setup_initial_rans_fields_simplefoam_84e53c
+  similarity: 0.8558441558441559
+  source_trace_ids:
+  - e2e-tmr-naca-20260623-batch045-full-tmr
+  created_at: '2026-06-23T05:12:18.146405+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_simplefoam_rans_initial_fields_mesh_patch__f9b967-0956fef7
+  candidate_skill_id: setup_setup_simplefoam_rans_initial_fields_mesh_patch__f9b967
+  similarity: 0.9090909090909091
+  source_trace_ids:
+  - e2e-tmr-2danw-20260623-batch052
+  created_at: '2026-06-23T12:07:41.213222+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_repair_reconcile_nut_boundary_empty_patches_fd6fc7-63ddbaf6
+  candidate_skill_id: setup_repair_reconcile_nut_boundary_empty_patches_fd6fc7
+  similarity: 0.9545454545454546
+  source_trace_ids:
+  - e2e-tmr-three-hard-2danw-20260624-batch071
+  created_at: '2026-06-24T10:28:40.218459+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: setup_setup_reconcile_initial_fields_to_mesh_add266
+    candidate_skill_id: setup_repair_reconcile_nut_boundary_empty_patches_fd6fc7
+    similarity: 0.9545454545454546
+    threshold: 0.62
+- proposal_id: proposal-setup_setup_remove_unneeded_fvoptions_blocks_1ad986-bef7a7c3
+  candidate_skill_id: setup_setup_remove_unneeded_fvoptions_blocks_1ad986
+  similarity: 0.9
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dwmh-20260624-batch071
+  created_at: '2026-06-24T10:42:51.526735+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_patch_boundary_field_no_outer_braces_1e72d9-0d67dd45
+  candidate_skill_id: setup_patch_boundary_field_no_outer_braces_1e72d9
+  similarity: 0.9
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dfdctmr-20260624-batch071
+  created_at: '2026-06-24T11:01:30.336214+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_simplefoam_airfoil_initial_fields_97e94d-c3311518
+  candidate_skill_id: setup_simplefoam_airfoil_initial_fields_97e94d
+  similarity: 0.7838383838383838
+  source_trace_ids:
+  - e2e-tmr-three-hard-naca-20260624-batch071
+  created_at: '2026-06-24T11:29:30.794145+00:00'
+  diagnostics: []

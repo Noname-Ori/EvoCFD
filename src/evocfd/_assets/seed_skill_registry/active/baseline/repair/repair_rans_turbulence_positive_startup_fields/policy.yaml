@@ -1,0 +1,73 @@
+skill_mode: guidance
+apply_when:
+- runtime evidence shows RANS turbulence bounding or turbulence-model divide FPE
+- an implicated turbulence field has zero or near-zero internalField
+- the same field has an existing positive inlet, freestream, or fixedValue patch value
+avoid_when:
+- do not invent turbulence magnitudes
+- do not copy values between different fields
+- do not copy zero-valued outlet or backflow entries
+- do not apply to pressure-primary runaway
+- do not alter turbulence model selection or physical boundary conditions
+required_error_types: []
+required_tools: []
+allowed_tools:
+- inspect_initial_fields
+- run_openfoam_solver
+- set_internal_field_from_boundary_value
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - bounded_initial_field_consistency
+  required_context:
+    solvers:
+    - simpleFoam
+    - pimpleFoam
+    files:
+    - 0/k
+    - 0/epsilon
+    - constant/turbulenceProperties
+    target_entries:
+    - 0/k/internalField
+    - 0/epsilon/internalField
+    physics_tags:
+    - rans
+    error_types:
+    - floating_point_exception
+    - numerical_instability
+    log_patterns:
+    - bounding k
+    - bounding epsilon
+    - Foam::divide
+    - incompressibleTurbulenceModels
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: copy_existing_initial_value
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: rans_turbulence_same_field_positive_startup
+  summary: Copy existing positive same-field turbulence boundary values into zero
+    or near-zero internalField startup values.
+  operation_kind: bounded_initial_field_repair
+  primary_target_entry: 0/<turbulenceField>/internalField
+required_evidence:
+- failing solver log tail or analyze_solver_log output
+- inspect_initial_fields output for implicated turbulence fields
+- existing positive same-field patch value and value key
+- current internalField is zero or near-zero relative to that patch value
+anti_conditions:
+- pressure-primary runaway
+- no positive same-field boundary value
+- requested physical turbulence calibration
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

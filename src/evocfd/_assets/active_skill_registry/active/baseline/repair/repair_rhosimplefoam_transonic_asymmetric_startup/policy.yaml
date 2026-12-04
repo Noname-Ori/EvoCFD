@@ -1,0 +1,87 @@
+skill_mode: guidance
+apply_when:
+- Solver is rhoSimpleFoam and log/static evidence points to early compressible transonic
+  startup stress after dictionary syntax issues are handled.
+avoid_when:
+- Do not change physical boundary values to hide divergence.
+- Do not use PCG/DIC when evidence says the pressure matrix is asymmetric.
+- Do not treat a 10-step smoke pass as physical convergence.
+required_error_types: []
+required_tools:
+- validate_case_static
+allowed_tools:
+- analyze_solver_log
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- inspect_openfoam_dict
+- read_openfoam_file
+- set_field_relaxation_factors
+- set_limit_velocity_startup_guard
+- set_limited_nonorthogonal_schemes
+- set_pressure_solver_fallback
+- summarize_residual_instability
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: high
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    files:
+    - system/fvSolution
+    - system/fvSchemes
+    - constant/fvOptions
+    - 0/U
+    - 0/p
+    - 0/T
+    - 0/e
+    - constant/thermophysicalProperties
+    target_entries:
+    - SIMPLE
+    - transonic
+    - solvers/p
+    - relaxationFactors
+    - limitVelocity
+    - div(phi,U)
+    - div(phi,e)
+    physics_tags:
+    - compressible
+    - transonic
+    - supersonic
+    - jet
+    - nozzle
+    - external_aero
+    error_types:
+    - solver_numerical_instability
+    - floating_point_exception
+    - pressure_solver_stress
+    - thermo_fpe
+    - velocity_runaway
+    log_patterns:
+    - pressureControl
+    - p max
+    - p min
+    - time step continuity errors
+    - 'GAMG:  Solving for p'
+    - Floating point exception
+    - sigFpe
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: high
+  mutation_type: change_solver_controls
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism: {}
+required_evidence:
+- rhoSimpleFoam
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

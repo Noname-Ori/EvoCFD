@@ -1,0 +1,31 @@
+skill_id: repair_repair_controldict_functions_parse_error_a97f26
+skill_type: repair
+retrieval:
+  error_types:
+  - dictionary_parse_error
+  log_patterns:
+  - FOAM FATAL IO ERROR
+  - Found { but expected }
+  - 'file: system/controlDict'
+  - system/controlDict
+  affected_files:
+  - system/controlDict
+  target_entries:
+  - functions
+  fields: []
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - incompressible
+  - rans
+  - steady
+  - turbulent
+  mesh_conditions: []
+  task_tags:
+  - structural_dictionary_repair
+negative_matches:
+  error_types: []
+  log_patterns: []

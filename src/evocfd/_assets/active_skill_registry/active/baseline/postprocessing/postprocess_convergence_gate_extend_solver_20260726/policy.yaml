@@ -1,0 +1,68 @@
+skill_mode: guidance
+apply_when:
+- A solver run completed successfully and postprocess_quality_feedback is present.
+- convergence_assessment is present or assess_openfoam_convergence can be run on the
+  solver log.
+- convergence_assessment.status is not_converged, uncertain, or unknown.
+avoid_when:
+- Do not modify 0/* fields, turbulenceProperties, transportProperties, thermophysicalProperties,
+  or RANS model solely from postprocess bias before convergence is established.
+- Do not treat a short smoke run as physically converged evidence.
+- Do not let smoke controls overwrite an endTime extension intended to continue convergence.
+required_error_types:
+- postprocess_reference_mismatch
+- postprocess_physical_reference_mismatch
+required_tools:
+- assess_openfoam_convergence
+allowed_tools:
+- assess_openfoam_convergence
+- inspect_openfoam_dict
+- patch_dictionary_entry
+- read_openfoam_file
+- validate_case_static
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    target_entries:
+    - postprocess_quality_feedback
+    - convergence_assessment
+    - endTime
+    - writeInterval
+    physics_tags:
+    - postprocess_reference_feedback
+    - convergence_not_converged
+    - convergence_uncertain
+    error_types:
+    - postprocess_reference_mismatch
+    - postprocess_physical_reference_mismatch
+    log_patterns:
+    - postprocess_reference_mismatch
+    - not_converged
+    - convergence_assessment
+    - extend_or_continue_solver_before_physical_repair
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: postprocess_bounded_runtime_control
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  trigger_phase: postprocess_quality_feedback_after_solver_success
+  primary_target_entry: system/controlDict/endTime
+required_evidence:
+- external_repair_evidence.postprocess_quality_feedback
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

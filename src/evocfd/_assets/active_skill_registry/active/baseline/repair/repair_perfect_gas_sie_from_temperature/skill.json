@@ -1,0 +1,171 @@
+{
+  "skill_id": "repair_perfect_gas_sie_from_temperature",
+  "skill_type": "repair",
+  "intent": "Repair perfectGas sensibleInternalEnergy startup fields by deriving e from existing p/T/thermophysicalProperties evidence through deterministic MCP tools, not by guessing numeric energy values.",
+  "retrieval_keys": {
+    "error_types": [
+      "thermo_energy_temperature_inconsistent",
+      "thermo_internal_energy_nonpositive",
+      "missing_model_required_initial_fields",
+      "missing_initial_field_from_solver_entry",
+      "solver_numerical_instability"
+    ],
+    "files": [
+      "constant/thermophysicalProperties",
+      "0/e",
+      "0/T",
+      "0/p"
+    ],
+    "target_entries": [
+      "thermoType",
+      "equationOfState",
+      "sensibleInternalEnergy",
+      "internalField",
+      "boundaryField"
+    ],
+    "fields": [
+      "e",
+      "T",
+      "p"
+    ],
+    "solvers": [
+      "rhoSimpleFoam",
+      "rhoPimpleFoam",
+      "rhoCentralFoam",
+      "sonicFoam"
+    ],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "compressible",
+      "perfectGas",
+      "thermophysical",
+      "transonic",
+      "supersonic"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "repair",
+      "thermo",
+      "perfect_gas",
+      "sensible_internal_energy",
+      "compressible_startup"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "initialize_bounded_thermo_startup_fields",
+      "initialize_positive_thermo_internal_energy",
+      "inspect_case",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "reconcile_boundary_fields",
+      "reconcile_perfect_gas_energy_temperature",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not invent Cp, Cv, molecular weight, or e values in the LLM plan.",
+      "Do not change user-specified T, p, thermophysical constants, mesh, or turbulence model."
+    ],
+    "apply_when": [
+      "Case uses compressible thermophysical properties and 0/e is missing, non-positive, or inconsistent with existing 0/T evidence."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "high",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "rhoSimpleFoam",
+          "rhoPimpleFoam",
+          "rhoCentralFoam",
+          "sonicFoam"
+        ],
+        "files": [
+          "constant/thermophysicalProperties",
+          "0/e",
+          "0/T",
+          "0/p"
+        ],
+        "target_entries": [
+          "thermoType",
+          "equationOfState",
+          "sensibleInternalEnergy",
+          "internalField",
+          "boundaryField"
+        ],
+        "physics_tags": [
+          "compressible",
+          "perfectGas",
+          "thermophysical",
+          "transonic",
+          "supersonic"
+        ],
+        "error_types": [
+          "thermo_energy_temperature_inconsistent",
+          "thermo_internal_energy_nonpositive",
+          "missing_model_required_initial_fields",
+          "missing_initial_field_from_solver_entry",
+          "solver_numerical_instability"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "change_physics_model",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {},
+    "required_evidence": [
+      "constant/thermophysicalProperties"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not invent Cp, Cv, molecular weight, or e values in the LLM plan.",
+    "Do not change user-specified T, p, thermophysical constants, mesh, or turbulence model."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Use deterministic thermo MCP tools for e/T reconciliation or bounded startup field creation.",
+    "Run validate_case_static after repair and route later FPEs to numerical startup diagnostics."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 60.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

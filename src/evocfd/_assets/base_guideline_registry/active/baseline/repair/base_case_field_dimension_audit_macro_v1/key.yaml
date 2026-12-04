@@ -1,0 +1,58 @@
+skill_id: base_case_field_dimension_audit_macro_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - field_dimension_contract_mismatch
+  log_patterns: []
+  affected_files:
+  - 0/*
+  target_entries:
+  - dimensions
+  fields:
+  - U
+  - T
+  - k
+  - epsilon
+  - omega
+  - nu
+  - nut
+  - mu
+  - mut
+  - rho
+  - h
+  - e
+  - U.*
+  - T.*
+  - k.*
+  - epsilon.*
+  - omega.*
+  - nut.*
+  - rho.*
+  - h.*
+  - e.*
+  - alpha.*
+  - alphat
+  - alphat.*
+  - p
+  - p_rgh
+  - IDefault
+  - I*
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_macro
+  - deterministic_repair
+  - field_dimensions
+  - static_preflight
+  scope_level: openfoam_physical_contract
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

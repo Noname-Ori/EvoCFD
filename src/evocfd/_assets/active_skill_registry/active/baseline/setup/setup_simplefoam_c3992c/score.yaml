@@ -1,0 +1,22 @@
+score:
+  current: 44
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 0
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 311
+  failure: 18
+  policy_rejected: 0
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: model-gradient-qwen3.8-27b-r1-0050
+  outcome: failed_with_damage
+  score_delta: -22
+  token_delta: null

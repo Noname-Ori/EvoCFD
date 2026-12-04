@@ -1,0 +1,150 @@
+{
+  "skill_id": "repair_repair_missing_boundary_patches_c1f5c7",
+  "skill_type": "repair",
+  "intent": "Repair zero field boundaryField files that are missing mesh patches, typically because the patches were misnamed during setup (e.g., `bottom_wall` instead of `bottom`).",
+  "retrieval_keys": {
+    "error_types": [
+      "boundary_field_inconsistent",
+      "boundary_patch_type_mismatch"
+    ],
+    "files": [
+      "0/U",
+      "0/epsilon",
+      "0/k",
+      "0/nut",
+      "0/p",
+      "0/omega"
+    ],
+    "target_entries": [
+      "missing_patches"
+    ],
+    "fields": [
+      "U",
+      "epsilon",
+      "k",
+      "nut",
+      "p",
+      "omega"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "field contains patches not present in mesh: bottom_wall, top_wall",
+      "field is missing mesh patches: bottom, top",
+      "field contains patches not present in mesh: (body|upperWall|lowerWall), airIntake, frontAndBack, inlet",
+      "field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack",
+      "field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack, inlet",
+      "field contains patches not present in mesh: frontAndBack",
+      "field is missing mesh patches: back, bottom, front, inlet1, inlet2, innerWall, top",
+      "mesh patch back has type empty, but field patch .* uses type calculated; expected empty",
+      "mesh patch back has type empty, but field patch .* uses type zeroGradient; expected empty",
+      "mesh patch front has type empty, but field patch .* uses type calculated; expected empty",
+      "mesh patch front has type empty, but field patch .* uses type zeroGradient; expected empty",
+      "field contains patches not present in mesh: airfoil",
+      "field is missing mesh patches: wing"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "empty"
+    ],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "boundary_field_inconsistent",
+      "boundary_patch_type_mismatch"
+    ],
+    "required_tools": [
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "reconcile_boundary_fields",
+      "validate_case_static",
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "read_openfoam_file"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not manually edit mesh files",
+      "Do not remove existing patches that are present in the mesh",
+      "missing patches are of type 'empty' or 'symmetry' that must match exact mesh topology (use with caution)",
+      "Do not delete fields or create new ones unless explicitly needed.",
+      "Do not manually edit individual boundary patches in field files; use reconcile_boundary_fields.",
+      "case is already valid (no boundary findings)",
+      "user explicitly prohibits boundary modifications",
+      "Do not manually edit field files to add missing patches; rely on reconcile_boundary_fields.",
+      "Do not remove extra patches without first checking whether they are required by the case setup.",
+      "validation_only_reports_extra_patches_without_missing_patches"
+    ],
+    "apply_when": [
+      "case_path exists",
+      "mesh boundary is available in constant/polyMesh/boundary",
+      "static validation has identified missing patches in zero field files",
+      "validate_case_static has been run and produced fatal boundary field findings (missing patches, extra patches, or type mismatches)",
+      "Static validation (validate_case_static) has been run and returned boundary_field_inconsistent findings with missing_patches evidence for one or more field files."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "reconcile_missing_boundary_patches",
+      "summary": "When static validation finds boundary field files missing mesh patches, use reconcile_boundary_fields with apply_missing=true to add the missing patches and then validate.",
+      "target_entries": [
+        "missing_patches"
+      ],
+      "fields": [],
+      "solvers": [],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "boundary_field_inconsistent"
+      ],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not manually edit mesh files",
+    "Do not remove existing patches that are present in the mesh",
+    "missing patches are of type 'empty' or 'symmetry' that must match exact mesh topology (use with caution)",
+    "Do not delete fields or create new ones unless explicitly needed.",
+    "Do not manually edit individual boundary patches in field files; use reconcile_boundary_fields.",
+    "case is already valid (no boundary findings)",
+    "user explicitly prohibits boundary modifications",
+    "Do not manually edit field files to add missing patches; rely on reconcile_boundary_fields.",
+    "Do not remove extra patches without first checking whether they are required by the case setup.",
+    "validation_only_reports_extra_patches_without_missing_patches"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Call validate_case_static after reconcile_boundary_fields to confirm no more missing patches",
+    "After calling reconcile_boundary_fields, run validate_case_static again.",
+    "Verify that all boundary_field_inconsistent and boundary_patch_type_mismatch findings are cleared.",
+    "After applying the repair, run validate_case_static again.",
+    "Confirm that no boundary_field_inconsistent findings remain.",
+    "Verify that the reconciled field files have the correct patch types for the solver and physics."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 76.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

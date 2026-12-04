@@ -1,0 +1,49 @@
+skill_id: base_bounded_scheme_guidance_v1
+name: Base Bounded Scheme Guidance V1
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-07T04:42:30.819339+00:00'
+updated_at: '2026-07-07T04:42:30.819339+00:00'
+created_from:
+  source_type: human_seed_base_guideline
+  trace_ids: []
+  case_id: null
+owner: human_seed_guideline
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - bounded schemes are solver and field dependent
+  required_context:
+    solvers: []
+    files:
+    - system/fvSchemes
+    target_entries:
+    - divSchemes
+    - laplacianSchemes
+    - snGradSchemes
+    physics_tags: []
+    error_types:
+    - numerical_instability
+    - bounded_field_values
+    - divergence
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+skill_mode: guidance
+stage: repair
+object: base_guideline
+mechanism:
+  name: bounded_scheme_stabilization
+  summary: Patch fvSchemes toward bounded or limited forms when numerical evidence
+    supports more dissipative discretization.
+  operation_kind: patch_dictionary_block
+  primary_target_entry: divSchemes
+base_guideline: true
+basic_guideline_layer: true
+evolution_mutable: false

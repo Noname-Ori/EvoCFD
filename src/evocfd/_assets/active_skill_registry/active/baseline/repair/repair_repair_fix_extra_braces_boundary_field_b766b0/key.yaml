@@ -1,0 +1,43 @@
+skill_id: repair_repair_fix_extra_braces_boundary_field_b766b0
+skill_type: repair
+retrieval:
+  error_types:
+  - dictionary_parse_error
+  log_patterns:
+  - FOAM FATAL IO ERROR
+  - Found { but expected }
+  - Required entry 'freestreamValue' missing in dictionary
+  affected_files:
+  - 0/U
+  - 0/epsilon
+  - 0/k
+  - 0/nut
+  - 0/p
+  - 0/p/boundaryField/top
+  target_entries:
+  - boundaryField
+  fields:
+  - U
+  - epsilon
+  - k
+  - nut
+  - p
+  solvers:
+  - simpleFoam
+  - icoFoam
+  - pimpleFoam
+  - pisoFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - incompressible
+  - rans
+  - steady
+  - turbulent
+  mesh_conditions: []
+  task_tags:
+  - structural_dictionary_repair
+negative_matches:
+  error_types: []
+  log_patterns: []

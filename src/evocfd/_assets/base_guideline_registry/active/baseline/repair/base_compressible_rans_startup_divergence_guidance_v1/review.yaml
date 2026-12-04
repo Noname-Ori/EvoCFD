@@ -1,0 +1,3 @@
+review_status: seed_base_guideline
+reviewed_by: human_seed
+notes: Compressible RANS startup divergence guidance; not a deterministic repair.

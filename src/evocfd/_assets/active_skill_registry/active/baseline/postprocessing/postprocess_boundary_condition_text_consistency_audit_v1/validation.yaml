@@ -1,0 +1,29 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Read or use evidence_packet.case_intent.description/original requirement text before
+  editing. Extract explicit field-level boundary requirements from that text.
+- Inspect constant/polyMesh/boundary to confirm actual patch names and types; use
+  exact patch names, especially wall patch bottom for 2DZP.
+- Read 0/U, 0/p, 0/nuTilda, and 0/nut. Compare every explicitly stated patch entry
+  with the current boundaryField.
+- For 2DZP text that specifies U outlet pressureInletOutletVelocity, patch 0/U outlet
+  to type pressureInletOutletVelocity with value uniform (69.4 0 0) and inletValue
+  uniform (69.4 0 0).
+- For 2DZP text that specifies SA nuTilda freestream boundary conditions, patch 0/nuTilda
+  inlet, top, and outlet to inletOutlet with inletValue uniform 8.328e-05 and value
+  uniform 8.328e-05; patch bottom to fixedValue value uniform 0.
+- For 2DZP text that specifies nut wall treatment, patch 0/nut internalField to uniform
+  5.552e-06, bottom to nutLowReWallFunction value uniform 0, and inlet/outlet/top
+  to calculated value uniform 5.552e-06.
+- After every boundary correction, run validate_case_static. Then rerun solver or
+  continue according to workflow; compare postprocess history only after the corrected
+  boundary state has been executed.
+- If no explicit text mismatch is found, state that boundary text consistency passed
+  and choose a different diagnosis such as continue_to_convergence or numerical stabilization.

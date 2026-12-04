@@ -1,0 +1,18 @@
+allowed_tools:
+- set_solver_smoke_controls
+- set_simple_numerical_stabilization
+- initialize_positive_thermo_internal_energy
+- set_field_relaxation_factors
+- set_limit_velocity_startup_guard
+- set_limited_nonorthogonal_schemes
+- set_pressure_solver_fallback
+- set_transport_solver_fallback
+- set_internal_field_from_boundary_value
+- validate_case_static
+- validate_case_modification_legality
+recommended_sequence: []
+router_constraints:
+  require_numerical_diagnostic_status: bounded_repair_possible
+  require_recommended_mcp_actions: true
+  router_may_dispatch_one_or_more_policy_allowed_tools_before_next_solver_attempt: true
+  require_validation_after_modification: true

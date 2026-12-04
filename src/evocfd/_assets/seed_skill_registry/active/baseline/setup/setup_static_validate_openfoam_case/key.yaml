@@ -1,0 +1,37 @@
+skill_id: setup_static_validate_openfoam_case
+skill_type: setup
+retrieval:
+  error_types:
+  - setup_openfoam_case
+  log_patterns: []
+  affected_files:
+  - system/controlDict
+  - system/fvSchemes
+  - system/fvSolution
+  - constant/polyMesh/boundary
+  - 0/U
+  - 0/p
+  target_entries: []
+  fields: []
+  solvers:
+  - simpleFoam
+  - pimpleFoam
+  - icoFoam
+  - interFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - setup
+  - validation
+  - openfoam_case
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: false
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

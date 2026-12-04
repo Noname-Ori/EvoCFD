@@ -1,0 +1,16 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: '2026-08-06T09:36:20.049282+00:00'
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: approved
+  basis: []

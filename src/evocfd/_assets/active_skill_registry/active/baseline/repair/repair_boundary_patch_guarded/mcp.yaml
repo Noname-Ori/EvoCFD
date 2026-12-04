@@ -1,0 +1,10 @@
+allowed_tools:
+- inspect_mesh_boundary
+recommended_sequence:
+- inspect_mesh_boundary
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

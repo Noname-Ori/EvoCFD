@@ -1,0 +1,20 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Read or inspect 0/U, constant/transportProperties, constant/turbulenceProperties,
+  system/controlDict, and mesh boundary names before editing.
+- Compare explicit U_inf, nu, RASModel, wall patch, and postprocess normalization
+  against the local dictionaries.
+- If magUInf matches the reference but 0/U does not, patch 0/U internalField and freestream
+  inlet/outlet boundaryField from explicit U_inf evidence.
+- If nu or RASModel contradicts explicit reference/user evidence, patch only the exact
+  dictionary entry.
+- If requested wall patch is wrong, use the actual mesh wall patch named by user/reference
+  evidence and rerun postprocess comparison.
+- Run validate_case_static after any modification and then rerun postprocess comparison/visualization.

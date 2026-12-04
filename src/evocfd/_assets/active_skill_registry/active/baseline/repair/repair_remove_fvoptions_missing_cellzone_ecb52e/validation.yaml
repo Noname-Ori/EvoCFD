@@ -1,0 +1,10 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After replacement, run validate_case_static to ensure no remaining fvOptions errors

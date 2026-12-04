@@ -1,0 +1,27 @@
+required_tools:
+- summarize_residual_instability
+- analyze_solver_log
+- validate_case_static
+- inspect_case
+- read_openfoam_file
+allowed_tools:
+- summarize_residual_instability
+- analyze_solver_log
+- validate_case_static
+- inspect_case
+- inspect_initial_fields
+- inspect_numerical_settings
+- inspect_openfoam_dict
+- read_openfoam_file
+- inspect_boundary_condition_health
+- patch_dictionary_entry
+- patch_boundary_field
+- set_internal_field_from_boundary_value
+- set_simple_numerical_stabilization
+- set_limited_nonorthogonal_schemes
+write_tools:
+- patch_dictionary_entry
+- patch_boundary_field
+- set_internal_field_from_boundary_value
+- set_simple_numerical_stabilization
+- set_limited_nonorthogonal_schemes

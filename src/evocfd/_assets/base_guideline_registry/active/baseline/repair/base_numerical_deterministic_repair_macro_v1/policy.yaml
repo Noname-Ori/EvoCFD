@@ -1,0 +1,87 @@
+skill_mode: deterministic_router
+apply_when:
+- NumericalStabilityDiagnosticAgent reports bounded_repair_possible
+- report contains one or more recommended_mcp_actions from the deterministic allowlist
+- failure signature includes current solver-log evidence such as FPE, continuity explosion,
+  pressure solver stress, or high-iteration solver stress
+avoid_when:
+- Do not change physical model selection.
+- Do not choose new thermophysical or turbulence constants.
+- Do not bypass validate_case_static or validate_case_modification_legality after
+  a modifying action.
+- Do not apply this router when only a guideline skill or LLM judgment is available.
+required_error_types:
+- floating_point_exception
+required_tools:
+- summarize_residual_instability
+- analyze_solver_log
+- validate_case_static
+allowed_tools:
+- set_solver_smoke_controls
+- set_simple_numerical_stabilization
+- initialize_positive_thermo_internal_energy
+- set_field_relaxation_factors
+- set_limit_velocity_startup_guard
+- set_limited_nonorthogonal_schemes
+- set_pressure_solver_fallback
+- set_transport_solver_fallback
+- set_internal_field_from_boundary_value
+- validate_case_static
+- validate_case_modification_legality
+scope:
+  level: solver_family
+  confidence: high
+  generalization_basis:
+  - The trigger is a NumericalStabilityDiagnosticAgent report whose status is bounded_repair_possible.
+  - The diagnostic report contains concrete recommended_mcp_actions built from current
+    log, static validation, mesh, boundary, and numerical-setting evidence.
+  - The router does not invent physical values; it only authorizes bounded MCP actions
+    already selected by deterministic diagnostic predicates.
+  required_context:
+    solvers: []
+    files:
+    - system/fvSolution
+    - system/fvSchemes
+    target_entries: []
+    physics_tags: []
+    error_types:
+    - floating_point_exception
+    log_patterns:
+    - Foam::sigFpe::sigHandler
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: deterministic_numerical_stabilization
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: bounded_numerical_diagnostic_to_mcp_router
+  summary: Authorize bounded numerical-stability MCP actions selected from current
+    solver-log and case evidence, then continue the workflow repair loop.
+  operation_kind: deterministic_router
+required_evidence:
+- NumericalStabilityDiagnosticAgent status bounded_repair_possible
+- current solver log instability evidence
+- current case static validation result
+- recommended_mcp_actions emitted by deterministic diagnostic predicates
+- post-action validation before the next solver attempt
+anti_conditions:
+- Do not adopt this skill for diagnosis_only or insufficient_evidence reports.
+- Do not replay actions from an older case state without recomputing diagnostics.
+- Do not invent freestream values, turbulence quantities, transport properties, solver
+  family, or turbulence model.
+- Do not apply numerical stabilization when the available evidence is only poor final
+  convergence without FPE, NaN, continuity explosion, bounded-field evidence, or high-iteration
+  solver stress.
+fallback:
+  if_uncertain: continue_to_guidance_or_llm
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_macro
+evolution_mutable: false

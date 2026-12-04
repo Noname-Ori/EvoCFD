@@ -1,0 +1,35 @@
+skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+name: Repair Repair Clear Controldict Functions For Smoke 1Cdb87
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-21T08:44:07.208130+00:00'
+updated_at: '2026-06-24T11:01:30.754824+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-tmr-2dzp-20260621-batch003
+  segment_id: e2e-tmr-2dzp-20260621-batch003:repair:1
+  case_id: flatPlateZPG_5e6
+owner: human_or_agent
+skill_mode: guidance
+stage: repair
+object: system_controlDict
+mechanism:
+  name: clear_controlDict_functions_for_setup_smoke
+  summary: When a function object fatal error occurs due to a missing sample cell
+    or cell zone in a setup smoke test, clear the entire functions block in system/controlDict
+    to allow the solver to proceed, with a warning that post-processing function objects
+    will be disabled.
+  target_entries:
+  - functions
+  fields: []
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  error_types:
+  - function_object_sample_cell_missing
+  log_patterns:
+  - Sample cell could not be found at position

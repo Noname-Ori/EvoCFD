@@ -1,0 +1,77 @@
+skill_mode: guidance
+apply_when:
+- Runtime or static evidence identifies zero, non-positive, or placeholder turbulence
+  startup values, and the same field contains an existing positive inlet/freestream
+  boundary value.
+avoid_when:
+- Do not invent turbulence magnitudes.
+- Do not copy values between different fields.
+- Do not change turbulence model or physical boundary values in this repair.
+required_error_types: []
+required_tools:
+- inspect_initial_fields
+- validate_case_static
+allowed_tools:
+- inspect_initial_fields
+- read_openfoam_file
+- set_internal_field_from_boundary_value
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: high
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - simpleFoam
+    - rhoSimpleFoam
+    - pimpleFoam
+    - rhoPimpleFoam
+    files:
+    - 0/k
+    - 0/epsilon
+    - 0/omega
+    - 0/nuTilda
+    - 0/nut
+    - constant/turbulenceProperties
+    target_entries:
+    - internalField
+    - boundaryField
+    - RASModel
+    physics_tags:
+    - rans
+    - ras
+    - turbulent
+    - external_aero
+    - wall_bounded
+    - compressible
+    error_types:
+    - turbulence_initial_field_nonpositive
+    - solver_numerical_instability
+    - floating_point_exception
+    log_patterns:
+    - bounding k
+    - bounding epsilon
+    - bounding omega
+    - bounding nuTilda
+    - Foam::divide
+    - Floating point exception
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: patch_dictionary_entry
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism: {}
+required_evidence:
+- internalField
+- boundaryField
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

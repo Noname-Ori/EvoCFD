@@ -1,0 +1,48 @@
+skill_mode: macro_tool_plan
+apply_when: []
+avoid_when:
+- validation skills must not modify case files
+required_error_types: []
+required_tools:
+- inspect_case
+- validate_case_static
+allowed_tools:
+- inspect_case
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - openfoam_case_structure
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    - system/fvSchemes
+    - system/fvSolution
+    - constant/polyMesh/boundary
+    - 0/U
+    - 0/p
+    target_entries: []
+    physics_tags: []
+    error_types:
+    - setup_openfoam_case
+    - validation_openfoam_case
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: diagnostic_guidance
+  can_modify_case: false
+  requires_llm_confirmation: false
+mechanism: {}
+required_evidence: []
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

@@ -1,0 +1,20 @@
+review_status: active
+review_required: false
+reviewers:
+- human_seed_guideline
+approval:
+  approved: true
+  approved_at: '2026-07-07T04:42:30.819339+00:00'
+  approved_by: human_seed_guideline
+blocking_issues: []
+review_notes:
+- Seeded base guideline skill. Not produced by skill evolution and should not be mutated
+  automatically.
+promotion_requirements:
+- human_reviewed_base_guideline
+- no_trace_overfit
+- no_protected_mesh_edits
+promotion_decision:
+  status: approved
+  basis:
+  - base_guideline_seed

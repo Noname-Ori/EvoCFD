@@ -1,0 +1,18 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: '2026-08-02T20:05:00+08:00'
+  approved_by: human
+blocking_issues: []
+review_notes:
+- Human-seeded deterministic setup router for formerly embedded setup guard behavior.
+promotion_requirements:
+- no_extra_protected_file_edits
+- validate_case_static_after_mutation
+promotion_decision:
+  status: approved
+  basis:
+  - type: human_seed_base_router
+    status: approved

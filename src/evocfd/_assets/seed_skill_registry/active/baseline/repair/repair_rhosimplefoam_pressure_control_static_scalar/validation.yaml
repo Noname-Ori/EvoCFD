@@ -1,0 +1,16 @@
+success_criteria:
+  static:
+  - validate_case_static no longer reports fvsolution_pressure_control_scalar_invalid
+  - validate_case_static no longer reports fvsolution_pressure_control_duplicate_entry
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static reports a pressure-control scalar or duplicate-entry finding
+  before repair
+- normalize_rhosimplefoam_pressure_controls edits only system/fvSolution
+- pMin, pMax, pMinFactor, and pMaxFactor entries are plain scalar tokens after repair
+- validate_case_static no longer reports fvsolution_pressure_control_* findings

@@ -1,0 +1,47 @@
+skill_id: repair_repair_simplefoam_nonortho_stabilization_ebb5c3
+name: Repair Repair Simplefoam Nonortho Stabilization Ebb5C3
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-21T03:56:37.753800+00:00'
+updated_at: '2026-06-24T03:31:39.064887+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - tmr-2danw-auto-limited-001
+  segment_id: tmr-2danw-auto-limited-001:repair:0
+  case_id: 2DANW_auto_limited_workflow
+owner: human_or_agent
+skill_mode: macro_tool_plan
+stage: repair
+object: system_fvSolution
+mechanism:
+  name: simpleFoam non-orthogonal stabilization
+  summary: When simpleFoam diverges due to severe mesh non-orthogonality (max >70°,
+    many faces >70°) with nNonOrthogonalCorrectors=0, reduce p relaxation to 0.05,
+    equation relaxation to 0.2, increase nNonOrthogonalCorrectors to 4, and switch
+    laplacian/snGrad schemes to limited 0.333.
+  target_entries:
+  - nNonOrthogonalCorrectors
+  - relaxationFactors/fields/p
+  - relaxationFactors/equations/(U|k|omega)
+  - laplacianSchemes/default
+  - snGradSchemes/default
+  fields:
+  - p
+  - U
+  - k
+  - omega
+  solvers:
+  - simpleFoam
+  equation_families:
+  - SIMPLE
+  matrix_types: []
+  mesh_features:
+  - high_non_orthogonality
+  error_types:
+  - floating_point_exception
+  - numerical_instability
+  log_patterns:
+  - floating point exception
+  - continuity_error_explosion

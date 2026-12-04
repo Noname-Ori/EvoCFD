@@ -1,0 +1,196 @@
+{
+  "skill_id": "postprocess_solver_success_parameter_consistency_v1",
+  "skill_type": "postprocessing",
+  "intent": "After a successful solver run fails postprocess quality checks, audit explicit user/reference parameters against the local OpenFOAM dictionaries before changing turbulence models or solver controls.",
+  "retrieval_keys": {
+    "error_types": [
+      "postprocess_physical_reference_mismatch",
+      "postprocess_reference_mismatch"
+    ],
+    "files": [
+      "0/U",
+      "0/p",
+      "constant/transportProperties",
+      "constant/turbulenceProperties",
+      "system/controlDict",
+      "postprocess_reference_spec"
+    ],
+    "target_entries": [
+      "U_inf",
+      "internalField",
+      "boundaryField",
+      "magUInf",
+      "rhoInf",
+      "nu",
+      "RASModel",
+      "normalization",
+      "wallShearStress",
+      "patch"
+    ],
+    "fields": [
+      "U",
+      "p",
+      "Cf",
+      "Cp",
+      "wallShearStress"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "postprocess_series_physical_mismatch",
+      "postprocess_reference_mismatch",
+      "computed_high",
+      "computed_low",
+      "constant_like_actual",
+      "normalization"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "postprocess_reference_feedback",
+      "physical_quality_mismatch",
+      "wall_friction",
+      "boundary_layer",
+      "rans_wall_treatment"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "postprocess_feedback",
+      "postprocess_repair",
+      "explicit_parameter_consistency"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [],
+    "allowed_tools": [
+      "compare_postprocessing_results",
+      "inspect_control_dict_functions",
+      "inspect_mesh_boundary",
+      "inspect_openfoam_dict",
+      "patch_boundary_field",
+      "patch_dictionary_entry",
+      "read_openfoam_file",
+      "render_postprocessing_visualization",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not run before solver execution has succeeded.",
+      "Do not change mesh files.",
+      "Do not change RANS model, viscosity, freestream velocity, wall patch, or normalization values unless they contradict explicit user/reference evidence.",
+      "Do not treat magUInf as the solver inlet velocity; verify 0/U internalField and inlet/outlet boundaryField separately.",
+      "Do not extend solver time or tune numerics before checking direct parameter inconsistency evidence."
+    ],
+    "apply_when": [
+      "A solver run completed successfully and postprocess_quality_feedback is present.",
+      "Reference feedback or user intent exposes explicit physical parameters, requested wall patch, or normalization constants."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "physics_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/U",
+          "0/p",
+          "constant/transportProperties",
+          "constant/turbulenceProperties",
+          "system/controlDict",
+          "postprocess_reference_spec"
+        ],
+        "target_entries": [
+          "U_inf",
+          "internalField",
+          "boundaryField",
+          "magUInf",
+          "rhoInf",
+          "nu",
+          "RASModel",
+          "normalization",
+          "wallShearStress",
+          "patch"
+        ],
+        "physics_tags": [
+          "postprocess_reference_feedback",
+          "physical_quality_mismatch",
+          "wall_friction",
+          "boundary_layer",
+          "rans_wall_treatment"
+        ],
+        "error_types": [
+          "postprocess_physical_reference_mismatch",
+          "postprocess_reference_mismatch"
+        ],
+        "log_patterns": [
+          "postprocess_series_physical_mismatch",
+          "postprocess_reference_mismatch",
+          "computed_high",
+          "computed_low",
+          "constant_like_actual",
+          "normalization"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "postprocess_explicit_parameter_consistency",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "trigger_phase": "postprocess_quality_feedback_after_solver_success",
+      "primary_target_entry": "explicit_user_or_reference_parameter_consistency"
+    },
+    "required_evidence": [
+      "external_repair_evidence.postprocess_quality_feedback"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not run before solver execution has succeeded.",
+    "Do not change mesh files.",
+    "Do not change RANS model, viscosity, freestream velocity, wall patch, or normalization values unless they contradict explicit user/reference evidence.",
+    "Do not treat magUInf as the solver inlet velocity; verify 0/U internalField and inlet/outlet boundaryField separately.",
+    "Do not extend solver time or tune numerics before checking direct parameter inconsistency evidence."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Read or inspect 0/U, constant/transportProperties, constant/turbulenceProperties, system/controlDict, and mesh boundary names before editing.",
+    "Compare explicit U_inf, nu, RASModel, wall patch, and postprocess normalization against the local dictionaries.",
+    "If magUInf matches the reference but 0/U does not, patch 0/U internalField and freestream inlet/outlet boundaryField from explicit U_inf evidence.",
+    "If nu or RASModel contradicts explicit reference/user evidence, patch only the exact dictionary entry.",
+    "If requested wall patch is wrong, use the actual mesh wall patch named by user/reference evidence and rerun postprocess comparison.",
+    "Run validate_case_static after any modification and then rerun postprocess comparison/visualization."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 54.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

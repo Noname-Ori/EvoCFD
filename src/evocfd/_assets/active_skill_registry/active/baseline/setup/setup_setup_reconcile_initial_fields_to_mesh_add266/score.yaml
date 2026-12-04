@@ -1,0 +1,22 @@
+score:
+  current: 42
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 0
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 24
+  failure: 35
+  policy_rejected: 0
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: e2e-tmr-three-hard-naca-20260624-batch071
+  outcome: success
+  score_delta: 8
+  token_delta: null

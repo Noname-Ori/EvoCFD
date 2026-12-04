@@ -1,0 +1,4 @@
+validation_protocol:
+- Run validate_case_static after edits.
+- Run a smoke solver test after static validation is clean.
+- Reclassify the failure from the new log if the same numerical failure remains.

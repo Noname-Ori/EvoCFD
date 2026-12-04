@@ -1,0 +1,57 @@
+skill_id: base_reference_initial_field_and_bc_guidance_v1
+name: Base Reference Initial Field And BC Guidance V1
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-16T18:30:00+08:00'
+updated_at: '2026-07-16T18:30:00+08:00'
+created_from:
+  source_type: human_seed_base_guideline
+  trace_ids: []
+  case_id: null
+owner: human_seed_guideline
+scope:
+  level: case_family
+  confidence: medium
+  generalization_basis:
+  - reference-guided physical values are safe only when solver, mesh topology, zones,
+    and physics model match
+  required_context:
+    solvers: []
+    files:
+    - 0/*
+    - 0.orig/*
+    - constant/fvOptions
+    - constant/*Properties
+    - system/fvSchemes
+    - system/fvSolution
+    target_entries:
+    - internalField
+    - boundaryField
+    - fvOptions
+    - solvers
+    - relaxationFactors
+    physics_tags: []
+    error_types:
+    - numerical_instability
+    - floating_point_exception
+    - divergence
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+skill_mode: guidance
+stage: repair
+object: base_guideline
+mechanism:
+  name: trusted_reference_case_alignment
+  summary: Compare against a trusted matching reference before changing physical initial
+    fields, boundary conditions, fvOptions, or numerics.
+  operation_kind: reference_guided_repair
+  primary_target_entry: 0/* and system/constant dictionaries
+base_guideline: true
+basic_guideline_layer: true
+evolution_mutable: false

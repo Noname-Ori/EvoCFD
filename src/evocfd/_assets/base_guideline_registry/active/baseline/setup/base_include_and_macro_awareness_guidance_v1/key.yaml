@@ -1,0 +1,35 @@
+skill_id: base_include_and_macro_awareness_guidance_v1
+skill_type: setup
+retrieval:
+  error_types:
+  - dictionary_parse_error
+  - missing_entry
+  - boundary_field_inconsistent
+  log_patterns: []
+  affected_files:
+  - 0/*
+  - system/*
+  - constant/*
+  target_entries:
+  - '#include'
+  - $macro
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - program_coupling
+  - include
+  - macro
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

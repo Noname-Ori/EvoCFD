@@ -1,0 +1,59 @@
+review_status: restrict
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: approved
+  basis:
+  - source_replay_status: success
+    cost:
+      mcp_action_count: 4
+      openfoam_execution_count: 0
+      static_validation_count: 1
+      failed_result_count: 0
+    baseline_cost:
+      mcp_action_count: 6
+      openfoam_execution_count: 0
+      static_validation_count: 2
+      failed_result_count: 0
+    trace_id: e2e-tmr-atb-20260622-batch039-thermotype-guard
+maintenance:
+  latest:
+    action: restrict
+    score: 8
+    threshold: 25
+    created_at: '2026-06-24T11:29:32.175708+00:00'
+  latest_mcp_audit:
+    action: mcp_audit_repair
+    actions:
+    - cleared_guidance_tool_plan_templates
+    created_at: '2026-06-24T03:34:00.755484+00:00'
+    diagnostics:
+    - skill_id: repair_dictionary_parse_error_956c70
+      severity: error
+      issue_type: tool_plan_missing_required_argument
+      message: 'patch_dictionary_block action is missing required argument(s): relative_path,
+        block_name, block_body'
+      evidence:
+        tool_name: patch_dictionary_block
+        missing:
+        - relative_path
+        - block_name
+        - block_body
+merged_candidates:
+- proposal_id: proposal-repair_thermophysical_energy_solver_mismatch_984b22-32d956e4
+  candidate_skill_id: repair_thermophysical_energy_solver_mismatch_984b22
+  similarity: 0.7647058823529411
+  source_trace_ids:
+  - e2e-tmr-asj-20260623-batch048-turbulence-bounding-tools
+  created_at: '2026-06-24T03:33:22.512997+00:00'
+  diagnostics: []

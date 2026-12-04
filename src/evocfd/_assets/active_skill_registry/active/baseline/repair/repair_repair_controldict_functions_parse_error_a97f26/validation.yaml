@@ -1,0 +1,26 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After any modification, run validate_case_static to ensure no further parse errors.
+- validate_case_static must pass after repair
+- Ensure controlDict no longer contains a malformed functions block
+- Check that the solver can proceed (no further parse errors)
+- After repair, run validate_case_static to confirm no new static errors.
+- Optionally, run the solver (e.g., simpleFoam) to ensure the parse error is resolved
+  and no other issues arise.
+- Run validate_case_static to confirm the parse error is resolved.
+- Optionally run a solver dry-run (or a short actual run) to ensure no further errors.
+- After clearing the block, run validate_case_static to ensure no structural issues.
+- Run the solver to confirm the parse error is resolved.
+- Run validate_case_static
+- Confirm no fatal findings
+- Optionally inspect the controlDict to ensure functions block is empty
+- apply generated MCP repair actions
+- validate_case_static returns success
+- run_openfoam_solver returns success when execution is available

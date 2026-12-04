@@ -1,0 +1,40 @@
+skill_id: repair_implicit_ami_pressure_solver_bad_cast
+skill_type: repair
+retrieval:
+  error_types:
+  - bad_cast
+  - foam_fatal_error
+  log_patterns:
+  - Attempt to cast type lduPrimitiveMeshAssembly to type fvMesh
+  - faceAreaPairGAMGAgglomeration
+  - Using lduPrimitiveAssembly
+  affected_files:
+  - system/fvSolution
+  target_entries:
+  - solvers/p
+  fields:
+  - p
+  solvers:
+  - simpleFoam
+  equation_families:
+  - incompressible_pressure_velocity
+  matrix_types:
+  - assembled_ami
+  mesh_features:
+  - ami
+  - implicit_ami
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - fvSolution
+  - solver_block
+  - ami
+  scope_level: exact_signature
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: true
+negative_matches:
+  error_types:
+  - protected_mesh_edit
+  log_patterns: []

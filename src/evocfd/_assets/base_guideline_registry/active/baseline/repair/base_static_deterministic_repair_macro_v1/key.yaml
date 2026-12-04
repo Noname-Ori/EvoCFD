@@ -1,0 +1,67 @@
+skill_id: base_static_deterministic_repair_macro_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - field_dimension_contract_mismatch
+  - boundary_condition_required_entry_missing
+  - boundary_patch_value_missing
+  - invalid_freestream_patch_type
+  - thermophysical_thermotype_duplicate
+  - thermophysical_thermotype_entry_missing
+  - missing_model_required_initial_fields
+  - missing_initial_field_from_solver_entry
+  - local_include_file_missing
+  - boundary_patch_duplicate_with_include
+  - fvoptions_missing_cell_zone
+  - rho_simple_pressure_control_entry_invalid
+  - rho_simple_pressure_reference_missing
+  - missing_phase_turbulence_initial_fields
+  - fvsolution_combined_solver_preconditioner_token
+  - fvsolution_solver_preconditioner_incompatible
+  - dictionary_unquoted_regex_key
+  - post_patch_dictionary_unquoted_regex_key
+  - boundary_field_anonymous_nested_patch_body
+  - boundary_patch_type_mismatch
+  - boundary_patch_type_alias
+  - mesh_boundary_startface_order
+  - function_object_sampled_object_missing
+  - phase_mean_velocity_zero_alpha_risk
+  - boundary_field_inconsistent
+  - thermophysical_energy_temperature_mismatch
+  - absolute_pressure_nonpositive
+  - thermophysical_temperature_nonpositive
+  - thermophysical_internal_energy_nonpositive
+  - stale_refinement_level_file
+  files:
+  - 0/*
+  - constant/*
+  - system/*
+  - constant/polyMesh/boundary
+  - system/controlDict
+  - system/fvSolution
+  - system/fvOptions
+  target_entries:
+  - boundaryField
+  - fvSolution/solvers
+  - fvSolution/SIMPLE
+  - controlDict/functions
+  - fvOptions
+  fields: []
+  log_patterns: []
+  solvers: []
+  physics_tags:
+  - openfoam_static_contract
+  task_tags:
+  - base_macro
+  - deterministic_repair
+  - static_preflight
+  - router
+  scope_level: openfoam_static_contract
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types:
+  - numerical_instability_without_static_contract
+  log_patterns: []

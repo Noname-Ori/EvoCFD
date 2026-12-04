@@ -1,0 +1,70 @@
+skill_mode: guidance
+apply_when:
+- perfectGas sensibleInternalEnergy is the active thermo contract
+- An MCP tool is available to compute and apply the energy repair
+avoid_when:
+- Do not calculate and write a numeric e value in the LLM plan by hand
+- Do not guess Cp, Cv, molecular weight, or reference enthalpy
+- Do not change T, p, thermophysical constants, mesh, or turbulence model
+required_error_types: []
+required_tools:
+- validate_case_static
+allowed_tools:
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- read_openfoam_file
+- reconcile_perfect_gas_energy_temperature
+- validate_case_static
+scope:
+  level: exact_signature
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - constant/thermophysicalProperties
+    - 0/T
+    - 0/e
+    - system/fvSolution
+    target_entries:
+    - thermoType/energy
+    - thermoType/equationOfState
+    - internalField
+    physics_tags:
+    - perfectGas
+    - sensibleInternalEnergy
+    - compressible
+    error_types:
+    - thermophysical_internal_energy_nonpositive
+    - thermophysical_energy_temperature_mismatch
+    - missing_initial_field_from_solver_entry
+    - missing_model_required_initial_fields
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: thermophysical_initial_field_repair
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: perfect_gas_energy_from_temperature_mcp_delegation
+  summary: The skill tells the LLM when a thermophysical formula is required; MCP
+    tools read the case and compute/write the bounded energy field.
+  operation_kind: formula_guided_deterministic_mcp_repair
+required_evidence:
+- thermoType entries from thermophysicalProperties
+- current 0/T and 0/e state when present
+- static validation finding that identifies the energy issue
+anti_conditions:
+- generic guessed internal energy
+- manual arithmetic in the LLM response
+- changing user-specified thermo boundary values
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

@@ -1,0 +1,53 @@
+skill_id: postprocess_wall_cf_cp_missing_or_constant_20260726
+name: Postprocess Wall Cf Cp Missing Or Constant 20260726
+skill_type: postprocessing
+version: 1.0.0
+status: active
+created_at: '2026-08-05T13:34:31.901506+00:00'
+updated_at: '2026-08-05T13:34:31.901506+00:00'
+created_from:
+  source_type: seed_or_legacy_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    - constant/polyMesh/boundary
+    - 0/U
+    - 0/p
+    - postProcessing
+    target_entries:
+    - wallShearStress
+    - wall_cp_cf
+    - boundaryField
+    - patches
+    - internalField
+    - actual_points
+    - sampleDict
+    physics_tags:
+    - postprocess_reference_feedback
+    - wall_friction
+    - pressure_distribution
+    - computed_low
+    error_types:
+    - postprocess_reference_mismatch
+    - postprocess_physical_reference_mismatch
+    log_patterns:
+    - postprocess_series_physical_mismatch
+    - constant_like_actual
+    - actual_points
+    - patch bottom has no nonuniform vector value
+    - missing
+    - wallShearStress
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []

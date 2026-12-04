@@ -1,0 +1,123 @@
+{
+  "skill_id": "base_mesh_first_inspection_order_v1",
+  "skill_type": "setup",
+  "intent": "Use the mesh boundary file as the source of truth before assigning boundary conditions or reconciling fields.",
+  "retrieval_keys": {
+    "error_types": [
+      "boundary_field_inconsistent",
+      "missing_boundary_patch",
+      "extra_boundary_patch"
+    ],
+    "files": [
+      "constant/polyMesh/boundary"
+    ],
+    "target_entries": [
+      "boundaryField"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "mesh_inspection",
+      "boundary_conditions"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "boundary_field_inconsistent",
+      "missing_boundary_patch",
+      "extra_boundary_patch"
+    ],
+    "required_tools": [
+      "inspect_mesh_boundary"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not assume reference patch names match current mesh"
+    ],
+    "apply_when": [
+      "before creating 0 field files",
+      "when boundaryField validation fails",
+      "when transferring from a reference case with different patch names"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "high",
+      "generalization_basis": [
+        "OpenFOAM boundaryField must match polyMesh boundary"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "constant/polyMesh/boundary"
+        ],
+        "target_entries": [
+          "boundaryField"
+        ],
+        "physics_tags": [],
+        "error_types": [],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "diagnostic_guidance",
+      "can_modify_case": false,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "mesh_first_boundary_assignment",
+      "summary": "Use mesh patch names and types as the source of truth for boundaryField entries.",
+      "operation_kind": "diagnostic_guidance",
+      "primary_target_entry": "boundaryField"
+    },
+    "required_evidence": [
+      "constant/polyMesh/boundary patch names",
+      "patch types",
+      "patch role inference if available"
+    ],
+    "anti_conditions": [
+      "do not assume reference patch names match current mesh"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not assume reference patch names match current mesh"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}

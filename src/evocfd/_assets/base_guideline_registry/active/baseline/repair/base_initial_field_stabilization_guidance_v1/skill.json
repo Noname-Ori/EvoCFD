@@ -1,0 +1,171 @@
+{
+  "skill_id": "base_initial_field_stabilization_guidance_v1",
+  "skill_type": "repair",
+  "intent": "For startup numerical failures, inspect initial fields and only adjust internalField or boundaryField when there is direct evidence from the same field, reference case, or diagnostic tool.",
+  "retrieval_keys": {
+    "error_types": [
+      "numerical_instability",
+      "floating_point_exception",
+      "startup_divergence",
+      "startup_field_initialization",
+      "initial_field_mismatch",
+      "missing_file",
+      "missing_field_file",
+      "missing_initial_field_from_solver_entry",
+      "invalid_internal_field_syntax",
+      "field_dimension_mismatch",
+      "inlet_velocity_initial_jump",
+      "velocity_internal_field_exceeds_zero_boundary_values"
+    ],
+    "files": [
+      "0/*"
+    ],
+    "target_entries": [
+      "internalField",
+      "boundaryField"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [
+      "internalField",
+      "boundaryField",
+      "dimensions",
+      "uniform",
+      "nonuniform",
+      "bounding",
+      "first time step"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "initial_fields",
+      "numerical_stability",
+      "protected_description_values"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "numerical_instability",
+      "floating_point_exception",
+      "startup_divergence",
+      "missing_file",
+      "missing_field_file",
+      "missing_initial_field_from_solver_entry",
+      "missing_model_required_initial_fields",
+      "invalid_internal_field_syntax",
+      "field_dimension_mismatch"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "read_openfoam_file",
+      "find_reference_field_file",
+      "copy_field_file_from_reference",
+      "reconcile_boundary_fields",
+      "create_field_file",
+      "inspect_boundary_condition_health",
+      "set_internal_field_from_boundary_value",
+      "patch_dictionary_entry",
+      "patch_boundary_field",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not invent values",
+      "do not copy arbitrary boundary value into unrelated fields"
+    ],
+    "apply_when": [
+      "solver fails at or near first step",
+      "field initial value conflicts with clear nonzero boundary evidence",
+      "static or diagnostic evidence recommends set_internal_field_from_boundary_value"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "initial field values can trigger startup divergence"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/*"
+        ],
+        "target_entries": [
+          "internalField",
+          "boundaryField"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "numerical_instability",
+          "floating_point_exception",
+          "missing_file",
+          "missing_field_file",
+          "missing_initial_field_from_solver_entry",
+          "missing_model_required_initial_fields",
+          "invalid_internal_field_syntax",
+          "field_dimension_mismatch"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "patch_dictionary_entry",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "evidence_backed_initial_field_stabilization",
+      "summary": "Patch unsafe initial fields only when same-field boundary or reference evidence supports the value.",
+      "operation_kind": "patch_dictionary_entry",
+      "primary_target_entry": "internalField"
+    },
+    "required_evidence": [
+      "same-field boundary value",
+      "reference case field",
+      "diagnostic recommending initial field repair",
+      "field dimensions and patch role",
+      "same-field reference dimensions before changing pressure-like field dimensions"
+    ],
+    "anti_conditions": [
+      "do not invent values",
+      "do not copy arbitrary boundary value into unrelated fields"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not invent values",
+    "do not copy arbitrary boundary value into unrelated fields"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}

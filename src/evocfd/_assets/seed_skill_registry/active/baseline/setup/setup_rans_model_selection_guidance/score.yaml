@@ -1,0 +1,7 @@
+score:
+  value: 70
+  confidence: medium
+  successes: 0
+  failures: 0
+  notes:
+  - Seeded from 027/029 hand tuning; needs broad validation before automatic adoption.

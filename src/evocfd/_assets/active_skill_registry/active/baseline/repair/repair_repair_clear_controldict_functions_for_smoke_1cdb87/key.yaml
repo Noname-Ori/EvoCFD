@@ -1,0 +1,38 @@
+skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+skill_type: repair
+retrieval:
+  error_types:
+  - function_object_sample_cell_missing
+  log_patterns:
+  - Sample cell could not be found at position
+  - Sample cell could not be found at position (1 0.2 0.05)
+  affected_files:
+  - system/controlDict
+  target_entries:
+  - functions
+  fields:
+  - Ux
+  - Uz
+  - epsilon
+  - k
+  - p
+  - Uy
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - ami
+  physics_tags:
+  - RAS
+  - incompressible
+  - kEpsilon
+  - turbulent
+  mesh_conditions: []
+  task_tags:
+  - initial_setup
+  - setup
+  - smoke_test
+negative_matches:
+  error_types: []
+  log_patterns: []

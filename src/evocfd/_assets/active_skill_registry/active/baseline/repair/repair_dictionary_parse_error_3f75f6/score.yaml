@@ -1,0 +1,22 @@
+score:
+  current: 62
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 0
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 1
+  failure: 1
+  policy_rejected: 0
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: cf26_of40_tmr33_3r_sk23_0730-r3-168
+  outcome: workflow_success
+  score_delta: 8
+  token_delta: null

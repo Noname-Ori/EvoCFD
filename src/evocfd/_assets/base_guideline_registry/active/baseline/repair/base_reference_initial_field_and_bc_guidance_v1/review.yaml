@@ -1,0 +1,5 @@
+review:
+  required: false
+  reason: medium-risk guidance; edits are allowed only with trusted matching reference
+    evidence
+  reviewer: human_optional

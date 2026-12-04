@@ -1,0 +1,45 @@
+skill_id: base_case_setup_overall_workflow_v1
+skill_type: setup
+retrieval:
+  error_types: []
+  log_patterns: []
+  affected_files: []
+  target_entries: []
+  fields:
+  - k
+  - epsilon
+  - omega
+  - nuTilda
+  - nut
+  - R
+  - v2
+  - f
+  - alphat
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - RANS
+  - SpalartAllmaras
+  - kEpsilon
+  - RNGkEpsilon
+  - realizableKE
+  - kOmega
+  - kOmegaSST
+  - v2f
+  - RSM
+  - turbulence_model_selection
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - setup_workflow
+  - openfoam_case
+  scope_level: universal
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

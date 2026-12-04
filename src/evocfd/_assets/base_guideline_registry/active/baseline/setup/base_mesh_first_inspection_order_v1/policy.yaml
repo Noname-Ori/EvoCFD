@@ -1,0 +1,60 @@
+skill_mode: guidance
+apply_when:
+- before creating 0 field files
+- when boundaryField validation fails
+- when transferring from a reference case with different patch names
+avoid_when: &id001
+- do not assume reference patch names match current mesh
+required_error_types:
+- boundary_field_inconsistent
+- missing_boundary_patch
+- extra_boundary_patch
+required_tools:
+- inspect_mesh_boundary
+allowed_tools:
+- inspect_case
+- inspect_mesh_boundary
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: high
+  generalization_basis:
+  - OpenFOAM boundaryField must match polyMesh boundary
+  required_context:
+    solvers: []
+    files:
+    - constant/polyMesh/boundary
+    target_entries:
+    - boundaryField
+    physics_tags: []
+    error_types: []
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: diagnostic_guidance
+  can_modify_case: false
+  requires_llm_confirmation: false
+mechanism:
+  name: mesh_first_boundary_assignment
+  summary: Use mesh patch names and types as the source of truth for boundaryField
+    entries.
+  operation_kind: diagnostic_guidance
+  primary_target_entry: boundaryField
+required_evidence:
+- constant/polyMesh/boundary patch names
+- patch types
+- patch role inference if available
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

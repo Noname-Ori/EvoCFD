@@ -1,0 +1,50 @@
+skill_id: repair_postprocess_slow_convergence_relaxation_controls
+skill_type: repair
+retrieval:
+  error_types:
+  - postprocess_reference_mismatch
+  - postprocess_physical_reference_mismatch
+  - numerical_instability
+  log_patterns:
+  - not_converged
+  - convergence_assessment
+  - residuals are stalled
+  - residuals have plateaued
+  - over-conservative relaxation
+  - convergence floor
+  - stabilize_numerics
+  affected_files:
+  - system/fvSolution
+  target_entries:
+  - relaxationFactors
+  - relaxationFactors/fields/p
+  - relaxationFactors/equations/U
+  - relaxationFactors/equations/nuTilda
+  fields:
+  - U
+  - p
+  - nuTilda
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - postprocess_reference_feedback
+  - convergence_not_converged
+  - numerical_stabilization
+  - slow_convergence
+  mesh_conditions: []
+  task_tags:
+  - postprocess_feedback
+  - postprocess_repair
+  - numerical_stabilization
+  - slow_convergence
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: false
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

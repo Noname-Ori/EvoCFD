@@ -1,0 +1,55 @@
+skill_id: repair_repair_missing_boundary_patches_c1f5c7
+skill_type: repair
+retrieval:
+  error_types:
+  - boundary_field_inconsistent
+  - boundary_patch_type_mismatch
+  log_patterns:
+  - 'field contains patches not present in mesh: bottom_wall, top_wall'
+  - 'field is missing mesh patches: bottom, top'
+  - 'field contains patches not present in mesh: (body|upperWall|lowerWall), airIntake,
+    frontAndBack, inlet'
+  - 'field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack'
+  - 'field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack,
+    inlet'
+  - 'field contains patches not present in mesh: frontAndBack'
+  - 'field is missing mesh patches: back, bottom, front, inlet1, inlet2, innerWall,
+    top'
+  - mesh patch back has type empty, but field patch .* uses type calculated; expected
+    empty
+  - mesh patch back has type empty, but field patch .* uses type zeroGradient; expected
+    empty
+  - mesh patch front has type empty, but field patch .* uses type calculated; expected
+    empty
+  - mesh patch front has type empty, but field patch .* uses type zeroGradient; expected
+    empty
+  - 'field contains patches not present in mesh: airfoil'
+  - 'field is missing mesh patches: wing'
+  affected_files:
+  - 0/U
+  - 0/epsilon
+  - 0/k
+  - 0/nut
+  - 0/p
+  - 0/omega
+  target_entries:
+  - missing_patches
+  fields:
+  - U
+  - epsilon
+  - k
+  - nut
+  - p
+  - omega
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - empty
+  physics_tags: []
+  mesh_conditions: []
+  task_tags: []
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,32 @@
+skill_mode: guidance
+apply_when:
+- The case has been set up with a system/fvSolution file that contains a SIMPLE block.
+- The solver log contains a FATAL IO ERROR with 'Found { but expected }' pointing
+  to system/fvSolution.
+- The solver log contains FOAM FATAL IO ERROR with 'Found { but expected }' pointing
+  to system/fvSolution SIMPLE block.
+avoid_when:
+- Do not hardcode a SIMPLE block body that may differ from the intended block in the
+  case.
+- Do not replace the entire fvSolution file without inspecting its current content.
+- error is not a dictionary parse error
+- error is not about extraneous braces
+- the problem is a missing closing brace rather than an extra opening brace
+- Do not invent solver-specific parameters unless they match the original intent.
+- Do not replace the entire fvSolution file; only modify the SIMPLE block.
+- do not edit protected mesh files
+- do not apply without matching current failure evidence
+required_error_types:
+- dictionary_parse_error
+required_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- validate_case_static
+- analyze_solver_log
+- run_openfoam_solver
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

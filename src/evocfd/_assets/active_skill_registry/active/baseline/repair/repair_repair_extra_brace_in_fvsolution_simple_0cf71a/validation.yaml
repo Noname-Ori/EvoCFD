@@ -1,0 +1,18 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After patching the SIMPLE block, run validate_case_static and confirm zero fatal
+  findings.
+- If validate_case_static reports any remaining dictionary errors, inspect the file
+  again and repeat the fix.
+- apply the selected MCP actions
+- run validate_case_static after the modification
+- apply generated MCP repair actions
+- validate_case_static returns success
+- run_openfoam_solver returns success when execution is available

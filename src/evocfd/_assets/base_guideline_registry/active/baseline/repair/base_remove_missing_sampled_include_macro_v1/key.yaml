@@ -1,0 +1,31 @@
+skill_id: base_remove_missing_sampled_include_macro_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - function_object_sampled_object_missing
+  log_patterns:
+  - failed lookup of sampled.
+  - Could not locate subRegion
+  affected_files:
+  - system/controlDict
+  target_entries:
+  - functions
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_macro
+  - structural_dictionary_repair
+  - optional_post_processing
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,35 @@
+allowed_tools:
+- inspect_case
+- inspect_mesh_boundary
+- infer_patch_roles
+- inspect_openfoam_dict
+- read_openfoam_file
+- normalize_turbulence_model_names
+- apply_komega_sst_rans_template
+- normalize_turbulence_transport_numerics
+- set_limit_temperature_startup_guard
+- validate_case_static
+recommended_sequence:
+- inspect_case
+- inspect_mesh_boundary
+- infer_patch_roles
+- inspect_openfoam_dict
+- apply_komega_sst_rans_template
+- normalize_turbulence_transport_numerics
+- set_limit_temperature_startup_guard
+- validate_case_static
+tool_constraints:
+  apply_komega_sst_rans_template:
+    only_when:
+    - simulationType is RAS
+    - external aero, airfoil, wing, separated boundary layer, or adverse-pressure-gradient
+      evidence is present
+    - current model is inherited from an internal-flow reference or no model-specific
+      user instruction exists
+    forbidden_when:
+    - user explicitly requested another model
+    - laminar/LES/DNS is required
+  set_limit_temperature_startup_guard:
+    only_for:
+    - compressible thermophysical startup
+    - perfectGas or temperature-based thermo

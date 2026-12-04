@@ -1,0 +1,33 @@
+skill_id: repair_repair_fvoptions_missing_cellzone_3c18d4
+name: Repair Repair Fvoptions Missing Cellzone 3C18D4
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-20T12:06:29.976073+00:00'
+updated_at: '2026-06-24T03:34:35.535009+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - tmr-workflow-2dzp-001
+  segment_id: tmr-workflow-2dzp-001:repair:0
+  case_id: 2DZP
+owner: human_or_agent
+skill_mode: macro_tool_plan
+stage: repair
+object: case_structure
+mechanism:
+  name: remove_inherited_fvoptions_with_missing_cellzone
+  summary: When a case inherits system/fvOptions that references a cellZone not present
+    in the mesh, replace the file with a minimal fvOptions dictionary containing no
+    options.
+  target_entries: []
+  fields: []
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - no_cell_zones
+  error_types:
+  - fvoptions_missing_cell_zone
+  log_patterns: []

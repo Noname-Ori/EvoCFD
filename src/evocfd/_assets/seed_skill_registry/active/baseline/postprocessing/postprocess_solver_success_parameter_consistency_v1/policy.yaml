@@ -1,0 +1,98 @@
+skill_mode: guidance
+apply_when:
+- A solver run completed successfully and postprocess_quality_feedback is present.
+- Reference feedback or user intent exposes explicit physical parameters, requested
+  wall patch, or normalization constants.
+- Original case text exposes explicit Spalart-Allmaras `nuTilda` freestream/internal
+  values or boundary-condition roles that can be compared against the generated case.
+avoid_when:
+- Do not run before solver execution has succeeded.
+- Do not change mesh files.
+- Do not change RANS model, viscosity, freestream velocity, wall patch, or normalization
+  values unless they contradict explicit user/reference evidence.
+- Do not treat magUInf as the solver inlet velocity; verify 0/U internalField and
+  inlet/outlet boundaryField separately.
+- Do not extend solver time or tune numerics before checking direct parameter inconsistency
+  evidence, except for a field-specific nuTilda transport fallback when this same
+  repair changes a zero SpalartAllmaras nuTilda seed to a nonzero freestream value.
+required_error_types: []
+required_tools: []
+allowed_tools:
+- compare_postprocessing_results
+- inspect_control_dict_functions
+- inspect_mesh_boundary
+- inspect_openfoam_dict
+- patch_boundary_field
+- patch_dictionary_entry
+- prepare_solver_continuation_from_latest_time
+- read_openfoam_file
+- render_postprocessing_visualization
+- set_field_relaxation_factors
+- set_transport_solver_fallback
+- validate_case_static
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - 0/U
+    - 0/p
+    - 0/nuTilda
+    - 0/nut
+    - constant/transportProperties
+    - constant/turbulenceProperties
+    - system/controlDict
+    - postprocess_reference_spec
+    target_entries:
+    - U_inf
+    - internalField
+    - boundaryField
+    - magUInf
+    - rhoInf
+    - nu
+    - RASModel
+    - SpalartAllmaras
+    - nuTilda
+    - nuTilda_freestream
+    - normalization
+    - wallShearStress
+    - patch
+    physics_tags:
+    - postprocess_reference_feedback
+    - physical_quality_mismatch
+    - wall_friction
+    - boundary_layer
+    - rans_wall_treatment
+    error_types:
+    - postprocess_physical_reference_mismatch
+    - postprocess_reference_mismatch
+    log_patterns:
+    - postprocess_series_physical_mismatch
+    - postprocess_reference_mismatch
+    - computed_high
+    - computed_low
+    - constant_like_actual
+    - normalization
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: postprocess_explicit_parameter_consistency
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  trigger_phase: postprocess_quality_feedback_after_solver_success
+  primary_target_entry: explicit_user_or_reference_parameter_consistency
+required_evidence:
+- external_repair_evidence.postprocess_quality_feedback
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

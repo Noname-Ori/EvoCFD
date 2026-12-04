@@ -1,0 +1,35 @@
+skill_id: repair_repair_missing_fvschemes_laplacian_tt_dd5a26
+name: Repair Repair Missing Fvschemes Laplacian Tt Dd5A26
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-23T15:26:58.173621+00:00'
+updated_at: '2026-06-23T15:26:58.173621+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-openfoam_tutorial_failed_regression-basic_scalartransportfoam_pitzdaily-20260623-batch053
+  segment_id: e2e-openfoam_tutorial_failed_regression-basic_scalartransportfoam_pitzdaily-20260623-batch053:repair:0
+  case_id: scalar_pitzDaily
+owner: human_or_agent
+skill_mode: guidance
+stage: repair
+object: system_fvSchemes
+mechanism:
+  name: missing_fvschemes_laplacian_entry_scalar_transport
+  summary: Add the missing laplacian(DT,T) scheme entry in system/fvSchemes/laplacianSchemes
+    when scalarTransportFoam fails with a missing_fvschemes_entry error.
+  target_entries:
+  - laplacianSchemes/laplacian(DT,T)
+  fields:
+  - T
+  solvers:
+  - scalarTransportFoam
+  equation_families:
+  - laplacian
+  matrix_types: []
+  mesh_features: []
+  error_types:
+  - missing_fvschemes_entry
+  log_patterns:
+  - Entry 'laplacian(DT,T)' not found

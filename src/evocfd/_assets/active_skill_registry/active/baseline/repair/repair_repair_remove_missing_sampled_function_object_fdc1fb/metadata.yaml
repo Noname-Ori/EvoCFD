@@ -1,0 +1,39 @@
+skill_id: repair_repair_remove_missing_sampled_function_object_fdc1fb
+name: Repair Repair Remove Missing Sampled Function Object Fdc1Fb
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-24T04:41:11.809164+00:00'
+updated_at: '2026-06-24T04:41:11.809164+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-tmr-asj-internal-init-asj-20260624-batch056
+  segment_id: e2e-tmr-asj-internal-init-asj-20260624-batch056:repair:0
+  case_id: asj_compressible_rans
+owner: human_or_agent
+skill_mode: guidance
+stage: repair
+object: system_controlDict
+mechanism:
+  name: remove_sampled_function_object_missing_surface
+  summary: When a sampled function object in system/controlDict includes references
+    to missing STL surface files, causing a fatal startup error, the function object
+    block can be removed from the controlDict include chain to allow the solver to
+    proceed, provided surface sampling is not required for the current workflow.
+  target_entries:
+  - functions
+  fields: []
+  solvers:
+  - rhoSimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  error_types:
+  - function_object_sampled_object_missing
+  log_patterns:
+  - could not locate subregion
+  - failed lookup of sampled.
+  - could not locate subregion "sampled.plane-0.25"
+  - could not locate subregion "sampled.plane-0.45"
+  - could not locate subregion "sampled.plane-0.55"

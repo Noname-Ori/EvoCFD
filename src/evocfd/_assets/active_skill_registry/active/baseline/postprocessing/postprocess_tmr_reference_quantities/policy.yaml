@@ -1,0 +1,90 @@
+skill_mode: guidance
+apply_when:
+- The user requests validation quantities, post-processing, or comparison with TMR
+  reference results.
+- The target case is an OpenFOAM case or a case being generated from description plus
+  mesh.
+- If used from repair, a solver run has completed successfully and postprocess feedback
+  is present.
+avoid_when:
+- Do not invent geometry-specific sample stations, reference areas, reference lengths,
+  or freestream normalization values.
+- Do not copy non-tutorial TMR case configuration files as reference setup inputs.
+- Do not remove existing user-defined functionObjects unless static/runtime evidence
+  identifies them as defective.
+required_error_types: []
+required_tools:
+- infer_tmr_postprocess_targets
+allowed_tools:
+- assess_openfoam_convergence
+- collect_postprocessing_outputs
+- compare_postprocessing_results
+- extract_openfoam_postprocessing_results
+- infer_tmr_postprocess_targets
+- inspect_control_dict_functions
+- inspect_mesh_boundary
+- render_postprocessing_report
+- render_postprocessing_visualization
+- upsert_openfoam_postprocessing
+- validate_case_static
+- validate_openfoam_file_content
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    - postProcessing
+    - constant/polyMesh/boundary
+    target_entries:
+    - postprocess_requests
+    - reference_spec
+    - target_ids
+    - required_inputs
+    - wall_cp_cf
+    - force_coefficients
+    - line_profiles
+    physics_tags:
+    - airfoil
+    - wing
+    - flat_plate
+    - bump
+    - hump
+    - channel
+    - asbl
+    - boundary_layer
+    - jet
+    - rans
+    error_types:
+    - function_object_missing
+    - postprocessing_missing
+    - reference_quantity_requested
+    - postprocess_reference_mismatch
+    log_patterns:
+    - postprocess_requests
+    - tmr_reference_compare
+    - missing_inputs
+    - reference_spec
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: postprocess_function_object_insertion
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  trigger_phase: postprocess_request_or_postprocess_feedback
+  primary_target_entry: system/controlDict/functions
+required_evidence:
+- intent.postprocess_requests or external_repair_evidence.postprocess_quality_feedback
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

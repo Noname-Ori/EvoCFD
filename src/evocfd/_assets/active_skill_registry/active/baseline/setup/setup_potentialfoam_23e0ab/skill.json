@@ -1,0 +1,126 @@
+{
+  "skill_id": "setup_potentialfoam_23e0ab",
+  "skill_type": "setup",
+  "intent": "Reuse a validated setup-stage inspection, boundary reconciliation, and static validation pattern.",
+  "retrieval_keys": {
+    "error_types": [],
+    "files": [
+      "0/U",
+      "constant/polyMesh/boundary",
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution"
+    ],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [
+      "potentialFoam"
+    ],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "2d",
+      "incompressible",
+      "inviscid",
+      "openfoam_case",
+      "potential_flow",
+      "setup",
+      "steady"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "infer_patch_roles",
+      "inspect_case",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "infer_patch_roles",
+      "inspect_case",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not edit protected mesh files",
+      "do not override explicit user boundary requirements"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": null,
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not edit protected mesh files",
+    "do not override explicit user boundary requirements"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "template-inspect_case",
+      "tool_name": "inspect_case",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-infer_patch_roles",
+      "tool_name": "infer_patch_roles",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-reconcile_boundary_fields",
+      "tool_name": "reconcile_boundary_fields",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "apply setup-stage MCP actions",
+    "validate_case_static returns success",
+    "solver execution should be attempted after successful setup validation"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 94.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

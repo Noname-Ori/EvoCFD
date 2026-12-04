@@ -1,0 +1,38 @@
+skill_id: setup_setup_inspect_before_patch_boundary_055eea
+skill_type: setup
+retrieval:
+  error_types:
+  - setup_openfoam_case
+  log_patterns: []
+  affected_files:
+  - 0/U
+  - 0/p
+  - system/controlDict
+  - system/fvSchemes
+  - system/fvSolution
+  target_entries:
+  - application
+  fields:
+  - U
+  - p
+  solvers:
+  - potentialFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - external_flow
+  - incompressible
+  - inviscid
+  - potential_flow
+  - steady
+  mesh_conditions:
+  - patches:cylinder,defaultFaces,down,left,right,up
+  task_tags:
+  - boundary_condition_setup
+  - openfoam_case
+  - reconcile
+  - setup
+negative_matches:
+  error_types: []
+  log_patterns: []

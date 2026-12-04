@@ -1,0 +1,12 @@
+allowed_tools:
+- reconcile_field_dimensions
+- validate_case_static
+recommended_sequence:
+- reconcile_field_dimensions
+- validate_case_static
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

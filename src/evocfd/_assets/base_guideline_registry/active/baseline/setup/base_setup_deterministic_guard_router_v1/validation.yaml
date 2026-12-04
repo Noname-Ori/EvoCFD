@@ -1,0 +1,16 @@
+success_criteria:
+  static:
+  - validate_case_static completes after mutating setup guards
+  execution: []
+evidence_required:
+- triggering_context
+- inserted_guard_actions
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Record the deterministic setup guard skill whenever llm-setup:auto or llm-setup:guard
+  actions are inserted.
+- Every mutating setup guard must be followed by validate_case_static.
+- If the deterministic guard cannot satisfy validation, fall back to static repair,
+  retrieved guidance, or LLM setup revision.

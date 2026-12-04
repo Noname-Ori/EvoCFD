@@ -1,0 +1,65 @@
+skill_mode: guidance
+apply_when:
+- The error log indicates a parse error in system/controlDict at the functions block.
+- The functions block is either empty or contains only non-essential optional function
+  objects.
+- Parse error FOAM FATAL IO ERROR with 'Found { but expected }' in system/controlDict
+  at functions block
+- The functions block body is solely `{}` or an empty brace pair after inspection
+- The solver log contains a FOAM FATAL IO ERROR with message 'Found { but expected
+  }' in system/controlDict at a line inside the functions block.
+- The functions block is not essential for the simulation (e.g., no required function
+  objects).
+- The functions block in system/controlDict is malformed and cannot be parsed.
+- The error is a dictionary parse error with 'Found { but expected }' in system/controlDict
+- The functions block is empty or contains only a stray brace pair (check with inspect_openfoam_dict)
+- 'The solver log contains ''FOAM FATAL IO ERROR: Found { but expected }'' in system/controlDict'
+- The functions block exists and contains a stray brace
+- No other fatal static errors are present
+avoid_when:
+- Do not edit the block without first inspecting its content.
+- Do not remove the functions block if it contains essential user-defined function
+  objects.
+- functions block contains essential function objects required for simulation, such
+  as probes, forces, or user-defined objects
+- Do not attempt to add function objects
+- Do not edit any other blocks in controlDict
+- functions block contains user-defined function objects
+- parse error originates from outside the functions block
+- Do not edit 0/* field files or constant/* files as part of this repair.
+- Do not modify any other block or entry in system/controlDict.
+- Do not remove the functions block if it contains function objects that are not the
+  cause of the parse error.
+- the block is required for the simulation (e.g., probes, forces)
+- the functions block contains user-defined function objects that are correctly formatted
+  and essential
+- the parse error can be fixed by adding the missing include file without removing
+  the entire block
+- Do not edit other parts of controlDict without specific evidence.
+- Do not modify other blocks in system/controlDict.
+- Do not remove the functions block if it contains user-defined function objects;
+  instead, fix the brace issue locally.
+- functions block contains essential function objects that cannot be removed
+- Do not attempt to add function objects without user guidance
+- Do not modify other dictionary blocks
+- Do not overwrite the entire controlDict
+- error does not contain 'Found { but expected }'
+- error is not dictionary_parse_error
+- functions block is not the root cause
+- do not edit protected mesh files
+- do not apply without matching current failure evidence
+required_error_types:
+- dictionary_parse_error
+required_tools:
+- patch_dictionary_block
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- read_openfoam_file
+- validate_case_static
+- analyze_solver_log
+- run_openfoam_solver
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

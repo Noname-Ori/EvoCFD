@@ -1,0 +1,119 @@
+{
+  "skill_id": "setup_simplefoam_c3992c",
+  "skill_type": "setup",
+  "intent": "Reuse a validated setup-stage inspection, boundary reconciliation, and static validation pattern.",
+  "retrieval_keys": {
+    "error_types": [],
+    "files": [
+      "0/U",
+      "0/k",
+      "0/nut",
+      "0/omega",
+      "0/p",
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution"
+    ],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "external_flow",
+      "incompressible",
+      "openfoam_case",
+      "rans",
+      "setup",
+      "steady",
+      "turbulent"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "inspect_case",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not edit protected mesh files",
+      "do not override explicit user boundary requirements"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": null,
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not edit protected mesh files",
+    "do not override explicit user boundary requirements"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "template-inspect_case",
+      "tool_name": "inspect_case",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-reconcile_boundary_fields",
+      "tool_name": "reconcile_boundary_fields",
+      "arguments": {
+        "case_path": "${case_path}",
+        "apply_missing": true
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "apply setup-stage MCP actions",
+    "validate_case_static returns success",
+    "solver execution should be attempted after successful setup validation"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 44.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

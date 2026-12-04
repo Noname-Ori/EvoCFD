@@ -1,0 +1,111 @@
+skill_id: setup_adapt_initial_fields_to_mesh_da5940
+skill_type: setup
+retrieval:
+  error_types:
+  - setup_openfoam_case
+  - fvsolution_pressure_control_legacy_density_limit
+  - fvsolution_pressure_reference_missing
+  - dictionary_macro_block_alias_regex_risk
+  - boundary_field_inconsistent
+  - boundary_patch_type_mismatch
+  log_patterns: []
+  affected_files:
+  - 0/T
+  - 0/U
+  - 0/alphat
+  - 0/epsilon
+  - 0/k
+  - 0/nut
+  - 0/p
+  - 0/tracer0
+  - constant/thermophysicalProperties
+  - system/controlDict
+  - system/fvSchemes
+  - system/fvSolution
+  - system/fieldTransfer
+  - system/fvOptions
+  - 0/*
+  target_entries:
+  - application
+  - boundaryField
+  - deltaT
+  - endTime
+  - functions
+  - relaxationFactors
+  - writeControl
+  - writeInterval
+  - SIMPLE
+  - functions/sampled
+  - fvOptions
+  - pRefCell
+  - pRefPoint
+  - pRefValue
+  - rhoMax
+  - rhoMin
+  - sampled
+  - boundaryField/inlet_air
+  - boundaryField/inlet_fuel
+  - ddtSchemes
+  - solvers/h
+  fields:
+  - T
+  - U
+  - alphat
+  - epsilon
+  - k
+  - nut
+  - p
+  - tracer0
+  - e
+  - rho
+  - h
+  solvers:
+  - rhoSimpleFoam
+  - any compressible
+  - any compressible solvers
+  equation_families:
+  - energy
+  - turbulence
+  - pressure
+  matrix_types: []
+  mesh_features:
+  - empty
+  - patch
+  - symmetry
+  - wall
+  - wedge
+  - boundary_patches
+  - extra_patches
+  - missing_patches
+  - patch_mismatch
+  physics_tags:
+  - compressible
+  - external_flow
+  - rans
+  - turbulent
+  - axisymmetric
+  - steady
+  - subsonic
+  - transonic
+  - RANS
+  - jet
+  - 2d
+  - coflowing_jet
+  mesh_conditions:
+  - patches with role types
+  - patches:back,bottom,front,inlet,jet,jetwall,outlet,top
+  - patches:back,front,jet,jetwall,out
+  - patches:back,bottom,front,inlet,outlet,top
+  - boundary_patches_changed
+  task_tags:
+  - boundary_adaptation
+  - initial_fields
+  - openfoam_case
+  - setup
+  - setup_openfoam_case
+  - mesh_adaptation
+  - reference_case_setup
+  - reconcile_boundary
+negative_matches:
+  error_types: []
+  log_patterns: []

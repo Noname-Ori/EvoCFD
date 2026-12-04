@@ -1,0 +1,186 @@
+{
+  "skill_id": "base_field_dimension_contract_macro_v1",
+  "skill_type": "repair",
+  "intent": "Repair a uniquely identified OpenFOAM field dimension mismatch, then reconcile every other field whose dimensions are fixed by an explicit field or solver-family contract.",
+  "retrieval_keys": {
+    "error_types": [
+      "field_dimension_mismatch"
+    ],
+    "files": [
+      "0/*"
+    ],
+    "target_entries": [
+      "dimensions"
+    ],
+    "fields": [
+      "U",
+      "T",
+      "k",
+      "epsilon",
+      "omega",
+      "nu",
+      "nut",
+      "mu",
+      "mut",
+      "rho",
+      "h",
+      "e",
+      "alphat",
+      "alpha.*",
+      "p",
+      "p_rgh"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "Different dimensions for",
+      "dimension mismatch"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "compressible",
+      "incompressible",
+      "turbulent",
+      "multiphase"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_macro",
+      "deterministic_repair",
+      "field_dimensions"
+    ],
+    "scope_level": "openfoam_physical_contract",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "field_dimension_mismatch"
+    ],
+    "required_tools": [
+      "reconcile_field_dimensions",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "reconcile_field_dimensions",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not edit phi or unknown custom fields without formulation-specific contract evidence.",
+      "Do not change internalField, boundaryField, solver selection, or thermophysical model.",
+      "Do not infer pressure dimensions when solver and thermophysical context are inconclusive."
+    ],
+    "apply_when": [
+      "analyze_solver_log reports field_dimension_mismatch",
+      "signature evidence includes valid found_dimensions and expected_dimensions",
+      "the logged mismatch uniquely identifies one primary field contract"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "exact_signature",
+      "confidence": "high",
+      "generalization_basis": [
+        "Core OpenFOAM fields have fixed physical dimensions.",
+        "Contextual alphat dimensions are fixed by the selected wall-function family.",
+        "The solver log provides found and expected dimension sets."
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/*"
+        ],
+        "target_entries": [
+          "dimensions"
+        ],
+        "physics_tags": [
+          "compressible",
+          "incompressible",
+          "turbulent",
+          "multiphase"
+        ],
+        "error_types": [
+          "field_dimension_mismatch"
+        ],
+        "log_patterns": [
+          "Different dimensions for"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [
+          "0/phi"
+        ],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "bounded_case_dimension_contract_reconciliation",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "unique_field_dimension_contract_repair",
+      "summary": "Match one logged mismatch, then reconcile all field dimensions that have deterministic case-context contracts.",
+      "operation_kind": "reconcile_field_dimensions",
+      "primary_target_entry": "dimensions"
+    },
+    "required_evidence": [
+      "field_dimension_mismatch signature",
+      "found_dimensions and expected_dimensions from the solver log",
+      "exactly one primary field matching the logged mismatch",
+      "case-level solver or thermophysical context for formulation-dependent pressure fields"
+    ],
+    "anti_conditions": [
+      "Do not infer phi or unknown custom-field dimensions from field name alone.",
+      "Skip when the logged mismatch has no unique primary contract match."
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not edit phi or unknown custom fields without formulation-specific contract evidence.",
+    "Do not change internalField, boundaryField, solver selection, or thermophysical model.",
+    "Do not infer pressure dimensions when solver and thermophysical context are inconclusive."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "reconcile-field-dimensions",
+      "tool_name": "reconcile_field_dimensions",
+      "arguments": {
+        "case_path": "${case_path}",
+        "found_dimensions": "${found_dimensions}",
+        "expected_dimensions": "${expected_dimensions}",
+        "repair_case_contract_violations": true
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static succeeds after the dimensions-only patches",
+    "every changed 0/* dimensions entry has a recorded deterministic contract source",
+    "the next solver run removes or advances beyond the original dimension mismatch"
+  ],
+  "history": []
+}

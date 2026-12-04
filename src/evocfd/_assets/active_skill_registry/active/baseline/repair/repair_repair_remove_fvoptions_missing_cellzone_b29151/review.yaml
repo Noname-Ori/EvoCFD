@@ -1,0 +1,55 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment shows a successful repair of a fatal validate_case_static
+      error (fvoptions_missing_cell_zone) by removing the entire system/fvOptions
+      file. The file contained only a porosity1 block referencing a non-existent cellZone
+      porousZone. The mesh had no cellZones. The repair allowed the solver to run
+      successfully. This is a reusable pattern when the fvOptions file is limited
+      to the problematic block and the user does not need fvOptions.
+    segment_id: e2e-tmr-2dzp-20260621-batch003:repair:0
+merged_candidates:
+- proposal_id: proposal-repair_fvoptions_missing_cell_zone_4ba22a-c90820f3
+  candidate_skill_id: repair_fvoptions_missing_cell_zone_4ba22a
+  similarity: 0.7142857142857143
+  source_trace_ids:
+  - e2e-tmr-2dzp-20260622-batch014-regression
+  created_at: '2026-06-21T16:12:30.802999+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_remove_fvoptions_missing_cellzone_b29151
+    candidate_skill_id: repair_fvoptions_missing_cell_zone_4ba22a
+    similarity: 0.7142857142857143
+    threshold: 0.62
+maintenance:
+  latest_mcp_audit:
+    action: mcp_audit_repair
+    actions:
+    - cleared_guidance_tool_plan_templates
+    created_at: '2026-06-24T03:31:39.025375+00:00'
+    diagnostics:
+    - skill_id: repair_repair_remove_fvoptions_missing_cellzone_b29151
+      severity: error
+      issue_type: tool_plan_missing_required_argument
+      message: 'write_openfoam_file action is missing required argument(s): relative_path,
+        content'
+      evidence:
+        tool_name: write_openfoam_file
+        missing:
+        - relative_path
+        - content

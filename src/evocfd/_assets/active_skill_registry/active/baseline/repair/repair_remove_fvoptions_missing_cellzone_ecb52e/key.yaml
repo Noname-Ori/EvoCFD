@@ -1,0 +1,33 @@
+skill_id: repair_remove_fvoptions_missing_cellzone_ecb52e
+skill_type: repair
+retrieval:
+  error_types:
+  - boundary_field_inconsistent
+  - fvoptions_missing_cell_zone
+  log_patterns:
+  - 'field contains patches not present in mesh: wall'
+  - 'fvOptions block porosity1 references missing cellZone: porousZone'
+  affected_files:
+  - 0/U
+  - 0/epsilon
+  - 0/k
+  - 0/nut
+  - system/fvOptions
+  target_entries:
+  - porosity1
+  fields:
+  - U
+  - epsilon
+  - k
+  - nut
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags: []
+negative_matches:
+  error_types: []
+  log_patterns: []

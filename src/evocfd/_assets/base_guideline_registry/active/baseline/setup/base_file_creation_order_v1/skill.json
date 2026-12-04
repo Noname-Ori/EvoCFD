@@ -1,0 +1,136 @@
+{
+  "skill_id": "base_file_creation_order_v1",
+  "skill_type": "setup",
+  "intent": "When a case is incomplete, create files in an order that exposes dependencies early: system/controlDict, system/fvSchemes, system/fvSolution, constant dictionaries, then 0 fields, then boundary reconciliation and validation.",
+  "retrieval_keys": {
+    "error_types": [
+      "missing_file",
+      "setup_validation"
+    ],
+    "files": [
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution",
+      "constant/*",
+      "0/*"
+    ],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "file_setup",
+      "openfoam_case"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "missing_file",
+      "setup_validation"
+    ],
+    "required_tools": [
+      "inspect_case",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "write_openfoam_file",
+      "create_field_file",
+      "reconcile_boundary_fields",
+      "validate_openfoam_file_content",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not overwrite existing valid files unless current evidence requires it",
+      "do not write protected mesh files",
+      "do not rewrite a complete dictionary when only a missing entry needs a patch"
+    ],
+    "apply_when": [
+      "setup has missing OpenFOAM files",
+      "new case is being built from mesh and requirement"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "medium",
+      "generalization_basis": [
+        "OpenFOAM setup dependencies are file-ordered"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/controlDict",
+          "system/fvSchemes",
+          "system/fvSolution",
+          "constant/*",
+          "0/*"
+        ],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": [],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "add_missing_structure",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "ordered_openfoam_file_creation",
+      "summary": "Create controlDict, schemes, solution, constants, then 0 fields, with validation after writes.",
+      "operation_kind": "setup_guidance",
+      "primary_target_entry": "case_files"
+    },
+    "required_evidence": [
+      "selected solver",
+      "mesh boundary",
+      "reference files",
+      "existing case files"
+    ],
+    "anti_conditions": [
+      "do not overwrite existing valid files unless current evidence requires it",
+      "do not write protected mesh files",
+      "do not rewrite a complete dictionary when only a missing entry needs a patch"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not overwrite existing valid files unless current evidence requires it",
+    "do not write protected mesh files",
+    "do not rewrite a complete dictionary when only a missing entry needs a patch"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}

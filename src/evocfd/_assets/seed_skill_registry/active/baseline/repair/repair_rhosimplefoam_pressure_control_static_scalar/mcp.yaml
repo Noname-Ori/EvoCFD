@@ -1,0 +1,16 @@
+allowed_tools:
+- normalize_rhosimplefoam_pressure_controls
+- read_openfoam_file
+- validate_case_static
+recommended_sequence:
+- normalize_rhosimplefoam_pressure_controls
+- validate_case_static
+tool_constraints:
+  normalize_rhosimplefoam_pressure_controls:
+    only_solver: rhoSimpleFoam
+    target_file: system/fvSolution
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

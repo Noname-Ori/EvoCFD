@@ -1,0 +1,15 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After removal, run validate_case_static
+- Ensure no more fvOptions-related errors
+- If solver is run, confirm it starts without fvOptions errors
+- apply generated MCP repair actions
+- validate_case_static returns success
+- run_openfoam_solver returns success when execution is available

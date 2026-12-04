@@ -1,0 +1,13 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Use deterministic thermo MCP tools for e/T reconciliation or bounded startup field
+  creation.
+- Run validate_case_static after repair and route later FPEs to numerical startup
+  diagnostics.

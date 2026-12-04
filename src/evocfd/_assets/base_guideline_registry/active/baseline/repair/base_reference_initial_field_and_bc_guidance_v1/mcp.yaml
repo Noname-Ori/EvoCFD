@@ -1,0 +1,13 @@
+required_tools:
+- validate_case_static
+- analyze_solver_log
+- inspect_case
+- read_openfoam_file
+allowed_tools:
+- validate_case_static
+- analyze_solver_log
+- inspect_case
+- inspect_openfoam_dict
+- read_openfoam_file
+- inspect_boundary_condition_health
+write_tools: []

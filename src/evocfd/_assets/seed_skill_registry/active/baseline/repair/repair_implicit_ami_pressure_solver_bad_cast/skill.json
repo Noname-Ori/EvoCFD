@@ -1,0 +1,143 @@
+{
+  "skill_id": "repair_implicit_ami_pressure_solver_bad_cast",
+  "skill_type": "repair",
+  "intent": "Repair implicit AMI pressure-solver bad_cast failures by avoiding GAMG when assembled AMI matrix evidence is present.",
+  "retrieval_keys": {
+    "error_types": [
+      "bad_cast",
+      "foam_fatal_error"
+    ],
+    "files": [
+      "system/fvSolution"
+    ],
+    "target_entries": [
+      "solvers/p"
+    ],
+    "fields": [
+      "p"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "Attempt to cast type lduPrimitiveMeshAssembly to type fvMesh",
+      "faceAreaPairGAMGAgglomeration",
+      "Using lduPrimitiveAssembly"
+    ],
+    "equation_families": [
+      "incompressible_pressure_velocity"
+    ],
+    "matrix_types": [
+      "assembled_ami"
+    ],
+    "mesh_features": [
+      "ami",
+      "implicit_ami"
+    ],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "fvSolution",
+      "solver_block",
+      "ami"
+    ],
+    "scope_level": "exact_signature",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "bad_cast",
+      "foam_fatal_error"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "read_openfoam_file",
+      "validate_case_static"
+    ],
+    "negative_conditions": [
+      "protected_mesh_edit"
+    ],
+    "avoid_when": [
+      "do not change mesh files",
+      "do not replace all fvSolution controls",
+      "do not apply this skill to ordinary simpleFoam missing p/U entries without AMI bad_cast evidence"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "exact_signature",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "simpleFoam"
+        ],
+        "files": [
+          "system/fvSolution"
+        ],
+        "target_entries": [
+          "solvers/p"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "bad_cast",
+          "foam_fatal_error"
+        ],
+        "log_patterns": [
+          "Attempt to cast type lduPrimitiveMeshAssembly to type fvMesh",
+          "faceAreaPairGAMGAgglomeration",
+          "Using lduPrimitiveAssembly"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "high",
+      "mutation_type": "change_solver_controls",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {},
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not change mesh files",
+    "do not replace all fvSolution controls",
+    "do not apply this skill to ordinary simpleFoam missing p/U entries without AMI bad_cast evidence"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "inspect system/fvSolution solvers/p before patching",
+    "confirm the bad_cast stack mentions lduPrimitiveMeshAssembly or faceAreaPairGAMGAgglomeration",
+    "patch only the pressure solver sub-block unless further evidence requires more",
+    "validate_case_static succeeds after the patch",
+    "a follow-up solver run no longer reports the same bad_cast"
+  ],
+  "history": []
+}

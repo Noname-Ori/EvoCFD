@@ -1,0 +1,223 @@
+{
+  "skill_id": "repair_rhosimplefoam_transonic_asymmetric_startup",
+  "skill_type": "repair",
+  "intent": "Repair early smoke-run failures in transonic `rhoSimpleFoam` cases where",
+  "retrieval_keys": {
+    "error_types": [
+      "floating_point_exception",
+      "numerical_instability",
+      "invalid_solver_type",
+      "thermophysical_internal_energy_nonpositive"
+    ],
+    "files": [
+      "system/fvSolution",
+      "system/fvSchemes",
+      "constant/fvOptions",
+      "0/U",
+      "0/p",
+      "0/e",
+      "0/nuTilda"
+    ],
+    "target_entries": [
+      "constant/fvOptions/limitVelocityStartupGuard",
+      "solvers/p",
+      "solvers/(p|rho)",
+      "SIMPLE/transonic",
+      "relaxationFactors/fields/p",
+      "relaxationFactors/fields/rho",
+      "relaxationFactors/equations/U",
+      "relaxationFactors/equations/e",
+      "relaxationFactors/equations/nuTilda",
+      "divSchemes/div(phi,U)",
+      "divSchemes/div(phid,p)",
+      "divSchemes/div(phi,e)"
+    ],
+    "fields": [
+      "p",
+      "rho",
+      "U",
+      "e",
+      "nuTilda"
+    ],
+    "solvers": [
+      "rhoSimpleFoam"
+    ],
+    "log_patterns": [
+      "transonic true",
+      "GAMG:  Solving for p",
+      "time step continuity errors",
+      "pressureControl: p max",
+      "Unknown asymmetric matrix solver type PCG",
+      "libfluidThermophysicalModels",
+      "Foam::sigFpe::sigHandler"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "numerical_stabilization",
+      "transonic",
+      "asymmetric_pressure",
+      "compressible_startup"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [],
+    "allowed_tools": [
+      "analyze_solver_log",
+      "initialize_positive_thermo_internal_energy",
+      "run_openfoam_solver",
+      "set_field_relaxation_factors",
+      "set_limit_velocity_startup_guard",
+      "set_limited_nonorthogonal_schemes",
+      "set_pressure_solver_fallback",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not use PCG/DIC when runtime evidence says the pressure matrix is asymmetric",
+      "do not change turbulence model solely because nuTilda is bounded",
+      "do not treat very small relaxation factors as the primary fix when pressure/thermo runaway is driven by startup velocity spikes",
+      "do not treat a 10-step smoke pass as physical convergence",
+      "do not copy ATB or other holdout-case settings as reference evidence",
+      "do not change description-specified freestream, pressure, temperature, or turbulence magnitudes",
+      "do not apply to low-speed incompressible simpleFoam failures"
+    ],
+    "apply_when": [
+      "the current solver is rhoSimpleFoam",
+      "SIMPLE/transonic is true",
+      "the failure occurs during early smoke startup rather than final convergence assessment",
+      "pressureControl reports large positive or negative pressure excursions",
+      "pressure residuals, continuity errors, or GAMG pressure solve evidence appear before the thermophysical FPE",
+      "runtime evidence rejects PCG/DIC for an asymmetric pressure matrix",
+      "0/e is non-positive or static validation reports deterministic thermo energy inconsistency"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "exact_signature",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "rhoSimpleFoam"
+        ],
+        "files": [
+          "system/fvSolution",
+          "system/fvSchemes",
+          "constant/fvOptions",
+          "0/U",
+          "0/p",
+          "0/e",
+          "0/nuTilda"
+        ],
+        "target_entries": [
+          "constant/fvOptions/limitVelocityStartupGuard",
+          "solvers/p",
+          "solvers/(p|rho)",
+          "SIMPLE/transonic",
+          "relaxationFactors/fields/p",
+          "relaxationFactors/fields/rho",
+          "relaxationFactors/equations/U",
+          "relaxationFactors/equations/e",
+          "relaxationFactors/equations/nuTilda",
+          "divSchemes/div(phi,U)",
+          "divSchemes/div(phid,p)",
+          "divSchemes/div(phi,e)"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "floating_point_exception",
+          "numerical_instability",
+          "invalid_solver_type",
+          "thermophysical_internal_energy_nonpositive"
+        ],
+        "log_patterns": [
+          "transonic true",
+          "GAMG:  Solving for p",
+          "time step continuity errors",
+          "pressureControl: p max",
+          "Unknown asymmetric matrix solver type PCG",
+          "libfluidThermophysicalModels",
+          "Foam::sigFpe::sigHandler"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "high",
+      "mutation_type": "change_solver_controls",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "transonic_rhosimplefoam_startup_stabilization",
+      "summary": "Repair pressure/velocity/thermo startup runaway with positive thermo initialization, asymmetric pressure fallback, temporary velocity guard, bounded compressible schemes, and secondary field-specific relaxation.",
+      "operation_kind": "bounded_numerical_startup_repair",
+      "primary_target_entry": "constant/fvOptions/limitVelocityStartupGuard"
+    },
+    "required_evidence": [
+      "solver application is rhoSimpleFoam",
+      "SIMPLE/transonic is true",
+      "failing solver log tail or analyze_solver_log output",
+      "pressureControl p min or p max excursion, continuity stress, FPE, or asymmetric matrix evidence",
+      "current system/fvSolution and system/fvSchemes",
+      "current 0/e and 0/T when thermo repair is proposed"
+    ],
+    "anti_conditions": [
+      "final accuracy or convergence study",
+      "missing static dictionary entry without runtime pressure/thermo runaway",
+      "low-speed incompressible solver family",
+      "physical boundary-value tuning without explicit user permission"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not use PCG/DIC when runtime evidence says the pressure matrix is asymmetric",
+    "do not change turbulence model solely because nuTilda is bounded",
+    "do not treat very small relaxation factors as the primary fix when pressure/thermo runaway is driven by startup velocity spikes",
+    "do not treat a 10-step smoke pass as physical convergence",
+    "do not copy ATB or other holdout-case settings as reference evidence",
+    "do not change description-specified freestream, pressure, temperature, or turbulence magnitudes",
+    "do not apply to low-speed incompressible simpleFoam failures"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "validate_case_static is clean or all fatal findings are addressed before numerical stabilization",
+    "initialize_positive_thermo_internal_energy is used only for non-positive or deterministically inconsistent 0/e",
+    "set_pressure_solver_fallback uses matrix_type=asymmetric when pressure matrix evidence rejects PCG/DIC",
+    "set_limit_velocity_startup_guard writes only constant/fvOptions and leaves physical boundary and initial values unchanged",
+    "set_limited_nonorthogonal_schemes targets compressible pressure/energy/velocity convection entries rather than rewriting all fvSchemes",
+    "set_field_relaxation_factors is secondary and field-specific, not a blanket move to extreme damping",
+    "a short rhoSimpleFoam smoke run reaches End without FPE",
+    "after a smoke pass, summarize pressure range, continuity errors, and velocity-limiter activity separately from pass/fail"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 42.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

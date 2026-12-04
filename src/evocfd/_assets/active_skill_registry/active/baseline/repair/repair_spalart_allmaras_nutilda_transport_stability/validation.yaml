@@ -1,0 +1,15 @@
+success_criteria:
+  static: []
+  execution:
+  - Solver recheck does not repeat immediate nuTilda iteration-limit/FPE pattern.
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Confirm 0/nuTilda exists and turbulence model is SpalartAllmaras.
+- Apply stabilize_spalart_allmaras_nutilda_transport with include_solver_fallback=false
+  unless fallback has separate evidence.
+- Validate static case structure after repair.
+- Continue only from a full-field checkpoint.

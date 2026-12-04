@@ -1,0 +1,23 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Run validate_case_static to ensure no new structural warnings.
+- Optionally execute simpleFoam for a few time steps to verify that continuity errors
+  do not explode and no floating point exception occurs.
+- run simpleFoam and verify no floating point exception
+- check that continuity errors do not explode (global continuity error should not
+  grow by orders of magnitude)
+- monitor solver log for convergence
+- After repair, run simpleFoam and verify solver completes without FPE and continuity
+  errors are bounded
+- Check that mesh non-orthogonality quality is unchanged (same checkMesh output)
+- Confirm that fvSolution now has nNonOrthogonalCorrectors=2, p relaxation=0.1, equations
+  relaxation=0.5
+- Confirm that fvSchemes has laplacianSchemes/default=Gauss linear limited 0.333 and
+  snGradSchemes/default=limited 0.333

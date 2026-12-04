@@ -1,0 +1,65 @@
+skill_id: base_reference_initial_field_and_bc_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  - solver_numerical_instability
+  - floating_point_exception
+  - divergence
+  - nan
+  - continuity_error_explosion
+  log_patterns:
+  - floating point exception
+  - continuity error
+  - bounding
+  - nan
+  affected_files:
+  - 0/*
+  - 0.orig/*
+  - constant/fvOptions
+  - constant/*Properties
+  - system/fvSchemes
+  - system/fvSolution
+  target_entries:
+  - internalField
+  - boundaryField
+  - fvOptions
+  - solvers
+  - relaxationFactors
+  fields:
+  - U
+  - p
+  - p_rgh
+  - rho
+  - T
+  - e
+  - h
+  - k
+  - epsilon
+  - omega
+  - nut
+  - alphat
+  solvers: []
+  equation_families:
+  - momentum
+  - pressure
+  - density
+  - energy
+  - turbulence
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - reference_case_alignment
+  - initial_field_stability
+  - boundary_condition_stability
+  scope_level: case_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

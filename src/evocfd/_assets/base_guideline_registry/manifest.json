@@ -1,0 +1,31 @@
+{
+  "version": "baseline",
+  "ordered_skill_ids": [
+    "base_boundary_field_mismatch_guidance_v1",
+    "base_bounded_scheme_guidance_v1",
+    "base_case_field_dimension_audit_macro_v1",
+    "base_compressible_rans_startup_divergence_guidance_v1",
+    "base_field_dimension_contract_macro_v1",
+    "base_fvschemes_required_entries_guidance_v1",
+    "base_fvsolution_solver_entries_guidance_v1",
+    "base_initial_field_stabilization_guidance_v1",
+    "base_numerical_deterministic_repair_macro_v1",
+    "base_numerical_divergence_triage_v1",
+    "base_phase_mean_velocity_zero_alpha_macro_v1",
+    "base_rans_smoke_startup_divergence_guidance_v1",
+    "base_reference_initial_field_and_bc_guidance_v1",
+    "base_relaxation_factor_guidance_v1",
+    "base_remove_control_dict_functions_macro_v1",
+    "base_remove_missing_sampled_include_macro_v1",
+    "base_static_deterministic_repair_macro_v1",
+    "base_case_setup_overall_workflow_v1",
+    "base_file_creation_order_v1",
+    "base_include_and_macro_awareness_guidance_v1",
+    "base_mesh_first_inspection_order_v1",
+    "base_setup_deterministic_guard_router_v1",
+    "base_constraint_patch_duplicate_with_include_cleanup_macro_v1",
+    "base_constraint_patch_setconstrainttypes_guidance_v1",
+    "base_dynamic_mesh_solid_body_motion_v2406_macro_v1"
+  ],
+  "history_policy": "Bulky runtime event histories omitted; latest score_after retained for original setup filtering. Original records retained privately."
+}

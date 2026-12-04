@@ -1,0 +1,223 @@
+{
+  "skill_id": "base_rans_smoke_startup_divergence_guidance_v1",
+  "skill_type": "repair",
+  "intent": "Guide repair of low-speed incompressible `simpleFoam` RANS smoke cases that pass static validation but fail at startup with FPE, turbulence bounding, exploding continuity errors, or first-step residual blow-up.",
+  "retrieval_keys": {
+    "error_types": [
+      "numerical_instability",
+      "solver_numerical_instability",
+      "floating_point_exception",
+      "divergence",
+      "continuity_error_explosion",
+      "solver_numerical_warning"
+    ],
+    "files": [
+      "0/*",
+      "constant/turbulenceProperties",
+      "constant/transportProperties",
+      "system/fvSchemes",
+      "system/fvSolution"
+    ],
+    "target_entries": [
+      "internalField",
+      "boundaryField",
+      "relaxationFactors",
+      "divSchemes"
+    ],
+    "fields": [
+      "U",
+      "p",
+      "k",
+      "epsilon",
+      "omega",
+      "nut"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "floating point exception",
+      "SIGFPE",
+      "bounding",
+      "continuity error",
+      "smoothSolver",
+      "DICPCG"
+    ],
+    "equation_families": [
+      "momentum",
+      "pressure",
+      "turbulence"
+    ],
+    "matrix_types": [
+      "pressure_velocity_coupling",
+      "turbulence_transport"
+    ],
+    "mesh_features": [
+      "high_aspect_ratio",
+      "boundary_layer",
+      "wall_bounded"
+    ],
+    "physics_tags": [
+      "incompressible",
+      "RANS",
+      "kEpsilon",
+      "boundary_layer",
+      "separated_flow"
+    ],
+    "mesh_conditions": [
+      "high_aspect_ratio",
+      "wall_bounded"
+    ],
+    "task_tags": [
+      "base_guideline",
+      "rans_smoke",
+      "startup_divergence",
+      "turbulence_initialization"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "numerical_instability",
+      "solver_numerical_instability",
+      "floating_point_exception",
+      "continuity_error_explosion"
+    ],
+    "required_tools": [
+      "summarize_residual_instability",
+      "analyze_solver_log",
+      "validate_case_static",
+      "inspect_case",
+      "read_openfoam_file"
+    ],
+    "allowed_tools": [
+      "summarize_residual_instability",
+      "analyze_solver_log",
+      "validate_case_static",
+      "inspect_case",
+      "inspect_initial_fields",
+      "inspect_numerical_settings",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "inspect_boundary_condition_health",
+      "patch_dictionary_entry",
+      "patch_boundary_field",
+      "set_internal_field_from_boundary_value",
+      "set_simple_numerical_stabilization",
+      "set_limited_nonorthogonal_schemes"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not override explicit user or reference validation values without permission",
+      "do not apply to compressible, multiphase, reacting, or shock-dominated cases",
+      "do not repeat the same no-progress stabilization",
+      "do not change multiple physical field families and numerics in one untraceable edit",
+      "do not hardcode case-specific TMR values as global rules",
+      "do not force U internalField to the inlet value when a trusted reference, prior successful smoke run, or user requirement supports the current initial field"
+    ],
+    "apply_when": [
+      "simpleFoam low-speed incompressible RANS smoke run fails with FPE, bounding k/epsilon/omega, exploding continuity errors, or first-step momentum/turbulence residual blow-up",
+      "validate_case_static is clean or deterministic static tools have already handled structural findings",
+      "the requirement allows smoke robustness rather than exact validation values",
+      "the mesh is wall-bounded, boundary-layer-like, high-aspect-ratio, flat-plate-like, hump-like, or separated-flow-like"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "startup divergence in simpleFoam RANS smoke cases often has a limited set of evidence-backed causes"
+      ],
+      "required_context": {
+        "solvers": [
+          "simpleFoam"
+        ],
+        "files": [
+          "0/*",
+          "system/fvSchemes",
+          "system/fvSolution",
+          "constant/turbulenceProperties"
+        ],
+        "target_entries": [
+          "internalField",
+          "boundaryField",
+          "relaxationFactors"
+        ],
+        "physics_tags": [
+          "incompressible",
+          "RANS"
+        ],
+        "error_types": [
+          "numerical_instability",
+          "floating_point_exception",
+          "continuity_error_explosion"
+        ],
+        "log_patterns": [
+          "bounding",
+          "floating point exception"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [
+          "rhoSimpleFoam",
+          "interFoam"
+        ],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [
+          "compressible",
+          "multiphase"
+        ],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "evidence_backed_rans_smoke_startup_repair",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "rans_smoke_startup_divergence_triage",
+      "summary": "Use runtime evidence to choose one repair direction among U internal consistency, turbulence scale repair, patch role repair, and conservative numerical stabilization; treat U internal-field replacement as a hypothesis requiring evidence, not a setup rule.",
+      "operation_kind": "diagnostic_guidance",
+      "primary_target_entry": "runtime log and 0/* fields"
+    },
+    "required_evidence": [
+      "repair_hypotheses from summarize_residual_instability",
+      "solver log tail with first FPE, bounding, or continuity explosion",
+      "current 0/U, 0/k, 0/epsilon or 0/omega, and 0/nut",
+      "inlet/freestream velocity scale and patch roles",
+      "whether turbulence magnitudes are specified by the requirement, reference, or only guessed",
+      "current fvSchemes and fvSolution"
+    ],
+    "anti_conditions": [
+      "do not invent exact validation values",
+      "do not apply to non-RANS or non-simpleFoam cases",
+      "do not combine unrelated changes in one repair attempt",
+      "do not use inlet/free-stream velocity alone as proof that U internalField must be changed"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not override explicit user or reference validation values without permission",
+    "do not apply to compressible, multiphase, reacting, or shock-dominated cases",
+    "do not repeat the same no-progress stabilization",
+    "do not change multiple physical field families and numerics in one untraceable edit",
+    "do not hardcode case-specific TMR values as global rules",
+    "do not force U internalField to the inlet value when a trusted reference, prior successful smoke run, or user requirement supports the current initial field"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [],
+  "history": []
+}

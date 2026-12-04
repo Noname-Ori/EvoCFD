@@ -1,0 +1,17 @@
+project:
+  name: evocfd
+  artifact_root: artifacts
+
+openfoam_mcp:
+  default_timeout_seconds: 300
+  protect_mesh_files: true
+  require_schema_validation: true
+
+skills:
+  registry_root: artifacts/skill_registry
+  default_active_version: baseline
+  allow_candidate_autopromote: false
+
+validation:
+  strict_guard_retry_budget: 2
+  extended_guard_retry_budget: 10

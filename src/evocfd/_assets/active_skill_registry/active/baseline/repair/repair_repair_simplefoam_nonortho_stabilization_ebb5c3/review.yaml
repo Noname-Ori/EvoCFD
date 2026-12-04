@@ -1,0 +1,66 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: approved
+  basis:
+  - source_replay_status: success
+    cost:
+      mcp_action_count: 3
+      openfoam_execution_count: 0
+      static_validation_count: 1
+      failed_result_count: 0
+    baseline_cost:
+      mcp_action_count: 3
+      openfoam_execution_count: 0
+      static_validation_count: 1
+      failed_result_count: 0
+    trace_id: tmr-2danw-auto-limited-001
+merged_candidates:
+- proposal_id: proposal-repair_repair_simplefoam_nonortho_stabilization_v2_31b9a9-4e933e9c
+  candidate_skill_id: repair_repair_simplefoam_nonortho_stabilization_v2_31b9a9
+  similarity: 0.9652173913043478
+  source_trace_ids:
+  - e2e-tmr-2danw-20260621-001
+  created_at: '2026-06-21T07:56:17.198170+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_simplefoam_nonortho_stabilization_ebb5c3
+    candidate_skill_id: repair_repair_simplefoam_nonortho_stabilization_v2_31b9a9
+    similarity: 0.9652173913043478
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_simplefoam_nonortho_fpe_stabilization_6ebf5e-b7f37dc9
+  candidate_skill_id: repair_repair_simplefoam_nonortho_fpe_stabilization_6ebf5e
+  similarity: 0.8695652173913043
+  source_trace_ids:
+  - e2e-tmr-2danw-20260621-batch006-expanded-fallback
+  created_at: '2026-06-21T13:42:50.315611+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_simplefoam_nonortho_stabilization_ebb5c3
+    candidate_skill_id: repair_repair_simplefoam_nonortho_fpe_stabilization_6ebf5e
+    similarity: 0.8695652173913043
+    threshold: 0.62
+maintenance:
+  latest_mcp_audit:
+    action: mcp_audit_repair
+    actions:
+    - mapped_checkmesh_to_mcp_utility_tools
+    created_at: '2026-06-24T03:31:39.064887+00:00'
+    diagnostics:
+    - skill_id: repair_repair_simplefoam_nonortho_stabilization_ebb5c3
+      severity: error
+      issue_type: unknown_mcp_tool
+      message: 'skill references unknown MCP tool: checkMesh'
+      evidence:
+        tool_name: checkMesh

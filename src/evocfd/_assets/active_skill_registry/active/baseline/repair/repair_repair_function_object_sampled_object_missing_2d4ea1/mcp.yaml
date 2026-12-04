@@ -1,0 +1,17 @@
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- read_openfoam_file
+- remove_dictionary_block
+- validate_case_static
+- analyze_solver_log
+- run_openfoam_solver
+- inspect_control_dict_functions
+- patch_dictionary_entry
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

@@ -1,0 +1,54 @@
+skill_mode: macro_tool_plan
+apply_when:
+- validate_case_static reports field_dimension_contract_mismatch
+- each changed field has a deterministic contract source
+avoid_when:
+- Do not change internalField or boundaryField values.
+- Do not infer phi or unknown custom-field dimensions.
+- Do not guess an absolute pressure value.
+required_error_types:
+- field_dimension_contract_mismatch
+required_tools:
+- reconcile_case_field_dimensions
+- validate_case_static
+allowed_tools:
+- reconcile_case_field_dimensions
+- validate_case_static
+scope:
+  level: exact_signature
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - 0/*
+    target_entries:
+    - dimensions
+    physics_tags: []
+    error_types:
+    - field_dimension_contract_mismatch
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: bounded_case_dimension_contract_reconciliation
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: static_case_field_dimension_reconciliation
+  summary: Audit 0/* against field and solver-family contracts and patch only dimensions
+    entries with deterministic mismatches.
+  primary_target_entry: dimensions
+required_evidence: []
+anti_conditions:
+- Do not infer phi or unknown custom-field dimensions.
+- Do not assign pressure dimensions when the solver family is unknown.
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

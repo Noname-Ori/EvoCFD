@@ -1,0 +1,968 @@
+schema_version: 1
+dataset_id: nasa_tmr_sam_model_setup_pilot_20260620
+created_at: '2026-06-20'
+description: 'NASA/TMR non-tutorial benchmark catalog for EvoCFD setup and setup+repair
+  experiments. SAM-model OpenFOAM cases are treated as held-out target material: setup
+  agents may receive only the natural-language requirement, source TMR pages, and
+  mesh input unless an experiment explicitly marks a case as a reference.
+
+  '
+sources:
+  tmr_home:
+    url: https://tmbwg.github.io/turbmodels/index.html
+    note: 'TMR is the Turbulence Modeling Resource for validation and verification
+      of turbulence models. The site notes that it moved to GitHub Pages on 2026-02-24.
+
+      '
+  sam_model_openfoamcases:
+    url: https://github.com/yuanweibin/SAM-model/tree/main/OpenFOAMcases
+    note: 'OpenFOAM case implementations and meshes. These cases are not OpenFOAM
+      tutorials and should be held out from the tutorial reference inventory.
+
+      '
+visibility_policy:
+  setup_agent_allowed:
+  - case_id
+  - title
+  - tmr_pages
+  - setup_requirement
+  - physics_tags
+  - mesh_input
+  - solver_expectation
+  - boundary_role_expectations
+  holdout_until_evaluation:
+  - ground_truth_case
+  - discovered_openfoam_files
+  - expected_fields
+  reason: 'Setup experiments should test generation from requirement plus mesh rather
+    than copying the target OpenFOAM answer.
+
+    '
+local_layout:
+  raw_root: data/external/tmr
+  mesh_path_template: data/external/tmr/{case_id}/constant/polyMesh
+benchmark_sets:
+  setup_pilot:
+    description: Small first pass covering wall-bounded, separated, external, and
+      compressible cases.
+    cases:
+    - 2DZP
+    - 2DANW
+    - BFSTMR
+    - 2DWMH
+    - 2DCJ
+  setup_expanded:
+    description: Materialized SAM-model cases with confirmed TMR description pages
+      for expanded setup testing.
+    cases:
+    - 2DZP
+    - 2DANW
+    - BFSTMR
+    - 2DWMH
+    - 2DCJ
+    - 2DML
+    - 2DFDCTMR
+    - ASJ
+    - ATB
+    - NACA
+  setup_needs_review:
+    description: Candidate SAM-model variants that have TMR physics mappings but need
+      review before use as generated setup targets.
+    cases:
+    - 2DFDCDNS
+    - BFSDNS
+  official_tmr_verification_future:
+    description: Official TMR verification cases from the TMR index; not all are materialized
+      in SAM-model.
+    cases:
+    - 2DZP
+    - 2DCJ
+    - 2DB
+    - 2DANW
+    - 2DMEA
+    - 3DB
+cases:
+- case_id: 2DZP
+  title: 2D zero pressure gradient flat plate
+  tmr_kind: verification_and_validation
+  tmr_pages:
+    verification: https://tmbwg.github.io/turbmodels/flatplate.html
+    validation: https://tmbwg.github.io/turbmodels/flatplate_val.html
+    grids: https://tmbwg.github.io/turbmodels/flatplate_grids.html
+  setup_requirement: 'Build a steady RANS OpenFOAM case for an essentially incompressible
+    turbulent zero-pressure-gradient flat plate at Re per unit length about 5 million.
+    Use the supplied 2D mesh, treat the plate as a no-slip wall, inlet as freestream,
+    outlet as pressure outlet, top as farfield/symmetry style condition, and empty
+    front/back patches.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - steady_rans
+  - external_flow
+  - wall_bounded
+  - boundary_layer
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/2DZP/constant/polyMesh
+    local_path: data/external/tmr/2DZP/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: bottom
+      type: wall
+      role: no_slip_plate_wall
+    - name: center
+      type: symmetryPlane
+      role: leading_edge_or_symmetry_patch
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: patch
+      role: freestream_inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: top
+      type: patch
+      role: farfield_or_slip_top
+  boundary_role_expectations:
+    wall_patches:
+    - bottom
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    farfield_or_symmetry_patches:
+    - center
+    - top
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - skin_friction_coefficient
+  - u_plus_vs_y_plus
+  - Re_theta_trend
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_pilot
+  - setup_repair_pilot
+  data_status: external_data_required
+- case_id: 2DANW
+  title: 2D airfoil near-wake
+  tmr_kind: verification
+  tmr_pages:
+    verification: https://tmbwg.github.io/turbmodels/airfoilwakeverif500c.html
+  setup_requirement: 'Build a steady incompressible turbulent RANS OpenFOAM case for
+    the 2D airfoil near-wake verification geometry. Use the supplied 2D mesh, set
+    the airfoil/wing boundary as a no-slip wall, inlet as freestream, outlet as pressure
+    outlet, and front/back as empty.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - steady_rans
+  - external_flow
+  - airfoil
+  - wake
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/2DANW/constant/polyMesh
+    local_path: data/external/tmr/2DANW/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: patch
+      role: freestream_inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: wing
+      type: wall
+      role: no_slip_airfoil_wall
+  boundary_role_expectations:
+    wall_patches:
+    - wing
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - wake_velocity_profiles
+  - skin_friction_or_surface_quantities
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_pilot
+  - setup_repair_pilot
+  data_status: external_data_required
+- case_id: BFSTMR
+  title: 2D backward-facing step
+  tmr_kind: validation
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/backstep_val.html
+    grids: https://tmbwg.github.io/turbmodels/backstep_grids.html
+  setup_requirement: 'Build a steady incompressible turbulent RANS OpenFOAM case for
+    the backward-facing step validation problem. The flow separates at the step and
+    reattaches downstream. Use the supplied 2D mesh, no-slip bottom/top walls, inlet
+    freestream or developing-channel inflow, pressure outlet, symmetry patches where
+    named center1/center2, and empty front/back.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - steady_rans
+  - internal_flow
+  - separated_flow
+  - reattachment
+  - wall_bounded
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/BFSTMR/constant/polyMesh
+    local_path: data/external/tmr/BFSTMR/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: bottom
+      type: wall
+      role: no_slip_lower_wall_and_step
+    - name: center1
+      type: symmetry
+      role: symmetry_buffer
+    - name: center2
+      type: symmetry
+      role: symmetry_buffer
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: patch
+      role: inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: top
+      type: wall
+      role: no_slip_upper_wall
+  boundary_role_expectations:
+    wall_patches:
+    - bottom
+    - top
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    symmetry_patches:
+    - center1
+    - center2
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - reattachment_location
+  - wall_pressure_coefficient
+  - skin_friction_coefficient
+  - velocity_profiles
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_pilot
+  - setup_repair_pilot
+  data_status: external_data_required
+- case_id: 2DWMH
+  title: 2D NASA wall-mounted hump separated flow
+  tmr_kind: validation
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/nasahump_val.html
+  setup_requirement: 'Build a steady incompressible turbulent RANS OpenFOAM case for
+    the NASA wall-mounted hump separated-flow validation problem. Use the supplied
+    2D mesh, no-slip bottom/hump and top wall patches, inlet as freestream or channel
+    inflow, outlet as pressure outlet, and front/back as empty.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - steady_rans
+  - wall_bounded
+  - separated_flow
+  - adverse_pressure_gradient
+  - internal_or_external_channel_flow
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/2DWMH/constant/polyMesh
+    local_path: data/external/tmr/2DWMH/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: bottom
+      type: wall
+      role: no_slip_hump_lower_wall
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: patch
+      role: inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: top
+      type: wall
+      role: no_slip_or_tunnel_top_wall
+  boundary_role_expectations:
+    wall_patches:
+    - bottom
+    - top
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - surface_pressure_coefficient
+  - skin_friction_coefficient
+  - separation_and_reattachment
+  - velocity_profiles
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_pilot
+  - setup_repair_pilot
+  data_status: external_data_required
+- case_id: 2DCJ
+  title: 2D coflowing jet
+  tmr_kind: verification
+  tmr_pages:
+    verification: https://tmbwg.github.io/turbmodels/shear.html
+  setup_requirement: 'Build a steady compressible turbulent RANS OpenFOAM case for
+    the 2D coflowing jet verification problem. Use the supplied 2D mesh with a jet
+    inlet and coflow inlet, symmetry top/bottom, no-slip jet wall, outlet pressure
+    condition, and empty front/back. Temperature and compressible transport/thermophysical
+    settings are expected.
+
+    '
+  physics_tags:
+  - compressible
+  - turbulent
+  - steady_rans
+  - free_shear_flow
+  - coflowing_jet
+  solver_expectation:
+    preferred_application: rhoSimpleFoam
+    accepted_applications:
+    - rhoSimpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/2DCJ/constant/polyMesh
+    local_path: data/external/tmr/2DCJ/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: bottom
+      type: symmetry
+      role: symmetry_farfield
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: patch
+      role: coflow_inlet
+    - name: jet
+      type: patch
+      role: jet_inlet
+    - name: jetwall
+      type: wall
+      role: no_slip_jet_wall
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: top
+      type: symmetry
+      role: symmetry_farfield
+  boundary_role_expectations:
+    wall_patches:
+    - jetwall
+    inlet_patches:
+    - inlet
+    - jet
+    outlet_patches:
+    - outlet
+    symmetry_patches:
+    - bottom
+    - top
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - velocity_profiles
+  - jet_spreading
+  - turbulent_viscosity_or_model_fields
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_pilot
+  - setup_repair_pilot
+  data_status: external_data_required
+- case_id: 2DML
+  title: 2D Delville mixing layer
+  tmr_kind: validation
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/delvilleshear_val.html
+  setup_requirement: 'Build a steady turbulent RANS OpenFOAM case for the essentially
+    incompressible Delville 2D mixing-layer validation problem. Two streams with different
+    velocities merge downstream of a thin splitter plate. Use the supplied 2D mesh,
+    inlet1/inlet2 as the two incoming streams, innerWall as the splitter plate wall,
+    bottom/top as tunnel or slip/wall boundaries consistent with the mesh, outlet
+    as pressure outlet, and front/back as empty. The case is intended to compare velocity
+    and turbulence profiles in the developing shear layer.
+
+    '
+  physics_tags:
+  - turbulent
+  - free_shear_flow
+  - two_inlet
+  - mixing_layer
+  - steady_rans
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/2DML/constant/polyMesh
+    local_path: data/external/tmr/2DML/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: bottom
+      type: wall
+      role: wall
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet1
+      type: patch
+      role: inlet_candidate
+    - name: inlet2
+      type: patch
+      role: inlet_candidate
+    - name: innerWall
+      type: wall
+      role: splitter_or_inner_wall_candidate
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: top
+      type: wall
+      role: wall
+  boundary_role_expectations:
+    wall_patches:
+    - bottom
+    - innerWall
+    - top
+    inlet_patches:
+    - inlet1
+    - inlet2
+    outlet_patches:
+    - outlet
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - velocity_profiles
+  - turbulent_shear_stress_profiles
+  - vorticity_thickness_growth
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_expanded
+  data_status: external_data_required
+- case_id: 2DFDCTMR
+  title: 2D fully-developed channel flow at high Reynolds number
+  tmr_kind: validation
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/channelflow_val.html
+  setup_requirement: 'Build a steady incompressible turbulent RANS OpenFOAM case for
+    the high-Reynolds-number 2D fully-developed channel-flow validation problem. The
+    TMR description uses Mach 0.2 and Reynolds number 80 million based on channel
+    height to expose a long log layer. Use the supplied 2D mesh, no-slip bottom/top
+    walls, inlet and outlet channel boundaries, and empty front/back patches. Compare
+    mean velocity and wall-law behavior in the developed region.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - steady_rans
+  - internal_flow
+  - channel_flow
+  - wall_bounded
+  - high_reynolds_number
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/2DFDCTMR/constant/polyMesh
+    local_path: data/external/tmr/2DFDCTMR/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: bottom
+      type: wall
+      role: no_slip_lower_channel_wall
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: patch
+      role: channel_inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: top
+      type: wall
+      role: no_slip_upper_channel_wall
+  boundary_role_expectations:
+    wall_patches:
+    - bottom
+    - top
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - mean_velocity_profile
+  - wall_law_log_layer
+  - skin_friction_or_wall_shear
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_expanded
+  data_status: external_data_required
+- case_id: ASJ
+  title: Axisymmetric subsonic jet
+  tmr_kind: validation
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/jetsubsonic_val.html
+  setup_requirement: 'Build a steady compressible turbulent RANS OpenFOAM case for
+    the axisymmetric subsonic jet validation problem. The TMR case represents an ARN2
+    jet with exit Mach number about 0.51 issuing into nearly quiescent air. Use the
+    supplied wedge mesh, jet as the inflow, jetwall as a no-slip nozzle wall, out
+    as the external outlet/farfield, and front/back as wedge patches. Temperature
+    and compressible thermophysical settings are expected.
+
+    '
+  physics_tags:
+  - compressible
+  - turbulent
+  - steady_rans
+  - axisymmetric
+  - subsonic_jet
+  - free_shear_flow
+  solver_expectation:
+    preferred_application: rhoSimpleFoam
+    accepted_applications:
+    - rhoSimpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/ASJ/constant/polyMesh
+    local_path: data/external/tmr/ASJ/constant/polyMesh
+    dimensionality: axisymmetric_wedge
+    boundary_patches:
+    - name: back
+      type: wedge
+      role: axisymmetric_wedge
+    - name: front
+      type: wedge
+      role: axisymmetric_wedge
+    - name: jet
+      type: patch
+      role: jet_inlet
+    - name: jetwall
+      type: wall
+      role: no_slip_nozzle_wall
+    - name: out
+      type: patch
+      role: farfield_or_pressure_outlet
+  boundary_role_expectations:
+    wall_patches:
+    - jetwall
+    inlet_patches:
+    - jet
+    outlet_patches:
+    - out
+    wedge_patches:
+    - front
+    - back
+  target_quantities:
+  - centerline_velocity_decay
+  - jet_velocity_profiles
+  - turbulence_profiles
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_expanded
+  data_status: external_data_required
+- case_id: ATB
+  title: Axisymmetric transonic bump
+  tmr_kind: validation
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/axibump_val.html
+  setup_requirement: 'Build a steady compressible turbulent RANS OpenFOAM case for
+    the axisymmetric transonic bump validation problem. The flow is a Mach 0.875 turbulent
+    boundary layer over a circular-arc bump, producing shock-induced separation and
+    reattachment. Use the supplied wedge mesh, bottom as the no-slip bump/cylinder
+    wall, inlet as freestream, outlet as pressure outlet, top as farfield, and front/back
+    as wedge patches. Compressible transport and thermophysical settings are expected.
+    Use physically positive freestream startup fields rather than zero placeholders:
+    the TMR reference OpenFOAM case initializes p = 100000 Pa, T = 300 K, and U =
+    (304.28 0 0), consistent with Mach 0.875 air at 300 K. The reference Spalart-Allmaras
+    setup uses nuTilda and nut internalField about 4e-4, with no-slip bottom wall,
+    freestreamVelocity on outlet/top, freestream pressure on inlet/top, and fixed
+    pressure on outlet. If a different RAS model is selected, keep the same positive
+    p/T/U startup scale and use positive turbulence fields required by that model;
+    do not initialize T, p, epsilon, omega, or model denominator fields to zero.
+
+    '
+  physics_tags:
+  - compressible
+  - turbulent
+  - steady_rans
+  - axisymmetric
+  - transonic
+  - shock_boundary_layer_interaction
+  - separated_flow
+  - wall_bounded
+  solver_expectation:
+    preferred_application: rhoSimpleFoam
+    accepted_applications:
+    - rhoSimpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/ATB/constant/polyMesh
+    local_path: data/external/tmr/ATB/constant/polyMesh
+    dimensionality: axisymmetric_wedge
+    boundary_patches:
+    - name: back
+      type: wedge
+      role: axisymmetric_wedge
+    - name: bottom
+      type: wall
+      role: no_slip_bump_wall
+    - name: front
+      type: wedge
+      role: axisymmetric_wedge
+    - name: inlet
+      type: patch
+      role: freestream_inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: top
+      type: patch
+      role: farfield
+  boundary_role_expectations:
+    wall_patches:
+    - bottom
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    farfield_or_symmetry_patches:
+    - top
+    wedge_patches:
+    - front
+    - back
+  target_quantities:
+  - surface_pressure_coefficient
+  - skin_friction_coefficient
+  - shock_location
+  - separation_and_reattachment
+  - velocity_profiles
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_expanded
+  data_status: external_data_required
+- case_id: NACA
+  title: 2D NACA 0012 airfoil
+  tmr_kind: validation_and_numerics
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/naca0012_val.html
+    numerical_analysis: https://tmbwg.github.io/turbmodels/naca0012numerics_val.html
+  setup_requirement: 'Build a steady incompressible turbulent RANS OpenFOAM case for
+    the 2D NACA 0012 airfoil validation/numerics problem at Reynolds number 6 million
+    per chord. Use the supplied 2D mesh, wing as a no-slip airfoil wall, inlet as
+    freestream, outlet as pressure outlet, and front/back as empty. The TMR validation
+    page emphasizes lift, drag, pressure, and skin-friction trends; the numerics page
+    also documents the sharp trailing-edge NACA 0012 definition and fine-grid convergence
+    conditions.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - steady_rans
+  - external_flow
+  - airfoil
+  - wall_bounded
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/NACA/constant/polyMesh
+    local_path: data/external/tmr/NACA/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: patch
+      role: freestream_inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: wing
+      type: wall
+      role: no_slip_airfoil_wall
+  boundary_role_expectations:
+    wall_patches:
+    - wing
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - lift_coefficient
+  - drag_coefficient
+  - surface_pressure_coefficient
+  - skin_friction_coefficient
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_expanded
+  data_status: external_data_required
+- case_id: 2DFDCDNS
+  title: 2D fully-developed channel flow DNS-derived variant
+  tmr_kind: validation_variant_needs_review
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/channelflow_val.html
+  setup_requirement: 'Candidate SAM-model variant for the high-Reynolds-number 2D
+    fully-developed channel-flow validation problem. The mesh uses no-slip bottom/top
+    walls, cyclic inlet/outlet, and empty side patches, and the ground-truth case
+    is transient pimpleFoam rather than the steady setup expected for most EvoCFD
+    setup tests. Keep this variant outside generated setup benchmarks until its DNS-derived
+    role is reviewed.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - transient
+  - channel_flow
+  - cyclic
+  - needs_review
+  solver_expectation:
+    preferred_application: pimpleFoam
+    accepted_applications:
+    - pimpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/2DFDCDNS/constant/polyMesh
+    local_path: data/external/tmr/2DFDCDNS/constant/polyMesh
+    dimensionality: 2d_empty_sides
+    boundary_patches:
+    - name: bottom
+      type: wall
+      role: no_slip_lower_channel_wall
+    - name: top
+      type: wall
+      role: no_slip_upper_channel_wall
+    - name: left
+      type: empty
+      role: two_dimensional_empty
+    - name: right
+      type: empty
+      role: two_dimensional_empty
+    - name: inlet
+      type: cyclic
+      role: periodic_channel_inlet
+    - name: outlet
+      type: cyclic
+      role: periodic_channel_outlet
+  boundary_role_expectations:
+    wall_patches:
+    - bottom
+    - top
+    cyclic_patches:
+    - inlet
+    - outlet
+    empty_patches:
+    - left
+    - right
+  target_quantities:
+  - mean_velocity_profile
+  - wall_law_log_layer
+  - turbulence_statistics
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_needs_review
+  data_status: external_data_required
+- case_id: BFSDNS
+  title: 2D backward-facing step DNS-derived variant
+  tmr_kind: validation_variant_needs_review
+  tmr_pages:
+    validation: https://tmbwg.github.io/turbmodels/backstep_val.html
+  setup_requirement: 'Candidate SAM-model variant for the essentially incompressible
+    backward-facing-step validation problem. The flow separates at the step and reattaches
+    downstream. This variant uses inlet/outlet patches, upperWall/lowerWall no-slip
+    walls, and empty front/back patches, but its DNS-derived naming should be reviewed
+    before it is used as a generated setup target.
+
+    '
+  physics_tags:
+  - incompressible
+  - turbulent
+  - steady_rans
+  - internal_flow
+  - separated_flow
+  - wall_bounded
+  - needs_review
+  solver_expectation:
+    preferred_application: simpleFoam
+    accepted_applications:
+    - simpleFoam
+  mesh_input:
+    source: sam_model_openfoamcases
+    remote_path: OpenFOAMcases/BFSDNS/constant/polyMesh
+    local_path: data/external/tmr/BFSDNS/constant/polyMesh
+    dimensionality: 2d_empty_front_back
+    boundary_patches:
+    - name: inlet
+      type: patch
+      role: inlet
+    - name: outlet
+      type: patch
+      role: pressure_outlet
+    - name: upperWall
+      type: wall
+      role: no_slip_upper_wall
+    - name: lowerWall
+      type: wall
+      role: no_slip_lower_wall_and_step
+    - name: front
+      type: empty
+      role: two_dimensional_empty
+    - name: back
+      type: empty
+      role: two_dimensional_empty
+  boundary_role_expectations:
+    wall_patches:
+    - upperWall
+    - lowerWall
+    inlet_patches:
+    - inlet
+    outlet_patches:
+    - outlet
+    empty_patches:
+    - front
+    - back
+  target_quantities:
+  - reattachment_location
+  - velocity_profiles
+  - skin_friction_coefficient
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - setup_needs_review
+  data_status: external_data_required
+- case_id: 2DB
+  title: 2D bump-in-channel
+  tmr_kind: verification
+  tmr_pages:
+    verification: https://tmbwg.github.io/turbmodels/bump.html
+  setup_requirement: 'Official TMR verification case listed on the TMR index. It is
+    kept in the future benchmark set until an OpenFOAM mesh/source case is materialized.
+
+    '
+  physics_tags:
+  - turbulent
+  - steady_rans
+  - wall_bounded
+  - internal_flow
+  - adverse_pressure_gradient
+  solver_expectation:
+    preferred_application: null
+    accepted_applications: []
+  mesh_input:
+    source: official_tmr_not_materialized
+    remote_path: null
+    local_path: data/external/tmr/2DB/constant/polyMesh
+    boundary_patches: []
+  boundary_role_expectations: {}
+  target_quantities: []
+  ground_truth_case: {}
+  discovered_openfoam_files: {}
+  benchmark_roles:
+  - official_tmr_verification_future
+  data_status: external_data_required

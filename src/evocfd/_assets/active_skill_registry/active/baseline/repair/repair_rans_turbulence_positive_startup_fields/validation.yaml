@@ -1,0 +1,12 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Record failing fields and source patch/value key.
+- Use set_internal_field_from_boundary_value only with same-field positive evidence.
+- Run validate_case_static and a short smoke recheck.

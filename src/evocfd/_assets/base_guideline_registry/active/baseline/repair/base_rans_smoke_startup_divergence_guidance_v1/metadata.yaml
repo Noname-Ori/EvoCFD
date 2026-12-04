@@ -1,0 +1,68 @@
+skill_id: base_rans_smoke_startup_divergence_guidance_v1
+name: Base Rans Smoke Startup Divergence Guidance V1
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-22T11:20:00+08:00'
+updated_at: '2026-07-22T11:20:00+08:00'
+created_from:
+  source_type: human_seed_base_guideline
+  trace_ids: []
+  case_id: null
+owner: human_seed_guideline
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - simpleFoam RANS startup divergence on high-aspect-ratio wall meshes often follows
+    inconsistent U, turbulence-field scales, outlet/farfield roles, or overly aggressive
+    SIMPLE controls.
+  required_context:
+    solvers:
+    - simpleFoam
+    files:
+    - 0/*
+    - constant/turbulenceProperties
+    - constant/transportProperties
+    - system/fvSchemes
+    - system/fvSolution
+    target_entries:
+    - internalField
+    - boundaryField
+    - relaxationFactors
+    - divSchemes
+    physics_tags:
+    - incompressible
+    - RANS
+    error_types:
+    - numerical_instability
+    - solver_numerical_instability
+    - floating_point_exception
+    - continuity_error_explosion
+    log_patterns:
+    - bounding
+    - floating point exception
+    - continuity error
+  disallowed_context:
+    solvers:
+    - rhoSimpleFoam
+    - interFoam
+    files: []
+    target_entries: []
+    physics_tags:
+    - compressible
+    - multiphase
+    error_types: []
+skill_mode: guidance
+stage: repair
+object: base_guideline
+mechanism:
+  name: rans_smoke_startup_divergence_triage
+  summary: Repair simpleFoam RANS smoke startup divergence by checking U consistency,
+    turbulence scales, patch roles, and conservative numerics before changing physical
+    values.
+  operation_kind: diagnostic_guidance
+  primary_target_entry: runtime log and 0/* fields
+base_guideline: true
+basic_guideline_layer: true
+evolution_mutable: false

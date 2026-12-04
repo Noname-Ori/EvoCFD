@@ -1,0 +1,30 @@
+skill_id: repair_repair_missing_fvschemes_laplacian_tt_dd5a26
+skill_type: repair
+retrieval:
+  error_types:
+  - dictionary_parse_error
+  - missing_fvschemes_entry
+  log_patterns:
+  - Entry 'laplacian(DT,T)' not found
+  - FOAM FATAL IO ERROR
+  affected_files:
+  - system/fvSchemes
+  - system/fvSchemes/laplacianSchemes
+  target_entries:
+  - laplacianSchemes
+  - laplacianSchemes/laplacian(DT,T)
+  fields:
+  - T
+  solvers:
+  - scalarTransportFoam
+  equation_families:
+  - laplacian
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - passive_scalar
+  mesh_conditions: []
+  task_tags: []
+negative_matches:
+  error_types: []
+  log_patterns: []

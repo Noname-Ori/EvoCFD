@@ -1,0 +1,186 @@
+{
+  "skill_id": "repair_rans_turbulence_positive_startup_fields",
+  "skill_type": "repair",
+  "intent": "Repair RANS startup FPE or bounding failures caused by zero or placeholder turbulence internalField values by copying existing positive same-field boundary evidence into internalField.",
+  "retrieval_keys": {
+    "error_types": [
+      "turbulence_initial_field_nonpositive",
+      "solver_numerical_instability",
+      "floating_point_exception"
+    ],
+    "files": [
+      "0/k",
+      "0/epsilon",
+      "0/omega",
+      "0/nuTilda",
+      "0/nut",
+      "constant/turbulenceProperties"
+    ],
+    "target_entries": [
+      "internalField",
+      "boundaryField",
+      "RASModel"
+    ],
+    "fields": [
+      "k",
+      "epsilon",
+      "omega",
+      "nuTilda",
+      "nut"
+    ],
+    "solvers": [
+      "simpleFoam",
+      "rhoSimpleFoam",
+      "pimpleFoam",
+      "rhoPimpleFoam"
+    ],
+    "log_patterns": [
+      "bounding k",
+      "bounding epsilon",
+      "bounding omega",
+      "bounding nuTilda",
+      "Foam::divide",
+      "Floating point exception"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "rans",
+      "ras",
+      "turbulent",
+      "external_aero",
+      "wall_bounded",
+      "compressible"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "repair",
+      "rans",
+      "turbulence_startup",
+      "positive_startup_fields",
+      "floating_point_exception"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "inspect_initial_fields",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_initial_fields",
+      "read_openfoam_file",
+      "set_internal_field_from_boundary_value",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not invent turbulence magnitudes.",
+      "Do not copy values between different fields.",
+      "Do not change turbulence model or physical boundary values in this repair."
+    ],
+    "apply_when": [
+      "Runtime or static evidence identifies zero, non-positive, or placeholder turbulence startup values, and the same field contains an existing positive inlet/freestream boundary value."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "high",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "simpleFoam",
+          "rhoSimpleFoam",
+          "pimpleFoam",
+          "rhoPimpleFoam"
+        ],
+        "files": [
+          "0/k",
+          "0/epsilon",
+          "0/omega",
+          "0/nuTilda",
+          "0/nut",
+          "constant/turbulenceProperties"
+        ],
+        "target_entries": [
+          "internalField",
+          "boundaryField",
+          "RASModel"
+        ],
+        "physics_tags": [
+          "rans",
+          "ras",
+          "turbulent",
+          "external_aero",
+          "wall_bounded",
+          "compressible"
+        ],
+        "error_types": [
+          "turbulence_initial_field_nonpositive",
+          "solver_numerical_instability",
+          "floating_point_exception"
+        ],
+        "log_patterns": [
+          "bounding k",
+          "bounding epsilon",
+          "bounding omega",
+          "bounding nuTilda",
+          "Foam::divide",
+          "Floating point exception"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "patch_dictionary_entry",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {},
+    "required_evidence": [
+      "internalField",
+      "boundaryField"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not invent turbulence magnitudes.",
+    "Do not copy values between different fields.",
+    "Do not change turbulence model or physical boundary values in this repair."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Record failing fields and source patch/value key.",
+    "Use set_internal_field_from_boundary_value only with same-field positive evidence.",
+    "Run validate_case_static and a short smoke recheck."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 60.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+skill_id: setup_rans_model_selection_guidance
+name: Setup RANS Model Selection Guidance
+skill_type: setup
+version: 1.0.0
+status: active
+created_at: '2026-07-24T00:00:00+00:00'
+updated_at: '2026-07-24T00:00:00+00:00'
+created_from:
+  source_type: manual_hard_case_generalization
+  trace_ids:
+  - manual_tuning_027_029_20260724
+owner: human_or_agent
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - OpenFOAM rhoSimpleFoam aerofoil tutorial uses kOmegaSST for external aero
+  - Manual hard-case evidence showed internal-flow kEpsilon inheritance can destabilize
+    external aero startup
+  - RANS model contracts require companion fields, wallDist, fvSchemes, and fvSolution
+    coverage
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    - simpleFoam
+    - pimpleFoam
+    files:
+    - constant/turbulenceProperties
+    - constant/polyMesh/boundary
+    - system/fvSchemes
+    - system/fvSolution
+    target_entries:
+    - RAS/RASModel
+    physics_tags:
+    - rans
+    - external_aero
+    - airfoil
+    - wing
+    - separated_boundary_layer
+    error_types: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags:
+    - laminar_required
+    - les_required
+    error_types: []

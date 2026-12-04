@@ -1,0 +1,12 @@
+allowed_tools:
+- inspect_initial_fields
+- read_openfoam_file
+- set_internal_field_from_boundary_value
+- validate_case_static
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

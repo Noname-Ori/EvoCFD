@@ -1,0 +1,18 @@
+allowed_tools:
+- apply_komega_sst_rans_template
+- infer_patch_roles
+- initialize_bounded_thermo_startup_fields
+- inspect_case
+- inspect_mesh_boundary
+- inspect_openfoam_dict
+- normalize_turbulence_transport_numerics
+- read_openfoam_file
+- set_limit_temperature_startup_guard
+- validate_case_static
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

@@ -1,0 +1,185 @@
+{
+  "skill_id": "repair_spalart_allmaras_nutilda_transport_stability",
+  "skill_type": "repair",
+  "intent": "Stabilize `simpleFoam` Spalart-Allmaras RANS cases when runtime evidence shows",
+  "retrieval_keys": {
+    "error_types": [
+      "numerical_instability",
+      "floating_point_exception",
+      "solver_numerical_instability"
+    ],
+    "files": [
+      "system/fvSchemes",
+      "system/fvSolution",
+      "0/nuTilda",
+      "constant/turbulenceProperties"
+    ],
+    "target_entries": [
+      "divSchemes/div(phi,nuTilda)",
+      "wallDist/method",
+      "relaxationFactors/equations/nuTilda",
+      "fvSolution/solvers/nuTilda"
+    ],
+    "fields": [
+      "nuTilda",
+      "nut"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "Solving for nuTilda",
+      "bounding nuTilda",
+      "SpalartAllmaras",
+      "Foam::sigFpe::sigHandler"
+    ],
+    "equation_families": [
+      "SIMPLE",
+      "RAS",
+      "turbulence"
+    ],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "SpalartAllmaras",
+      "RAS",
+      "turbulent",
+      "incompressible",
+      "wall_bounded"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "numerical_stabilization",
+      "nuTilda_transport",
+      "SpalartAllmaras"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_solver_overlap": true,
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "numerical_instability"
+    ],
+    "required_tools": [
+      "inspect_numerical_settings",
+      "inspect_initial_fields",
+      "stabilize_spalart_allmaras_nutilda_transport",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_numerical_settings",
+      "inspect_initial_fields",
+      "read_openfoam_file",
+      "stabilize_spalart_allmaras_nutilda_transport",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not apply to kOmegaSST, kEpsilon, LES, or laminar-only cases.",
+      "Do not apply when the dominant evidence is pressure GAMG runaway without nuTilda stress.",
+      "Do not alter boundary conditions, freestream values, viscosity, Reynolds number, turbulence model, or mesh.",
+      "Do not change physical initial field magnitudes in this skill."
+    ],
+    "apply_when": [
+      "Solver is simpleFoam.",
+      "The case uses SpalartAllmaras and has 0/nuTilda.",
+      "Runtime evidence identifies nuTilda high iterations, nuTilda bounding, or FPE after nuTilda stress.",
+      "The proposed repair only touches mechanical numerical controls."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "rationale": "Applies to simpleFoam Spalart-Allmaras nuTilda numerical stress."
+    },
+    "risk": {
+      "level": "medium",
+      "protected_physical_values": true
+    },
+    "mechanism": {
+      "name": "spalart_allmaras_nutilda_transport_stability",
+      "summary": "Apply bounded nuTilda transport scheme, wallDist, solver coverage, and explicit nuTilda relaxation before solver fallback."
+    },
+    "required_evidence": [
+      "solver_log_nuTilda_stress",
+      "current_fvSchemes",
+      "current_fvSolution"
+    ],
+    "anti_conditions": [
+      "pressure_primary_runaway_without_nuTilda_evidence"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not apply to kOmegaSST, kEpsilon, LES, or laminar-only cases.",
+    "Do not apply when the dominant evidence is pressure GAMG runaway without nuTilda stress.",
+    "Do not alter boundary conditions, freestream values, viscosity, Reynolds number, turbulence model, or mesh.",
+    "Do not change physical initial field magnitudes in this skill."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "template-inspect-initial-fields",
+      "tool_name": "inspect_initial_fields",
+      "arguments": {
+        "case_path": "${case_path}",
+        "fields": [
+          "nuTilda",
+          "nut"
+        ]
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-inspect-numerical-settings",
+      "tool_name": "inspect_numerical_settings",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-stabilize-sa-nutilda",
+      "tool_name": "stabilize_spalart_allmaras_nutilda_transport",
+      "arguments": {
+        "case_path": "${case_path}",
+        "scheme": "bounded Gauss upwind",
+        "nu_tilda_relaxation": 0.5,
+        "include_solver_fallback": false
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "Confirm 0/nuTilda exists and turbulence model is SpalartAllmaras.",
+    "Apply stabilize_spalart_allmaras_nutilda_transport with include_solver_fallback=false unless fallback has separate evidence.",
+    "Validate static case structure after repair.",
+    "Continue only from a full-field checkpoint."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 60.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

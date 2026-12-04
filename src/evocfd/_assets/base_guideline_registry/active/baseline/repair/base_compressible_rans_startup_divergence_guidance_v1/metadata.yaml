@@ -1,0 +1,67 @@
+skill_id: base_compressible_rans_startup_divergence_guidance_v1
+name: Base Compressible RANS Startup Divergence Guidance V1
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-22T14:40:00+08:00'
+updated_at: '2026-07-22T14:40:00+08:00'
+created_from:
+  source_type: human_seed_base_guideline
+  trace_ids: []
+  case_id: null
+owner: human_seed_guideline
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - compressible RANS startup failures share observable pressure, thermo, Courant,
+    and turbulence-bounding signatures
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    - rhoPimpleFoam
+    - rhoCentralFoam
+    - sonicFoam
+    files:
+    - 0/*
+    - constant/thermophysicalProperties
+    - constant/turbulenceProperties
+    - system/fvSchemes
+    - system/fvSolution
+    target_entries:
+    - pressureControl
+    - initial_fields
+    - relaxationFactors
+    - divSchemes
+    physics_tags:
+    - compressible
+    - RANS
+    error_types:
+    - numerical_instability
+    - solver_numerical_instability
+    - floating_point_exception
+    log_patterns:
+    - pressureControl
+    - bounding
+    - Courant Number
+  disallowed_context:
+    solvers:
+    - simpleFoam
+    files: []
+    target_entries: []
+    physics_tags:
+    - incompressible
+    error_types: []
+skill_mode: guidance
+stage: repair
+object: base_guideline
+mechanism:
+  name: compressible_rans_startup_divergence_triage
+  summary: Classify compressible RANS startup divergence into Courant, pressure/thermo,
+    turbulence-scale, boundary-role, solver-control, or model-family hypotheses before
+    editing.
+  operation_kind: diagnostic_guidance
+  primary_target_entry: runtime_log
+base_guideline: true
+basic_guideline_layer: true
+evolution_mutable: false

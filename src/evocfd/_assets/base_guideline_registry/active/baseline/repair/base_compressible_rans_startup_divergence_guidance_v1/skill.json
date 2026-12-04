@@ -1,0 +1,211 @@
+{
+  "skill_id": "base_compressible_rans_startup_divergence_guidance_v1",
+  "skill_type": "repair",
+  "intent": "Guide repair of compressible or transonic/high-speed RANS smoke cases that pass static validation but fail after startup with pressure overshoot, thermophysical inversion, turbulence bounding, Courant blow-up, or floating-point exception.",
+  "retrieval_keys": {
+    "error_types": [
+      "numerical_instability",
+      "solver_numerical_instability",
+      "floating_point_exception",
+      "continuity_error_explosion",
+      "bounded_field_values"
+    ],
+    "files": [
+      "0/*",
+      "constant/thermophysicalProperties",
+      "constant/turbulenceProperties",
+      "system/fvSchemes",
+      "system/fvSolution",
+      "system/controlDict"
+    ],
+    "target_entries": [
+      "initial_fields",
+      "pressureControl",
+      "relaxationFactors",
+      "divSchemes"
+    ],
+    "fields": [
+      "U",
+      "p",
+      "rho",
+      "T",
+      "e",
+      "h",
+      "k",
+      "epsilon",
+      "omega",
+      "nut"
+    ],
+    "solvers": [
+      "rhoSimpleFoam",
+      "rhoPimpleFoam",
+      "rhoCentralFoam",
+      "sonicFoam"
+    ],
+    "log_patterns": [
+      "pressureControl",
+      "bounding",
+      "Negative initial temperature",
+      "Courant Number",
+      "floating point exception"
+    ],
+    "equation_families": [
+      "compressible_flow",
+      "pressure_velocity_coupling",
+      "energy",
+      "turbulence"
+    ],
+    "matrix_types": [
+      "compressible_flow",
+      "turbulence_transport"
+    ],
+    "mesh_features": [],
+    "physics_tags": [
+      "compressible",
+      "RANS",
+      "transonic",
+      "high_speed"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "numerical_stability",
+      "startup_divergence"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "numerical_instability",
+      "solver_numerical_instability",
+      "floating_point_exception"
+    ],
+    "required_tools": [
+      "summarize_residual_instability",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "summarize_residual_instability",
+      "analyze_solver_log",
+      "validate_case_static",
+      "inspect_initial_fields",
+      "inspect_boundary_condition_health",
+      "inspect_numerical_settings",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "patch_dictionary_entry",
+      "patch_boundary_field",
+      "reconcile_perfect_gas_energy_temperature",
+      "normalize_turbulence_positive_initial_fields",
+      "normalize_turbulence_transport_numerics",
+      "set_solver_smoke_controls",
+      "set_simple_numerical_stabilization",
+      "set_limited_nonorthogonal_schemes"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "low-speed incompressible simpleFoam divergence",
+      "no solver log or runtime numerical symptom is available",
+      "requested physics explicitly forbids changing turbulence model or initial values"
+    ],
+    "apply_when": [
+      "compressible rho* or sonic solver diverges after startup",
+      "pressureControl reports extreme p max or negative p min",
+      "compressible RANS run shows turbulence bounding before FPE",
+      "transient compressible run shows Courant blow-up or thermophysical inversion"
+    ],
+    "fallback": {
+      "if_uncertain": "continue_with_generic_numerical_divergence_triage",
+      "if_repair_fails": "reclassify_from_new_log"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "compressible RANS startup failures share observable pressure, thermo, Courant, and turbulence-bounding signatures"
+      ],
+      "required_context": {
+        "solvers": [
+          "rhoSimpleFoam",
+          "rhoPimpleFoam",
+          "rhoCentralFoam",
+          "sonicFoam"
+        ],
+        "files": [
+          "0/*",
+          "constant/thermophysicalProperties",
+          "constant/turbulenceProperties",
+          "system/fvSchemes",
+          "system/fvSolution"
+        ],
+        "target_entries": [
+          "pressureControl",
+          "initial_fields",
+          "relaxationFactors",
+          "divSchemes",
+          "transonic"
+        ],
+        "physics_tags": [
+          "compressible",
+          "RANS"
+        ],
+        "error_types": [
+          "numerical_instability",
+          "solver_numerical_instability",
+          "floating_point_exception"
+        ],
+        "log_patterns": [
+          "pressureControl",
+          "bounding",
+          "Courant Number"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [
+          "simpleFoam"
+        ],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [
+          "incompressible"
+        ],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "diagnostic_guidance",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "compressible_rans_startup_divergence_triage",
+      "summary": "Classify compressible RANS startup divergence into Courant, pressure/thermo, turbulence-scale, boundary-role, solver-control, or model-family hypotheses before editing.",
+      "operation_kind": "diagnostic_guidance",
+      "primary_target_entry": "runtime_log"
+    },
+    "required_evidence": [
+      "solver log summarized by summarize_residual_instability",
+      "static validation findings or clean static validation",
+      "current compressible initial fields and boundary roles",
+      "current thermophysical and turbulence model dictionaries"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "low-speed incompressible simpleFoam divergence",
+    "no solver log or runtime numerical symptom is available",
+    "requested physics explicitly forbids changing turbulence model or initial values"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [],
+  "history": []
+}

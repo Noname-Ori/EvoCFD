@@ -1,0 +1,128 @@
+{
+  "skill_id": "repair_boundary_patch_guarded",
+  "skill_type": "repair",
+  "intent": "Repair boundary condition mismatches only after inspecting mesh patch evidence.",
+  "retrieval_keys": {
+    "error_types": [
+      "patch_constraint_mismatch",
+      "boundary_field_inconsistent"
+    ],
+    "files": [
+      "0/U",
+      "0/p",
+      "constant/polyMesh/boundary"
+    ],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [
+      "patch type",
+      "missing mesh patches",
+      "not present in mesh"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "patch_constraint_mismatch",
+      "boundary_field_inconsistent"
+    ],
+    "required_tools": [
+      "inspect_mesh_boundary"
+    ],
+    "allowed_tools": [
+      "inspect_mesh_boundary"
+    ],
+    "negative_conditions": [
+      "dictionary_parse_error"
+    ],
+    "avoid_when": [
+      "do not change patch type without mesh boundary evidence"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "medium",
+      "generalization_basis": [
+        "openfoam_case_structure"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/U",
+          "0/p",
+          "constant/polyMesh/boundary"
+        ],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": [
+          "patch_constraint_mismatch",
+          "boundary_field_inconsistent"
+        ],
+        "log_patterns": [
+          "patch type",
+          "missing mesh patches",
+          "not present in mesh"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "diagnostic_guidance",
+      "can_modify_case": false,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {},
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not change patch type without mesh boundary evidence"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "template-inspect-mesh",
+      "tool_name": "inspect_mesh_boundary",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static no longer reports boundary_field_inconsistent"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 54.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

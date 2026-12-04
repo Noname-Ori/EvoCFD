@@ -1,0 +1,130 @@
+{
+  "skill_id": "validation_openfoam_case_static_contract",
+  "skill_type": "validation",
+  "intent": "Validate the minimal OpenFOAM case file contract before setup or repair is considered complete.",
+  "retrieval_keys": {
+    "error_types": [
+      "setup_openfoam_case",
+      "validation_openfoam_case"
+    ],
+    "files": [
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution",
+      "constant/polyMesh/boundary",
+      "0/U",
+      "0/p"
+    ],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "validation",
+      "openfoam_case",
+      "static_contract"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [],
+    "required_tools": [
+      "inspect_case",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "validation skills must not modify case files"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "medium",
+      "generalization_basis": [
+        "openfoam_case_structure"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/controlDict",
+          "system/fvSchemes",
+          "system/fvSolution",
+          "constant/polyMesh/boundary",
+          "0/U",
+          "0/p"
+        ],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": [
+          "setup_openfoam_case",
+          "validation_openfoam_case"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "diagnostic_guidance",
+      "can_modify_case": false,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {},
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "validation skills must not modify case files"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "template-validation-inspect-case",
+      "tool_name": "inspect_case",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-validation-static-contract",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static findings are the authoritative static contract evidence"
+  ],
+  "history": []
+}

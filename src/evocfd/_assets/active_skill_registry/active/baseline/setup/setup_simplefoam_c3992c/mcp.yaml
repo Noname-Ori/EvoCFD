@@ -1,0 +1,16 @@
+allowed_tools:
+- inspect_case
+- inspect_openfoam_dict
+- read_openfoam_file
+- reconcile_boundary_fields
+- validate_case_static
+recommended_sequence:
+- inspect_case
+- reconcile_boundary_fields
+- validate_case_static
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

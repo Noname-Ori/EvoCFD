@@ -1,0 +1,65 @@
+skill_id: repair_repair_simplefoam_nonortho_stabilization_ebb5c3
+skill_type: repair
+retrieval:
+  error_types:
+  - floating_point_exception
+  - numerical_instability
+  - continuity_error_explosion
+  log_patterns:
+  - Foam::sigFpe::sigHandler
+  - continuity_error_explosion
+  - floating point exception
+  - floating_point_exception
+  - Foam::sigFpe
+  affected_files:
+  - system/fvSchemes
+  - system/fvSolution
+  target_entries:
+  - laplacianSchemes/default
+  - nNonOrthogonalCorrectors
+  - relaxationFactors/equations/(U|k|omega)
+  - relaxationFactors/fields/p
+  - snGradSchemes/default
+  - SIMPLE/nNonOrthogonalCorrectors
+  - laplacianSchemes
+  - relaxationFactors
+  - snGradSchemes
+  fields:
+  - U
+  - Ux
+  - Uz
+  - k
+  - omega
+  - p
+  solvers:
+  - simpleFoam
+  equation_families:
+  - SIMPLE
+  - momentum
+  - pressure
+  - turbulence
+  - RANS
+  - incompressible
+  matrix_types:
+  - symmetric
+  mesh_features:
+  - high_non_orthogonality
+  - hexahedral
+  physics_tags:
+  - RAS
+  - incompressible
+  - kOmegaSST
+  - turbulent
+  mesh_conditions:
+  - severe_non_orthogonality
+  - hexahedral
+  - high_non_orthogonality
+  - many severely non-orthogonal faces (> 70 degrees)
+  - max_non_orthogonality > 80 degrees
+  task_tags:
+  - numerical_stabilization
+  - FPE_repair
+  - non_orthogonal_correction
+negative_matches:
+  error_types: []
+  log_patterns: []

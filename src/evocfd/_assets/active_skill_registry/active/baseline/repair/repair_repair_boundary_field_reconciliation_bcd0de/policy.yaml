@@ -1,0 +1,87 @@
+skill_mode: guidance
+apply_when:
+- mesh boundary is known (e.g., from inspect_mesh_boundary or earlier validation)
+- Case contains mesh in constant/polyMesh
+- Field files exist in 0/ directory
+- mesh boundary has been successfully parsed (e.g., via inspect_mesh_boundary)
+- field files 0/epsilon, 0/k, and 0/nut exist and contain a boundaryField dictionary
+- static validation (validate_case_static) has produced boundary_patch_type_mismatch
+  findings
+- Static validation returns boundary_patch_type_mismatch or boundary_field_inconsistent
+  findings for 0/ field files.
+- Mesh boundary has been inspected (optional but recommended).
+- A previous validate_case_static or inspect case has identified boundary_field_inconsistent
+  or boundary_patch_type_mismatch findings.
+- The mesh boundary file constant/polyMesh/boundary exists and is readable.
+- validate_case_static has been run and produced boundary_patch_type_mismatch findings
+  that reference specific field files (e.g., 0/epsilon, 0/k, 0/nut)
+- the mesh boundary file constant/polyMesh/boundary exists and is readable
+- the field files are standard OpenFOAM zero directory files with a boundaryField
+  section
+- 0/nut file exists
+- mesh has patches of type empty (typically front and back in 2D)
+- validate_case_static has been run and returned boundary_patch_type_mismatch for
+  nut on empty patches
+- mesh boundary file constant/polyMesh/boundary exists and is readable
+- 0/ field files exist for U, p, epsilon, k, nut
+- validate_case_static reports boundary_patch_type_mismatch on 0/nut with empty patches
+avoid_when:
+- Do not manually edit boundaryField entries without using reconcile_boundary_fields
+- Do not skip infer_patch_roles before reconciliation
+- do not edit protected mesh files
+- do not apply without matching current failure evidence
+- do not manually edit zero field boundaryField entries; use reconcile_boundary_fields
+- mesh boundary information is not available
+- Do not change solver settings unrelated to boundary conditions
+- Do not delete field files
+- Do not manually edit mesh files
+- mesh is not present or cannot be parsed
+- Do not manually edit field boundary patches with patch_boundary_field before running
+  reconcile_boundary_fields
+- Do not modify mesh files
+- Do not remove the entire field file
+- field file contains critical user-defined non-uniform boundary values that would
+  be lost
+- mesh boundary file is corrupted or missing
+- do not apply without matching current observable evidence
+- Do not delete or rename field files.
+- Do not manually edit boundaryField dictionaries without using reconcile_boundary_fields.
+- mesh boundary is missing or corrupted
+- the field file is not under 0/ directory
+- Do not delete field files or their contents
+- Do not manually edit field files to fix patch types; rely on reconcile_boundary_fields
+- Do not modify mesh files or constant/polyMesh/boundary
+- constant/polyMesh/boundary file is missing or unreadable
+- the mesh boundary type information is unavailable
+- Do not change the physical boundary conditions (e.g., inlet velocities) while fixing
+  empty patch types
+- Do not manually edit other field files without running validate_case_static afterwards
+- the mesh does not contain empty patches
+- the mismatches involve patches other than empty (e.g., wall, patch) or fields other
+  than nut
+- change physical field values except boundary types
+- mesh is missing or corrupted
+- modify mesh files
+- other fatal errors require manual intervention
+- Do not alter the mesh or constant/polyMesh/boundary
+- Do not manually edit boundaryField entries of 0/nut outside of reconcile_boundary_fields
+- Do not modify other field files or system files
+required_error_types:
+- boundary_field_inconsistent
+- boundary_patch_type_mismatch
+required_tools:
+- infer_patch_roles
+- reconcile_boundary_fields
+- validate_case_static
+allowed_tools:
+- infer_patch_roles
+- reconcile_boundary_fields
+- validate_case_static
+- analyze_solver_log
+- run_openfoam_solver
+- inspect_case
+- read_openfoam_file
+- inspect_mesh_boundary
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

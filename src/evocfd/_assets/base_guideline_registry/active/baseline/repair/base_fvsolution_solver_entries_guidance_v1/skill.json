@@ -1,0 +1,149 @@
+{
+  "skill_id": "base_fvsolution_solver_entries_guidance_v1",
+  "skill_type": "repair",
+  "intent": "When fvSolution lacks solver entries, patch missing entries using the current 0 field files and residualControl evidence while preserving existing valid solver groups, regex entries, algorithm blocks, and reference-case style.",
+  "retrieval_keys": {
+    "error_types": [
+      "missing_solver_entry",
+      "fvsolution_missing_solver",
+      "fvsolution_missing_final_solver"
+    ],
+    "files": [
+      "system/fvSolution",
+      "0/*"
+    ],
+    "target_entries": [
+      "solvers"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "fvSolution",
+      "solver_entries"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "missing_solver_entry",
+      "fvsolution_missing_solver",
+      "fvsolution_missing_final_solver",
+      "fvsolution_combined_solver_preconditioner_token",
+      "fvsolution_solver_preconditioner_incompatible"
+    ],
+    "required_tools": [
+      "inspect_openfoam_dict",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "normalize_fvsolution_solver_blocks",
+      "patch_dictionary_block",
+      "patch_dictionary_entry",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not patch only the first missing field when related turbulence fields are also present",
+      "do not delete existing working solver settings",
+      "do not rewrite regex solver groups such as \"(p|pFinal)\" into weaker separate entries without evidence",
+      "do not generate unquoted regex-like dictionary keys when adding Final solver entries"
+    ],
+    "apply_when": [
+      "OpenFOAM reports no solver for a field",
+      "validate_case_static detects missing fvSolution solver entries",
+      "validate_case_static detects invalid fvSolution solver/preconditioner tokens",
+      "residualControl references fields not present in solvers"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "high",
+      "generalization_basis": [
+        "fvSolution solvers block must cover fields solved by the case"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/fvSolution",
+          "0/*"
+        ],
+        "target_entries": [
+          "solvers"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "missing_solver_entry",
+          "fvsolution_missing_solver",
+          "fvsolution_missing_final_solver",
+          "fvsolution_combined_solver_preconditioner_token",
+          "fvsolution_solver_preconditioner_incompatible"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "patch_dictionary_block",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "fvsolution_solver_entry_completion",
+      "summary": "Patch missing system/fvSolution solver entries while preserving valid existing groups and algorithm controls.",
+      "operation_kind": "patch_dictionary_entry",
+      "primary_target_entry": "solvers"
+    },
+    "required_evidence": [
+      "system/fvSolution content",
+      "0 field names",
+      "residualControl entries",
+      "solver log naming missing field solver"
+    ],
+    "anti_conditions": [
+      "do not patch only the first missing field when related turbulence fields are also present",
+      "do not delete existing working solver settings",
+      "do not rewrite regex solver groups such as \"(p|pFinal)\" into weaker separate entries without evidence",
+      "do not generate unquoted regex-like dictionary keys when adding Final solver entries"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not patch only the first missing field when related turbulence fields are also present",
+    "do not delete existing working solver settings",
+    "do not rewrite regex solver groups such as \"(p|pFinal)\" into weaker separate entries without evidence",
+    "do not generate unquoted regex-like dictionary keys when adding Final solver entries"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}

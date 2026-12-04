@@ -1,0 +1,45 @@
+skill_id: repair_rhosimplefoam_pressure_control_static_scalar
+name: Repair Rhosimplefoam Pressure Control Static Scalar
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-29T13:54:22.826047+00:00'
+updated_at: '2026-07-29T13:54:22.826047+00:00'
+created_from:
+  source_type: seed_or_legacy_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: solver_family
+  confidence: high
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    files:
+    - system/fvSolution
+    target_entries:
+    - SIMPLE/pMin
+    - SIMPLE/pMax
+    - SIMPLE/pMinFactor
+    - SIMPLE/pMaxFactor
+    - rhoMin
+    - rhoMax
+    physics_tags:
+    - compressible
+    error_types:
+    - fvsolution_pressure_control_scalar_invalid
+    - fvsolution_pressure_control_duplicate_entry
+    - fvsolution_pressure_control_legacy_density_limit
+    - dictionary_parse_error
+    log_patterns:
+    - Wrong token type - expected scalar value
+    - SIMPLE/pMin
+    - SIMPLE/pMax
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []

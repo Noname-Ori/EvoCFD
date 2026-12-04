@@ -1,0 +1,11 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Run normalize_rhosimplefoam_pressure_controls, then validate_case_static.
+- Route later FPEs to downstream thermo or numerical startup skills.

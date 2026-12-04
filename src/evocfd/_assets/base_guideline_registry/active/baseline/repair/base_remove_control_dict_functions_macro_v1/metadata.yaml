@@ -1,0 +1,38 @@
+skill_id: base_remove_control_dict_functions_macro_v1
+name: Base Remove ControlDict Functions Macro V1
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-12T10:30:00+00:00'
+updated_at: '2026-07-12T10:30:00+00:00'
+created_from:
+  source_type: agent_authored_base_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - openfoam_case_structure
+  - optional_function_object_semantics
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    target_entries:
+    - functions
+    physics_tags: []
+    error_types: []
+    log_patterns:
+    - functionObject
+    - post-processing
+    - postProcessing
+    - malloc_consolidate
+    - regionSizeDistribution
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags:
+    - post_processing_required
+    error_types: []

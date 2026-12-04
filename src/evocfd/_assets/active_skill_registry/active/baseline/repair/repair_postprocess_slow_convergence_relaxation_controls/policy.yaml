@@ -1,0 +1,63 @@
+skill_mode: guidance
+apply_when:
+- Postprocess quality feedback is present after at least one successful solver run.
+- The convergence gate is not strict-converged and residuals are stalled or decreasing
+  very slowly.
+- Current evidence identifies over-conservative SIMPLE relaxation factors or a numerical
+  convergence floor.
+- Continuity and solver logs do not show active divergence, FPE, or NaN.
+avoid_when:
+- Do not change boundary conditions, freestream velocity, viscosity, Reynolds number,
+  turbulence model, or normalization.
+- Do not edit mesh files or regenerate the mesh.
+- Do not use this skill for active divergence, FPE, NaN, or continuity blow-up; use
+  bounded instability diagnostics first.
+- Do not raise relaxation factors aggressively in one step on highly stretched boundary-layer
+  meshes.
+- Do not switch discretization order before residual behavior is understood.
+required_error_types: []
+required_tools: []
+allowed_tools:
+- inspect_case
+- inspect_openfoam_dict
+- inspect_numerical_settings
+- read_openfoam_file
+- assess_openfoam_convergence
+- raise_field_relaxation_factors
+- prepare_solver_continuation_from_latest_time
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - postprocess_not_converged_slow_residual_history
+risk:
+  level: medium
+  mutation_type: bounded_numerical_solver_control
+  can_modify_case: true
+  requires_llm_confirmation: false
+  protected_physical_values: true
+mechanism:
+  primary_target_entry: relaxationFactors
+  stage: postprocess_feedback_numerical_stabilization
+  bounded_adjustment:
+    fields:
+      p:
+        suggested_min: 0.3
+        suggested_max: 0.5
+    equations:
+      U:
+        suggested_min: 0.3
+        suggested_max: 0.7
+      nuTilda:
+        suggested_min: 0.5
+        suggested_max: 0.8
+required_evidence:
+- external_repair_evidence.postprocess_quality_feedback
+- external_repair_evidence.numerical_stability_diagnostic
+anti_conditions:
+- active_divergence
+- physical_parameter_mismatch
+fallback:
+  if_uncertain: skip_or_continue
+  if_repair_fails: continue_without_skill

@@ -1,0 +1,46 @@
+skill_mode: macro_tool_plan
+apply_when:
+- Solver is simpleFoam.
+- The case uses SpalartAllmaras and has 0/nuTilda.
+- Runtime evidence identifies nuTilda high iterations, nuTilda bounding, or FPE after
+  nuTilda stress.
+- The proposed repair only touches mechanical numerical controls.
+avoid_when:
+- Do not apply to kOmegaSST, kEpsilon, LES, or laminar-only cases.
+- Do not apply when the dominant evidence is pressure GAMG runaway without nuTilda
+  stress.
+- Do not alter boundary conditions, freestream values, viscosity, Reynolds number,
+  turbulence model, or mesh.
+- Do not change physical initial field magnitudes in this skill.
+required_error_types:
+- numerical_instability
+required_tools:
+- inspect_numerical_settings
+- inspect_initial_fields
+- stabilize_spalart_allmaras_nutilda_transport
+- validate_case_static
+allowed_tools:
+- inspect_numerical_settings
+- inspect_initial_fields
+- read_openfoam_file
+- stabilize_spalart_allmaras_nutilda_transport
+- validate_case_static
+scope:
+  level: solver_family
+  rationale: Applies to simpleFoam Spalart-Allmaras nuTilda numerical stress.
+risk:
+  level: medium
+  protected_physical_values: true
+mechanism:
+  name: spalart_allmaras_nutilda_transport_stability
+  summary: Apply bounded nuTilda transport scheme, wallDist, solver coverage, and
+    explicit nuTilda relaxation before solver fallback.
+required_evidence:
+- solver_log_nuTilda_stress
+- current_fvSchemes
+- current_fvSolution
+anti_conditions:
+- pressure_primary_runaway_without_nuTilda_evidence
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

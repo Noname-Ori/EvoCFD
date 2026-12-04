@@ -1,0 +1,191 @@
+{
+  "skill_id": "postprocess_reference_normalization_bias_20260726",
+  "skill_type": "postprocessing",
+  "intent": "After solver success and convergence evidence, interpret high or low scalar/curve bias by checking normalization constants, freestream/reference condition consistency, and requested quantity mapping before changing physical models.",
+  "retrieval_keys": {
+    "error_types": [
+      "postprocess_physical_reference_mismatch"
+    ],
+    "files": [
+      "system/controlDict",
+      "constant/transportProperties",
+      "constant/thermophysicalProperties",
+      "0/U",
+      "0/p",
+      "postprocess_reference_spec"
+    ],
+    "target_entries": [
+      "magUInf",
+      "rhoInf",
+      "pInf",
+      "Aref",
+      "lRef",
+      "reference_spec",
+      "normalization",
+      "U_inf",
+      "boundaryField"
+    ],
+    "fields": [
+      "U",
+      "p",
+      "Cf",
+      "Cp",
+      "Cd",
+      "Cl"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "computed_low",
+      "computed_high",
+      "mean_abs_relative_error",
+      "postprocess_series_physical_mismatch",
+      "normalization"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "postprocess_reference_feedback",
+      "computed_low",
+      "computed_high",
+      "physical_quality_mismatch"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "postprocess_feedback",
+      "postprocess_repair",
+      "reference_normalization"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "postprocess_physical_reference_mismatch"
+    ],
+    "required_tools": [
+      "compare_postprocessing_results"
+    ],
+    "allowed_tools": [
+      "assess_openfoam_convergence",
+      "compare_postprocessing_results",
+      "inspect_openfoam_dict",
+      "patch_boundary_field",
+      "patch_dictionary_entry",
+      "read_openfoam_file",
+      "render_postprocessing_visualization",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not hardcode benchmark-specific geometry or case files.",
+      "Do not change mesh files.",
+      "Do not skip convergence assessment before interpreting physical mismatch.",
+      "Do not reinterpret solver tolerances, residual thresholds, or unrelated numbers as physical reference values.",
+      "Do not change turbulence/RANS model solely because a curve is high or low before checking normalization and requested quantity mapping."
+    ],
+    "apply_when": [
+      "A solver run completed successfully and postprocess_quality_feedback is present.",
+      "physical_feedback contains high/low bias or normalization-sensitive metric error.",
+      "Convergence is established, or the proposed edit only aligns explicit user/reference normalization with current case fields."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "physics_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/controlDict",
+          "constant/transportProperties",
+          "constant/thermophysicalProperties",
+          "0/U",
+          "0/p",
+          "postprocess_reference_spec"
+        ],
+        "target_entries": [
+          "magUInf",
+          "rhoInf",
+          "pInf",
+          "Aref",
+          "lRef",
+          "reference_spec",
+          "normalization",
+          "U_inf",
+          "boundaryField"
+        ],
+        "physics_tags": [
+          "postprocess_reference_feedback",
+          "computed_low",
+          "computed_high",
+          "physical_quality_mismatch"
+        ],
+        "error_types": [
+          "postprocess_physical_reference_mismatch"
+        ],
+        "log_patterns": [
+          "computed_low",
+          "computed_high",
+          "mean_abs_relative_error",
+          "postprocess_series_physical_mismatch",
+          "normalization"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "reference_normalization_consistency",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "trigger_phase": "postprocess_quality_feedback_after_solver_success",
+      "primary_target_entry": "postprocess_reference_spec/normalization"
+    },
+    "required_evidence": [
+      "external_repair_evidence.postprocess_quality_feedback"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not hardcode benchmark-specific geometry or case files.",
+    "Do not change mesh files.",
+    "Do not skip convergence assessment before interpreting physical mismatch.",
+    "Do not reinterpret solver tolerances, residual thresholds, or unrelated numbers as physical reference values.",
+    "Do not change turbulence/RANS model solely because a curve is high or low before checking normalization and requested quantity mapping."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Check convergence_assessment first.",
+    "Inspect reference_spec actual normalization and current field/boundary values.",
+    "Patch only directly evidenced normalization or freestream consistency issues.",
+    "Rerun postprocess comparison and render visualization."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 60.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

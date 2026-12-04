@@ -1,0 +1,25 @@
+skill_mode: guidance
+apply_when:
+- The system/fvOptions file contains only the problematic block (e.g., porosity1)
+  that references a missing cell zone
+- No user requirement or case physics necessitate fvOptions
+avoid_when:
+- Do not delete or overwrite system/fvOptions if any other valid fvOptions blocks
+  are present
+- Do not modify the file without first reading its content to confirm only the problematic
+  block exists
+- The fvOptions file contains other active fvOptions that are needed
+- The user intent explicitly requires porosity or other fvOptions
+required_error_types:
+- fvoptions_missing_cell_zone
+required_tools:
+- read_openfoam_file
+- write_openfoam_file
+allowed_tools:
+- inspect_openfoam_dict
+- read_openfoam_file
+- validate_case_static
+- write_openfoam_file
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

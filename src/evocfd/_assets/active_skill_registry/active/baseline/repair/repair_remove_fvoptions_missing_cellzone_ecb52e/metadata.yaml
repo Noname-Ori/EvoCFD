@@ -1,0 +1,33 @@
+skill_id: repair_remove_fvoptions_missing_cellzone_ecb52e
+name: Repair Remove Fvoptions Missing Cellzone Ecb52E
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-20T16:06:20.658404+00:00'
+updated_at: '2026-06-20T16:06:20.658404+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - tmr-workflow-2dzp-005
+  segment_id: tmr-workflow-2dzp-005:repair:0
+  case_id: 2DZP
+owner: human_or_agent
+skill_mode: guidance
+stage: repair
+object: case_structure
+mechanism:
+  name: remove_unnecessary_fvOptions_missing_cellzone
+  summary: When a static validation finds that an fvOptions block references a missing
+    cell zone and the file contains no other valid options, replace the whole file
+    with a minimal no-op fvOptions dictionary.
+  target_entries:
+  - porosity1
+  fields: []
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  error_types:
+  - fvoptions_missing_cell_zone
+  log_patterns: []

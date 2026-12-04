@@ -1,0 +1,27 @@
+allowed_tools:
+- summarize_residual_instability
+- inspect_case
+- inspect_boundary_condition_health
+- inspect_initial_fields
+- inspect_numerical_settings
+- analyze_solver_log
+- inspect_openfoam_dict
+- read_openfoam_file
+- validate_case_static
+- reconcile_perfect_gas_energy_temperature
+- normalize_freestream_boundary_condition
+- normalize_turbulence_positive_initial_fields
+- normalize_turbulence_model_names
+- normalize_control_dict_duplicate_entries
+- normalize_turbulence_transport_numerics
+- normalize_const_transport_viscosity
+- set_solver_smoke_controls
+- set_simple_numerical_stabilization
+- set_limited_nonorthogonal_schemes
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

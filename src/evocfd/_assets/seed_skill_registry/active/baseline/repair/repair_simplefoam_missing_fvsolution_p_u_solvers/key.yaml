@@ -1,0 +1,52 @@
+skill_id: repair_simplefoam_missing_fvsolution_p_u_solvers
+skill_type: repair
+retrieval:
+  error_types:
+  - missing_fvsolution_entry
+  log_patterns:
+  - Entry 'p' not found in dictionary "system/fvSolution/solvers"
+  - Entry 'U' not found in dictionary "system/fvSolution/solvers"
+  - Entry 'k' not found in dictionary "system/fvSolution/solvers"
+  - Entry 'epsilon' not found in dictionary "system/fvSolution/solvers"
+  - Entry 'omega' not found in dictionary "system/fvSolution/solvers"
+  affected_files:
+  - system/fvSolution
+  target_entries:
+  - solvers/p
+  - solvers/U
+  - solvers/k
+  - solvers/epsilon
+  - solvers/omega
+  fields:
+  - p
+  - U
+  - k
+  - epsilon
+  - omega
+  solvers:
+  - simpleFoam
+  equation_families:
+  - incompressible_pressure_velocity
+  matrix_types:
+  - pressure_symmetric
+  - velocity_vector
+  - turbulence_scalar
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - fvSolution
+  - solver_block
+  - incompressible
+  - turbulence_transport
+  scope_level: exact_signature
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: true
+negative_matches:
+  error_types:
+  - wrong_token_type
+  - protected_mesh_edit
+  - bad_cast
+  log_patterns: []

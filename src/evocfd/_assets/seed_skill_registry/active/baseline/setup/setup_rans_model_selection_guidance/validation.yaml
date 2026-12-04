@@ -1,0 +1,7 @@
+validation_protocol:
+- diagnosis records the chosen RANS model family and the evidence used
+- validate_case_static returns success or remaining fatal findings are unrelated to
+  turbulence model selection
+- kOmegaSST setup includes 0/omega, wallDist/method, div(phi,omega), and fvSolution
+  solver coverage
+- no mesh files are modified

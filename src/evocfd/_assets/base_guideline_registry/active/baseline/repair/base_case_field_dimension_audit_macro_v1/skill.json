@@ -1,0 +1,169 @@
+{
+  "skill_id": "base_case_field_dimension_audit_macro_v1",
+  "skill_type": "repair",
+  "intent": "Detect and repair initial-field dimensions that conflict with deterministic field or solver-family contracts before solver execution.",
+  "retrieval_keys": {
+    "error_types": [
+      "field_dimension_contract_mismatch"
+    ],
+    "files": [
+      "0/*"
+    ],
+    "target_entries": [
+      "dimensions"
+    ],
+    "fields": [
+      "U",
+      "T",
+      "k",
+      "epsilon",
+      "omega",
+      "nu",
+      "nut",
+      "mu",
+      "mut",
+      "rho",
+      "h",
+      "e",
+      "U.*",
+      "T.*",
+      "k.*",
+      "epsilon.*",
+      "omega.*",
+      "nut.*",
+      "rho.*",
+      "h.*",
+      "e.*",
+      "alpha.*",
+      "alphat",
+      "alphat.*",
+      "p",
+      "p_rgh",
+      "IDefault",
+      "I*"
+    ],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_macro",
+      "deterministic_repair",
+      "field_dimensions",
+      "static_preflight"
+    ],
+    "scope_level": "openfoam_physical_contract",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "field_dimension_contract_mismatch"
+    ],
+    "required_tools": [
+      "reconcile_case_field_dimensions",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "reconcile_case_field_dimensions",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not change internalField or boundaryField values.",
+      "Do not infer phi or unknown custom-field dimensions.",
+      "Do not guess an absolute pressure value."
+    ],
+    "apply_when": [
+      "validate_case_static reports field_dimension_contract_mismatch",
+      "each changed field has a deterministic contract source"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "exact_signature",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/*"
+        ],
+        "target_entries": [
+          "dimensions"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "field_dimension_contract_mismatch"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "bounded_case_dimension_contract_reconciliation",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "static_case_field_dimension_reconciliation",
+      "summary": "Audit 0/* against field and solver-family contracts and patch only dimensions entries with deterministic mismatches.",
+      "primary_target_entry": "dimensions"
+    },
+    "required_evidence": [],
+    "anti_conditions": [
+      "Do not infer phi or unknown custom-field dimensions.",
+      "Do not assign pressure dimensions when the solver family is unknown."
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not change internalField or boundaryField values.",
+    "Do not infer phi or unknown custom-field dimensions.",
+    "Do not guess an absolute pressure value."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "reconcile-case-field-dimensions",
+      "tool_name": "reconcile_case_field_dimensions",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "all changed dimensions entries match their contracts",
+    "validate_case_static advances beyond field_dimension_contract_mismatch"
+  ],
+  "history": []
+}

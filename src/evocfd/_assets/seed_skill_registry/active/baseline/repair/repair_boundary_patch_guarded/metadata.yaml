@@ -1,0 +1,37 @@
+skill_id: repair_boundary_patch_guarded
+name: Repair Boundary Patch Guarded
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-23T07:15:30.934662+00:00'
+updated_at: '2026-07-23T07:15:30.934662+00:00'
+created_from:
+  source_type: seed_or_legacy_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - openfoam_case_structure
+  required_context:
+    solvers: []
+    files:
+    - 0/U
+    - 0/p
+    - constant/polyMesh/boundary
+    target_entries: []
+    physics_tags: []
+    error_types:
+    - patch_constraint_mismatch
+    - boundary_field_inconsistent
+    log_patterns:
+    - patch type
+    - missing mesh patches
+    - not present in mesh
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []

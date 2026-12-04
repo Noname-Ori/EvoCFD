@@ -1,0 +1,13 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Repair thermo non-positive fields before numerical guards.
+- Prefer pressure solver fallback, limitVelocity, and bounded schemes before changing
+  physical values.
+- Run validate_case_static and short rhoSimpleFoam smoke recheck.

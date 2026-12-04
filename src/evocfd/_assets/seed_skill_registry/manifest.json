@@ -1,0 +1,26 @@
+{
+  "version": "baseline",
+  "ordered_skill_ids": [
+    "postprocess_convergence_gate_extend_solver_20260726",
+    "postprocess_reference_normalization_bias_20260726",
+    "postprocess_solver_success_parameter_consistency_v1",
+    "postprocess_tmr_reference_quantities",
+    "postprocess_wall_cf_cp_missing_or_constant_20260726",
+    "base_static_deterministic_repair_macro_v1",
+    "repair_boundary_patch_guarded",
+    "repair_implicit_ami_pressure_solver_bad_cast",
+    "repair_perfect_gas_sie_from_temperature",
+    "repair_rans_turbulence_positive_startup_fields",
+    "repair_rhosimplefoam_pressure_control_static_scalar",
+    "repair_rhosimplefoam_transonic_asymmetric_startup",
+    "repair_scalartransport_missing_t_solver_asymmetric",
+    "repair_simplefoam_high_ar_transport_solver_startup",
+    "repair_simplefoam_missing_fvsolution_p_u_solvers",
+    "repair_simplefoam_pressure_gamg_startup_runaway",
+    "repair_simplefoam_sa_nutilda_transport_iteration_limit_20260810",
+    "setup_rans_model_selection_guidance",
+    "setup_static_validate_openfoam_case",
+    "validation_openfoam_case_static_contract"
+  ],
+  "history_policy": "Bulky runtime event histories omitted; latest score_after retained for original setup filtering. Original records retained privately."
+}

@@ -1,0 +1,11 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Validate structural consistency after any write-capable action.
+- Run a smoke solver test only after static validation is clean.

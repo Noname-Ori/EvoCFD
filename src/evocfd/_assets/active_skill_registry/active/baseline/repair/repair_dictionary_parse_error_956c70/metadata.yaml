@@ -1,0 +1,42 @@
+skill_id: repair_dictionary_parse_error_956c70
+name: Repair Dictionary Parse Error 956C70
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-22T14:51:07.452640+00:00'
+updated_at: '2026-06-24T03:34:00.755484+00:00'
+created_from:
+  source_type: rule_based_fallback
+  trace_ids:
+  - e2e-tmr-atb-20260622-batch039-thermotype-guard
+  segment_id: e2e-tmr-atb-20260622-batch039-thermotype-guard:repair:0
+  case_id: null
+owner: human_or_agent
+skill_mode: null
+stage: repair
+object: system_fvSolution
+mechanism:
+  name: dictionary_parse_error
+  target_entries:
+  - relaxationFactors-SIMPLE/equations
+  - solvers/Ux
+  - solvers/Uy
+  - solvers/Uz
+  - solvers/h
+  - solvers/hFinal
+  fields:
+  - Ux
+  - Uy
+  - Uz
+  - h
+  - hFinal
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  error_types:
+  - dictionary_parse_error
+  - missing_fvsolution_entry
+  log_patterns:
+  - Entry 'h' not found
+  - FOAM FATAL IO ERROR

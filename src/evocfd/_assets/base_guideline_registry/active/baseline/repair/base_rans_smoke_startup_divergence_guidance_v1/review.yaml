@@ -1,0 +1,5 @@
+review:
+  required: false
+  reason: medium-risk guidance; physical value edits require explicit runtime and
+    setup evidence
+  reviewer: human_optional

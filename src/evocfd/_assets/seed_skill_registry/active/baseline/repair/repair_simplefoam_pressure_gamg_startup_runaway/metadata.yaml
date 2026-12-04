@@ -1,0 +1,46 @@
+skill_id: repair_simplefoam_pressure_gamg_startup_runaway
+name: Repair Simplefoam Pressure Gamg Startup Runaway
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-23T00:00:00+00:00'
+updated_at: '2026-07-23T00:00:00+00:00'
+created_from:
+  source_type: seed_or_legacy_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - bounded_numerical_mechanism
+  required_context:
+    solvers:
+    - simpleFoam
+    files:
+    - system/fvSolution
+    - system/fvSchemes
+    target_entries:
+    - solvers/p
+    - solvers/pFinal
+    - SIMPLE/nNonOrthogonalCorrectors
+    - relaxationFactors/fields/p
+    physics_tags:
+    - incompressible_steady_rans
+    error_types:
+    - floating_point_exception
+    - numerical_instability
+    log_patterns:
+    - 'GAMG:  Solving for p'
+    - No Iterations 1000
+    - time step continuity errors
+    - Foam::sigFpe::sigHandler
+  disallowed_context:
+    solvers:
+    - rhoSimpleFoam
+    - rhoCentralFoam
+    files: []
+    target_entries: []
+    physics_tags:
+    - compressible_transonic
+    error_types: []

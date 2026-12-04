@@ -1,0 +1,32 @@
+skill_id: base_fvsolution_solver_entries_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - missing_solver_entry
+  - fvsolution_missing_solver
+  - fvsolution_missing_final_solver
+  log_patterns: []
+  affected_files:
+  - system/fvSolution
+  - 0/*
+  target_entries:
+  - solvers
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - fvSolution
+  - solver_entries
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

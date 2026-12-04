@@ -1,0 +1,19 @@
+allowed_tools:
+- analyze_solver_log
+- run_openfoam_solver
+- set_limited_nonorthogonal_schemes
+- set_pressure_solver_fallback
+- set_simple_numerical_stabilization
+- validate_case_static
+recommended_sequence:
+- set_pressure_solver_fallback
+- set_simple_numerical_stabilization
+- set_limited_nonorthogonal_schemes
+tool_constraints:
+  set_pressure_solver_fallback:
+    matrix_type: symmetric
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

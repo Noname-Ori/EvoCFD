@@ -1,0 +1,72 @@
+skill_mode: guidance
+apply_when:
+- Mesh boundary patches are known
+- Reference case has 0/ field files
+- A reference OpenFOAM case with 0.orig/ field files is available.
+- Mesh is present in constant/polyMesh.
+- Case directory structure is initialized with system/ and constant/ files.
+- Solver is known (e.g., rhoSimpleFoam).
+- The reference case contains the same set of required fields as the target case.
+- Case uses rhoSimpleFoam solver
+- system/fvSolution file exists and contains a SIMPLE sub-dictionary
+- Reference case files have been copied, including 0/ field files
+- Mesh is present in constant/polyMesh
+- reconcile_boundary_fields has been executed with apply_missing=true
+- The agent has identified which patches in the field files are not present in the
+  mesh
+- Case has a valid constant/polyMesh/boundary file.
+- 0/ directory contains at least one field file with boundaryField entries.
+avoid_when:
+- Do not hardcode physical values without confirming with the user
+- Do not write field files without first inspecting mesh boundary and inferring patch
+  roles
+- Do not assume boundary condition types without inspecting the mesh patch types and
+  inferring roles.
+- Do not edit the mesh files (constant/polyMesh/*).
+- Do not hardcode physical values (velocity, pressure, temperature, turbulence quantities)
+  without justification from the reference case or user requirements.
+- Do not skip validation after writing fields.
+- mesh_identical_to_reference
+- Do not modify solver tolerances or relaxation factor values unless explicitly required
+  for pressure control
+- Do not remove solver entries unrelated to pressure control (e.g., solvers, relaxationFactors)
+- system/fvSolution already uses pMinFactor or pMaxFactor and has pRefCell/pRefPoint
+  and pRefValue
+- Do not change patch types unless user explicitly requests it
+- Do not modify constant/polyMesh files
+- Do not remove patches that exist in the mesh
+- the agent does not have permission to modify 0/ files
+- the mesh boundary patches exactly match the field boundary patches
+- Do not delete the SIMPLE block; patch it with corrected entries keeping all other
+  solver settings.
+- Do not remove the whole relaxationFactors block; patch it with inline content.
+- the SIMPLE block already contains pRefCell/pRefPoint and pRefValue and uses pMin/pMinFactor
+  instead of rhoMin/rhoMax
+- the case is not a rhoSimpleFoam compressible solver
+- the fvSolution already contains a flat relaxationFactors block without the alias
+  '$relaxationFactors-SIMPLE'
+- Do not delete or rename mesh patches.
+- Do not manually edit individual boundaryField entries; use reconcile_boundary_fields.
+required_error_types:
+- setup_openfoam_case
+- fvsolution_pressure_control_legacy_density_limit
+- fvsolution_pressure_reference_missing
+- dictionary_macro_block_alias_regex_risk
+- boundary_field_inconsistent
+required_tools:
+- reconcile_boundary_fields
+allowed_tools:
+- infer_patch_roles
+- inspect_mesh_boundary
+- read_openfoam_file
+- reconcile_boundary_fields
+- validate_case_static
+- write_openfoam_file
+- create_field_file
+- inspect_openfoam_dict
+- patch_dictionary_block
+- remove_dictionary_block
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+automatic_adoption: disabled_until_review

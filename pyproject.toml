@@ -1,0 +1,26 @@
+[project]
+name = "evocfd"
+version = "0.1.0rc2+minimal.1"
+description = "EvoCFD command-line runtime with deterministic OpenFOAM verification and skills"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3", "pyyaml>=6,<7"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.20,<2"]
+plots = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+evocfd = "evocfd.cli:main"
+evocfd-project = "evocfd.portable:main"
+evocfd-mcp = "evocfd.mcp_server.stdio:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+evocfd = ["_assets/**/*"]

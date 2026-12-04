@@ -1,0 +1,60 @@
+skill_id: postprocess_solver_success_parameter_consistency_v1
+skill_type: postprocessing
+retrieval:
+  error_types:
+  - postprocess_physical_reference_mismatch
+  - postprocess_reference_mismatch
+  log_patterns:
+  - postprocess_series_physical_mismatch
+  - postprocess_reference_mismatch
+  - computed_high
+  - computed_low
+  - constant_like_actual
+  - normalization
+  affected_files:
+  - 0/U
+  - 0/p
+  - constant/transportProperties
+  - constant/turbulenceProperties
+  - system/controlDict
+  - postprocess_reference_spec
+  target_entries:
+  - U_inf
+  - internalField
+  - boundaryField
+  - magUInf
+  - rhoInf
+  - nu
+  - RASModel
+  - normalization
+  - wallShearStress
+  - patch
+  fields:
+  - U
+  - p
+  - Cf
+  - Cp
+  - wallShearStress
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - postprocess_reference_feedback
+  - physical_quality_mismatch
+  - wall_friction
+  - boundary_layer
+  - rans_wall_treatment
+  mesh_conditions: []
+  task_tags:
+  - postprocess_feedback
+  - postprocess_repair
+  - explicit_parameter_consistency
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

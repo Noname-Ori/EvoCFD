@@ -1,0 +1,21 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static is clean or all fatal findings are addressed before numerical
+  stabilization
+- set_pressure_solver_fallback patches only pressure GAMG blocks and uses symmetric
+  PCG/DIC fallback
+- set_simple_numerical_stabilization may be used only after runtime pressure-runaway
+  evidence
+- set_limited_nonorthogonal_schemes may be used only as bounded scheme protection,
+  not physical tuning
+- a short simpleFoam smoke run reaches End or makes clear progress without the same
+  pressure GAMG continuity runaway
+- after a smoke attempt, compare pressure iterations, continuity error, and fatal
+  stack before and after the edit

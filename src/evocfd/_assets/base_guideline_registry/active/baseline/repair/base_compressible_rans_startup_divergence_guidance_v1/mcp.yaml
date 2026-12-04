@@ -1,0 +1,22 @@
+allowed_tools:
+- summarize_residual_instability
+- analyze_solver_log
+- validate_case_static
+- inspect_initial_fields
+- inspect_boundary_condition_health
+- inspect_numerical_settings
+- inspect_openfoam_dict
+- read_openfoam_file
+- patch_dictionary_entry
+- patch_boundary_field
+- reconcile_perfect_gas_energy_temperature
+- normalize_turbulence_positive_initial_fields
+- normalize_turbulence_transport_numerics
+- set_solver_smoke_controls
+- set_simple_numerical_stabilization
+- set_limited_nonorthogonal_schemes
+recommended_sequence: []
+tool_constraints:
+  write_tools:
+    one_repair_family_per_attempt: true
+    require_runtime_evidence_or_static_finding: true

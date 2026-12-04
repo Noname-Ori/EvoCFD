@@ -1,0 +1,168 @@
+{
+  "skill_id": "base_phase_mean_velocity_zero_alpha_macro_v1",
+  "skill_type": "repair",
+  "intent": "When static evidence proves outletPhaseMeanVelocity references an all-zero phase-fraction field, replace only that velocity patch with zeroGradient.",
+  "retrieval_keys": {
+    "error_types": [
+      "phase_mean_velocity_zero_alpha_risk"
+    ],
+    "files": [
+      "0/U",
+      "0/alpha.water"
+    ],
+    "target_entries": [
+      "boundaryField",
+      "outletPhaseMeanVelocity",
+      "alpha"
+    ],
+    "fields": [
+      "U",
+      "alpha.water"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "outletPhaseMeanVelocity",
+      "division by zero"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "multiphase"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_macro",
+      "deterministic_repair",
+      "boundary_condition"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "phase_mean_velocity_zero_alpha_risk"
+    ],
+    "required_tools": [
+      "patch_boundary_field",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "patch_boundary_field",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not edit 0/alpha.*",
+      "Do not edit constant/polyMesh",
+      "Do not change inlet or wall velocity patches"
+    ],
+    "apply_when": [
+      "validate_case_static reports phase_mean_velocity_zero_alpha_risk",
+      "finding evidence includes the target patch name"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "high",
+      "generalization_basis": [
+        "The validation finding names the exact 0/U patch and referenced alpha field.",
+        "The macro edits only the unsafe velocity boundary condition patch."
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/U",
+          "0/alpha.*"
+        ],
+        "target_entries": [
+          "outletPhaseMeanVelocity",
+          "alpha"
+        ],
+        "physics_tags": [
+          "multiphase"
+        ],
+        "error_types": [
+          "phase_mean_velocity_zero_alpha_risk"
+        ],
+        "log_patterns": [
+          "outletPhaseMeanVelocity",
+          "division by zero"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "single_boundary_patch",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "phase_mean_velocity_zero_alpha_patch",
+      "operation_kind": "patch_boundary_field",
+      "primary_target_entry": "boundaryField/outletPhaseMeanVelocity"
+    },
+    "required_evidence": [
+      "phase_mean_velocity_zero_alpha_risk finding",
+      "finding evidence contains patch",
+      "finding evidence contains alpha",
+      "0/U exists"
+    ],
+    "anti_conditions": [
+      "Do not change alpha fields or internalField values.",
+      "Do not rewrite 0/U as a whole file.",
+      "Do not apply unless the validator has named the exact unsafe patch."
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not edit 0/alpha.*",
+    "Do not edit constant/polyMesh",
+    "Do not change inlet or wall velocity patches"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "patch-phase-mean-velocity",
+      "tool_name": "patch_boundary_field",
+      "arguments": {
+        "case_path": "${case_path}",
+        "field_relative_path": "0/U",
+        "patch_name": "${patch}",
+        "patch_body": "type            zeroGradient;"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static no longer reports phase_mean_velocity_zero_alpha_risk",
+    "0/U boundaryField keeps all non-target patches unchanged",
+    "validate_case_modification_legality succeeds after the macro patch"
+  ],
+  "history": []
+}

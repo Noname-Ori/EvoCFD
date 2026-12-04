@@ -1,0 +1,16 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Record the static finding types that triggered the deterministic base repair
+- Call only MCP tools justified by current validator evidence
+- For missing sampled surface assets, inspect controlDict functions and remove only
+  optional offending functionObjects
+- For thermophysical energy repairs, call the MCP tool that computes the value from
+  current thermophysicalProperties and fields
+- Run validate_case_static after the deterministic tool sequence

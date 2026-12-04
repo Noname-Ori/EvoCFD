@@ -1,0 +1,55 @@
+skill_id: postprocess_wall_cf_cp_missing_or_constant_20260726
+skill_type: postprocessing
+retrieval:
+  error_types:
+  - postprocess_reference_mismatch
+  - postprocess_physical_reference_mismatch
+  log_patterns:
+  - postprocess_series_physical_mismatch
+  - constant_like_actual
+  - actual_points
+  - patch bottom has no nonuniform vector value
+  - missing
+  - wallShearStress
+  affected_files:
+  - system/controlDict
+  - constant/polyMesh/boundary
+  - 0/U
+  - 0/p
+  - postProcessing
+  target_entries:
+  - wallShearStress
+  - wall_cp_cf
+  - boundaryField
+  - patches
+  - internalField
+  - actual_points
+  - sampleDict
+  fields:
+  - wallShearStress
+  - U
+  - p
+  - Cf
+  - Cp
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - postprocess_reference_feedback
+  - wall_friction
+  - pressure_distribution
+  - computed_low
+  mesh_conditions: []
+  task_tags:
+  - postprocess_feedback
+  - postprocess_repair
+  - wall_cf_cp
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

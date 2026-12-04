@@ -1,0 +1,187 @@
+{
+  "skill_id": "postprocess_wall_cf_cp_missing_or_constant_20260726",
+  "skill_type": "postprocessing",
+  "intent": "After solver success, repair wall Cp/Cf postprocess feedback when data is missing, zero, constant-like, or sampled from the wrong wall patch by checking functionObjects, patch selection, wallShearStress output, and explicit freestream intent before physical model edits.",
+  "retrieval_keys": {
+    "error_types": [
+      "postprocess_reference_mismatch",
+      "postprocess_physical_reference_mismatch"
+    ],
+    "files": [
+      "system/controlDict",
+      "constant/polyMesh/boundary",
+      "0/U",
+      "0/p",
+      "postProcessing"
+    ],
+    "target_entries": [
+      "wallShearStress",
+      "wall_cp_cf",
+      "boundaryField",
+      "patches",
+      "internalField",
+      "actual_points",
+      "sampleDict"
+    ],
+    "fields": [
+      "wallShearStress",
+      "U",
+      "p",
+      "Cf",
+      "Cp"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "postprocess_series_physical_mismatch",
+      "constant_like_actual",
+      "actual_points",
+      "patch bottom has no nonuniform vector value",
+      "missing",
+      "wallShearStress"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "postprocess_reference_feedback",
+      "wall_friction",
+      "pressure_distribution",
+      "computed_low"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "postprocess_feedback",
+      "postprocess_repair",
+      "wall_cf_cp"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "postprocess_reference_mismatch",
+      "postprocess_physical_reference_mismatch"
+    ],
+    "required_tools": [
+      "inspect_mesh_boundary",
+      "upsert_openfoam_postprocessing"
+    ],
+    "allowed_tools": [
+      "assess_openfoam_convergence",
+      "compare_postprocessing_results",
+      "extract_openfoam_postprocessing_results",
+      "inspect_control_dict_functions",
+      "inspect_mesh_boundary",
+      "inspect_openfoam_dict",
+      "patch_boundary_field",
+      "patch_dictionary_entry",
+      "read_openfoam_file",
+      "upsert_openfoam_postprocessing",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not hardcode TMR case setup files as references.",
+      "Do not change mesh files.",
+      "Do not delete functionObjects that were inserted for requested postprocessing.",
+      "Do not make broad physical setup edits from a constant-like curve until convergence and postprocess wiring are checked.",
+      "Do not change turbulence/RANS model before confirming wall patch selection, wallShearStress output, normalization, and convergence."
+    ],
+    "apply_when": [
+      "A solver run completed successfully and postprocess_quality_feedback is present.",
+      "The requested quantity is wall Cp/Cf or wallShearStress-derived.",
+      "series_comparisons show status missing, actual_points very small, actual_range zero, or physical_feedback.constant_like_actual."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "physics_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/controlDict",
+          "constant/polyMesh/boundary",
+          "0/U",
+          "0/p",
+          "postProcessing"
+        ],
+        "target_entries": [
+          "wallShearStress",
+          "wall_cp_cf",
+          "boundaryField",
+          "patches",
+          "internalField",
+          "actual_points",
+          "sampleDict"
+        ],
+        "physics_tags": [
+          "postprocess_reference_feedback",
+          "wall_friction",
+          "pressure_distribution",
+          "computed_low"
+        ],
+        "error_types": [
+          "postprocess_reference_mismatch",
+          "postprocess_physical_reference_mismatch"
+        ],
+        "log_patterns": [
+          "postprocess_series_physical_mismatch",
+          "constant_like_actual",
+          "actual_points",
+          "patch bottom has no nonuniform vector value",
+          "missing",
+          "wallShearStress"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "postprocess_and_intent_consistency",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "trigger_phase": "postprocess_quality_feedback_after_solver_success",
+      "primary_target_entry": "system/controlDict/functions/wallShearStress"
+    },
+    "required_evidence": [
+      "external_repair_evidence.postprocess_quality_feedback"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not hardcode TMR case setup files as references.",
+    "Do not change mesh files.",
+    "Do not delete functionObjects that were inserted for requested postprocessing.",
+    "Do not make broad physical setup edits from a constant-like curve until convergence and postprocess wiring are checked.",
+    "Do not change turbulence/RANS model before confirming wall patch selection, wallShearStress output, normalization, and convergence."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Inspect controlDict functions and mesh wall patch names.",
+    "Ensure upsert_openfoam_postprocessing is called with the requested wall_cp_cf patches.",
+    "Check wallShearStress output at the latest time and compare again.",
+    "If the flow is zero despite explicit freestream intent, repair 0/U inlet/internalField consistency and validate."
+  ],
+  "history": []
+}

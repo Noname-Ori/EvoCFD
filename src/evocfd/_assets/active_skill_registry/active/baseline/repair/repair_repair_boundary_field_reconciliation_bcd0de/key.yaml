@@ -1,0 +1,96 @@
+skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+skill_type: repair
+retrieval:
+  error_types:
+  - boundary_field_inconsistent
+  - boundary_patch_type_mismatch
+  log_patterns:
+  - 'field contains patches not present in mesh: plate'
+  - 'field is missing mesh patches: bottom, center'
+  - mesh patch top has type patch, but field patch top uses type symmetry; expected
+    None
+  - 'field contains patches not present in mesh: (body|upperWall|lowerWall), airIntake,
+    frontAndBack, inlet'
+  - 'field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack'
+  - 'field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack,
+    inlet'
+  - 'field contains patches not present in mesh: frontAndBack'
+  - 'field is missing mesh patches: back, bottom, front, inlet1, inlet2, innerWall,
+    top'
+  - mesh patch back has type empty, but field patch .* uses type calculated; expected
+    empty
+  - mesh patch back has type empty, but field patch .* uses type zeroGradient; expected
+    empty
+  - mesh patch front has type empty, but field patch .* uses type calculated; expected
+    empty
+  - mesh patch front has type empty, but field patch .* uses type zeroGradient; expected
+    empty
+  - missing mesh patches
+  - not present in mesh
+  - 'field contains patches not present in mesh: (body|upperWall|lowerWall), airIntake,
+    frontAndBack'
+  - 'field is missing mesh patches: back, bottom, center, front, top'
+  - mesh patch center has type symmetryPlane, but field patch .* uses type zeroGradient;
+    expected symmetryPlane
+  - mesh patch center1 has type symmetry, but field patch .* uses type calculated;
+    expected symmetry
+  - mesh patch center1 has type symmetry, but field patch .* uses type zeroGradient;
+    expected symmetry
+  - mesh patch center2 has type symmetry, but field patch .* uses type calculated;
+    expected symmetry
+  - mesh patch center2 has type symmetry, but field patch .* uses type zeroGradient;
+    expected symmetry
+  - 'field contains patches not present in mesh: topAndBottom'
+  - 'field is missing mesh patches: wing'
+  - mesh patch back has type empty, but field patch (front|back|topAndBottom|inlet|outlet)
+    uses type calculated; expected empty
+  - mesh patch front has type empty, but field patch (front|back|topAndBottom|inlet|outlet)
+    uses type calculated; expected empty
+  - mesh patch .* has type empty, but field patch .* uses type calculated; expected
+    empty
+  affected_files:
+  - 0/U
+  - 0/epsilon
+  - 0/k
+  - 0/nut
+  - 0/p
+  - 0/*
+  - 0/omega
+  target_entries:
+  - boundaryField
+  fields:
+  - U
+  - epsilon
+  - k
+  - nut
+  - p
+  - any
+  - omega
+  solvers:
+  - any
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - empty
+  - patch
+  - wall
+  - symmetryPlane
+  - symmetry
+  physics_tags:
+  - RAS
+  - incompressible
+  - kEpsilon
+  - turbulent
+  - rans
+  - steady
+  - RANS
+  mesh_conditions: []
+  task_tags:
+  - boundary_reconciliation
+  - boundary_field_reconciliation
+  - boundary_condition_fix
+  - boundary_patch_type_mismatch_repair
+negative_matches:
+  error_types: []
+  log_patterns: []

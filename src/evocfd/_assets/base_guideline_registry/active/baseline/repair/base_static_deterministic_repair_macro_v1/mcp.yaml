@@ -1,0 +1,45 @@
+allowed_tools:
+- validate_case_static
+- validate_case_modification_legality
+- normalize_boundary_patch_required_values
+- normalize_invalid_freestream_patch_types
+- reconcile_case_field_dimensions
+- normalize_fvsolution_solver_blocks
+- normalize_fvsolution_model_solver_fields
+- normalize_fvsolution_relaxation_factors_alias
+- normalize_rhosimplefoam_pressure_controls
+- normalize_turbulence_transport_numerics
+- normalize_turbulence_positive_initial_fields
+- normalize_control_dict_duplicate_entries
+- normalize_openfoam2406_porosity_fvoptions
+- normalize_const_transport_viscosity
+- normalize_compressible_alphat_wall_functions
+- normalize_acmi_turbulence_constraint_patches
+- normalize_boundary_field_nested_patch_bodies
+- normalize_freestream_boundary_condition
+- normalize_turbulence_model_names
+- reconcile_perfect_gas_energy_temperature
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- materialize_openfoam_include_file
+- materialize_thermal_shell_initial_fields
+- materialize_fvdom_radiation_intensity_field
+- remove_stale_refinement_level_files
+- reconcile_boundary_fields
+- write_openfoam_file
+- normalize_nonwall_wall_function_patch_types
+- sort_poly_mesh_boundary_by_start_face
+- remove_boundary_patch_block
+- patch_boundary_field
+- remove_missing_zone_fvoptions
+- infer_patch_roles
+- patch_dictionary_block
+- remove_control_dict_functions
+- remove_dictionary_block
+recommended_sequence:
+- validate_case_static
+- validate_case_static
+router_constraints:
+  require_static_finding_evidence: true
+  require_allowlist_match: true
+  router_may_dispatch_one_or_more_policy_allowed_tools_between_validations: true

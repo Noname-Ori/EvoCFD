@@ -1,0 +1,642 @@
+[
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "postprocess_boundary_condition_text_consistency_audit_v1",
+    "skill_type": "postprocessing",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "cdb86934c44a96f77ea89c62d650a55919dadf2c159ac5230a067b69898fb3b0"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "postprocess_convergence_gate_extend_solver_20260726",
+    "skill_type": "postprocessing",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "d32ac2d48328483bb45f0f8944ffe96ec16782d98a96ceeaa11454f06df6cab9"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "postprocess_reference_normalization_bias_20260726",
+    "skill_type": "postprocessing",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "f4966accd5d251d29c401aa358f25c7111abdc8cd6206506a604bde17f5bdceb"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "postprocess_solver_success_parameter_consistency_v1",
+    "skill_type": "postprocessing",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "c57aafcbf66ed0b0f1caffa3f1f3597b21d975e254051e55979df1e2b7b606a7"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "postprocess_tmr_reference_quantities",
+    "skill_type": "postprocessing",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "b28d27ebf1bbb2136670f09917b4f35a3b997b0a0f08ebaf684b7afdbfd4d7ca"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "postprocess_wall_cf_cp_missing_or_constant_20260726",
+    "skill_type": "postprocessing",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "180e97fb147abbf4027efa472b70e516e19de27bac07f1f92b9e831a570e2da6"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_boundary_patch_guarded",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "2aec37c1291a28942ba97cda66de4f8913ffacde46fa16f5a77767ef6ebe8322"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_dictionary_parse_error_3f75f6",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-naca-20260623-batch050-full-tmr",
+    "source_segment_id": "e2e-tmr-naca-20260623-batch050-full-tmr:repair:0",
+    "original_skill_json_sha256": "c1e60ec5b5dd42a200dcc25da0706d93f8ae8407c4390fefe331f6dbf59b13b3"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_dictionary_parse_error_956c70",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-atb-20260622-batch039-thermotype-guard",
+    "source_segment_id": "e2e-tmr-atb-20260622-batch039-thermotype-guard:repair:0",
+    "original_skill_json_sha256": "3ba1eca6cdaee665c82125107a974a2f792ea1e93bfac7106b6fee817df09b64"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_perfect_gas_sie_from_temperature",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "6ed41b4e8497594e46ad0a068793aee5d5a6c861fe1dbf0319d78afec0bfecc4"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_postprocess_slow_convergence_relaxation_controls",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "3237ceaaf096b83e8baa5c58ed719200de0901120c07feca269fefbfcc1e297f"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_rans_turbulence_positive_startup_fields",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "aee4c417d6e53a0f3fa3f3426fb79b7c9eb1962b7f8de474a835d1b09a4a4acf"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_remove_fvoptions_missing_cellzone_ecb52e",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "tmr-workflow-2dzp-005",
+    "source_segment_id": "tmr-workflow-2dzp-005:repair:0",
+    "original_skill_json_sha256": "fc98aeef35fa12a0572594419a2fc3e69b41db46ff85260d29131645f6a2cd8d"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_boundary_field_reconciliation_8d02ee",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-openfoam_tutorial-basic_laplacianfoam_implicitami-nonblocking-20260623-batch052",
+    "source_segment_id": "e2e-openfoam_tutorial-basic_laplacianfoam_implicitami-nonblocking-20260623-batch052:repair:0",
+    "original_skill_json_sha256": "29989e7f7aa6a2d441a95dff6b4e52cd4fe58eef88257d3d2bcf7700e3ad1ee4"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_boundary_field_reconciliation_bcd0de",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2dzp-20260621-batch006-expanded-fallback",
+    "source_segment_id": "e2e-tmr-2dzp-20260621-batch006-expanded-fallback:repair:0",
+    "original_skill_json_sha256": "54d3942b8ee4751cc57dc45b4c1fa1e652e362eb1455abc7cebf41f680ed98bf"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_clear_controldict_functions_for_smoke_1cdb87",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2dzp-20260621-batch003",
+    "source_segment_id": "e2e-tmr-2dzp-20260621-batch003:repair:1",
+    "original_skill_json_sha256": "59d45e74f38c9670b10459f565f587acf0a04aa93df3f3510585b7082e17f4c3"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_controldict_functions_parse_error_a97f26",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "tmr-workflow-2dcj-004",
+    "source_segment_id": "tmr-workflow-2dcj-004:repair:1",
+    "original_skill_json_sha256": "eb4ad92fb25b083c2d891ddd5b26cb890d6a983f5c8017358848d59fe7ae6dc9"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_extra_brace_in_fvsolution_simple_0cf71a",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-atb-20260622-batch036-setup-revision",
+    "source_segment_id": "e2e-tmr-atb-20260622-batch036-setup-revision:repair:1",
+    "original_skill_json_sha256": "349cd258ad3289b15c69207858fd5a014840f32b68fdf5c5c191813f29d01ea2"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_fix_extra_braces_boundary_field_b766b0",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "tmr-workflow-2dcj-004",
+    "source_segment_id": "tmr-workflow-2dcj-004:repair:2",
+    "original_skill_json_sha256": "96bb13e0608219d2c47cf5e53fdde0c4a11602217055eb0799d10d9ca93eccab"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_function_object_sampled_object_missing_2d4ea1",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2dcj-20260621-batch012-smoke-control",
+    "source_segment_id": "e2e-tmr-2dcj-20260621-batch012-smoke-control:repair:0",
+    "original_skill_json_sha256": "6cde8a0245aa1bf4363c71646a021089f26ddff17dea3a18935bdc89c231fcb1"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_fvoptions_missing_cellzone_3c18d4",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "tmr-workflow-2dzp-001",
+    "source_segment_id": "tmr-workflow-2dzp-001:repair:0",
+    "original_skill_json_sha256": "a2b44a098cee62701019e4a373e3048c8c1cf7fbbc65f80e7746880aa161f8f4"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_mesh_boundary_startface_order_45604c",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2dwmh-20260623-batch050-full-tmr",
+    "source_segment_id": "e2e-tmr-2dwmh-20260623-batch050-full-tmr:repair:0",
+    "original_skill_json_sha256": "9cebe13de6d9625e1b7a2103f762de5f6432526af1a8af72a0197cff3570db16"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_missing_boundary_patches_c1f5c7",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "tmr-workflow-bfstm r-001",
+    "source_segment_id": "tmr-workflow-bfstm r-001:repair:0",
+    "original_skill_json_sha256": "589d06de8c6da35bc23b38b95fc1a5d2381e49b53df5209aef9da15a47b92384"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_missing_fvschemes_laplacian_tt_dd5a26",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-openfoam_tutorial_failed_regression-basic_scalartransportfoam_pitzdaily-20260623-batch053",
+    "source_segment_id": "e2e-openfoam_tutorial_failed_regression-basic_scalartransportfoam_pitzdaily-20260623-batch053:repair:0",
+    "original_skill_json_sha256": "a470b21d7d2b7f4591b951af51f3bb1ba5cd9517c0da2c990bd73fa64e49c95a"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_remove_fvoptions_missing_cellzone_b29151",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2dzp-20260621-batch003",
+    "source_segment_id": "e2e-tmr-2dzp-20260621-batch003:repair:0",
+    "original_skill_json_sha256": "bde4db7c5e0e96ab0fa9cb5466af3243a9053418aa2c5fefd88a3047276de1c5"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_remove_missing_sampled_function_object_fdc1fb",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-asj-internal-init-asj-20260624-batch056",
+    "source_segment_id": "e2e-tmr-asj-internal-init-asj-20260624-batch056:repair:0",
+    "original_skill_json_sha256": "18864ebe5a2e4d0cf1485423d92ec84d2459bbe1af0008d6a72d9ad3d413a725"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_repair_simplefoam_nonortho_stabilization_ebb5c3",
+    "skill_type": "repair",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "tmr-2danw-auto-limited-001",
+    "source_segment_id": "tmr-2danw-auto-limited-001:repair:0",
+    "original_skill_json_sha256": "9d2d888cabcc15cf57e476205037c783f2878f40bbb2c8eb506835fa885f6d84"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_rhosimplefoam_pressure_control_static_scalar",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "491216c4e2bec1bae27dca57f9f6785f52077c049fb4098738c66ee95b70269d"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_rhosimplefoam_transonic_asymmetric_startup",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "0b865aa1df2795583af5ab273b529d4323ea65d67ee9fa26dbcb89a47a95aeac"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "repair_spalart_allmaras_nutilda_transport_stability",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "tmr-2dzp-official-tmr-sa-success-bc-clean-e2e-glm52-r1-fullbudget",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "157ec6899536a6e04b2dde738421b50203c1556df1f0afc7f50c298ef55e67bb"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_adapt_initial_fields_to_mesh_da5940",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-three-hard-2dcj-20260624-batch063",
+    "source_segment_id": "e2e-tmr-three-hard-2dcj-20260624-batch063:setup:0",
+    "original_skill_json_sha256": "c5ed6ab749326268bb606b9b1a15bccaaf2cac17218b6b615c44db2d0dd3cfad"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_potentialfoam_23e0ab",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-openfoam_tutorial_failed_regression-basic_potentialfoam_pitzdaily-20260623-batch053",
+    "source_segment_id": "e2e-openfoam_tutorial_failed_regression-basic_potentialfoam_pitzdaily-20260623-batch053:setup:0",
+    "original_skill_json_sha256": "1b427beb39db84183ee794cd49ecfedf77c98189694e942543dcd62790717686"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_rans_model_selection_guidance",
+    "skill_type": "setup",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "e63f890c96e0696a7d468c29d751635f895a45ed15162ef765e6c8b3cc6a0bfa"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_setup_apply_laplacianfoam_temperature_boundary_c_a63b7d",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-openfoam_tutorial-basic_laplacianfoam_flange-20260623-batch052",
+    "source_segment_id": "e2e-openfoam_tutorial-basic_laplacianfoam_flange-20260623-batch052:setup:0",
+    "original_skill_json_sha256": "4aafdad6b89255ce2185c1bcf507b6967a4ae5a942fe0e59df1043712ec8803b"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_setup_inspect_before_patch_boundary_055eea",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-openfoam_tutorial-basic_potentialfoam_cylinder-20260623-batch052",
+    "source_segment_id": "e2e-openfoam_tutorial-basic_potentialfoam_cylinder-20260623-batch052:setup:0",
+    "original_skill_json_sha256": "60d9aa62fc7d4b8d44c76fa9f52a2164927530e3914d0ea93b2717048ff6f028"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_setup_reconcile_initial_fields_to_mesh_add266",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2dwmh-20260621-batch013-background",
+    "source_segment_id": "e2e-tmr-2dwmh-20260621-batch013-background:setup:0",
+    "original_skill_json_sha256": "fc38eb7f99fa04195995d14d116f39cb3c06c3f45d05b2c1872198f8706a3eda"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_setup_simplefoam_rans_flat_plate_initial_fields_f30d44",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2dzp-20260621-batch004-after-wsl-move",
+    "source_segment_id": "e2e-tmr-2dzp-20260621-batch004-after-wsl-move:setup:0",
+    "original_skill_json_sha256": "a938947f483bf8609b0ad8b6b8d29bf8efd3bc046ff34206866647933673cc48"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_simplefoam_0287cf",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-2danw-20260623-batch047-full-tmr",
+    "source_segment_id": "e2e-tmr-2danw-20260623-batch047-full-tmr:setup:0",
+    "original_skill_json_sha256": "d45de66c568dd9637bbe81dba50006245ec8897eb2c718cc226d8a1c42638bad"
+  },
+  {
+    "registry_layer": "active_artifact",
+    "registry_version": "baseline",
+    "skill_id": "setup_simplefoam_c3992c",
+    "skill_type": "setup",
+    "origin_class": "trajectory-evolved",
+    "source_trace_id": "e2e-tmr-naca-20260623-batch047-full-tmr",
+    "source_segment_id": "e2e-tmr-naca-20260623-batch047-full-tmr:setup:0",
+    "original_skill_json_sha256": "7f9de6d111003035da7569cdae67099f599bad241120b3e8ac3e1af639bd396c"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_boundary_field_mismatch_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "d287d9a35fd3264c6bdc8c4b38e5ee7b9eba3164c1afa427d456158221ee4f29"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_bounded_scheme_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "3afbe9a1aef68cbffe7fd7c8a5fd60911f457c192379564a405ffe7562084d1e"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_case_field_dimension_audit_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "19daeed498f19cbc1e357ea2e02b71d0f26853edcb0cb653e1d14352b00d3ff8"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_compressible_rans_startup_divergence_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "5bfc74e94316c019a145f747899a345ddf24f710cc51051aae720dc7dc3c9b3e"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_constraint_patch_duplicate_with_include_cleanup_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "52d04085d46c50d57ce89b04073952370e3815fa9448abcd24f72f33232526f6"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_constraint_patch_setconstrainttypes_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "3c7cd05c63b0d58a176f754c3f9a33f9003fb3f2c74e17e0b509e728fa09d118"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_dynamic_mesh_solid_body_motion_v2406_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "e9610e279165e2bbf53dbe145cd1b8c80832872fc8444d4d04819c838bd42efe"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_field_dimension_contract_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "8fd53fde6c291a17035af9d6112780b8e8f2f4787c6cd1b3d48171d2ffb7df54"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_fvschemes_required_entries_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "138775b020f872f78ee8f93e6ef190b6ad190b9c541463b81afdf6037c2b72ae"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_fvsolution_solver_entries_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "8a6c9734fd948666b63cbfc1ef64e8d493852778f96211373973a37131b4f2a1"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_initial_field_stabilization_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "f7b5af6097099ab9062112e4d0eb3368293e9fd6115efece398a974017a2c891"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_numerical_deterministic_repair_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "7c95be2cab410f76ad916c4badc32802f8b9c96e7c9e527482426c07e8dc50c9"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_numerical_divergence_triage_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "2dbb055558baa0b1f3382563e643b9f8768502aefcb4651bba222b0ad644e67a"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_phase_mean_velocity_zero_alpha_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "f1678019042b198cfdf00c7c03b69b56e2c8704e2e7ca635060ef4d2c886aaa3"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_rans_smoke_startup_divergence_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "20d92d698067f13d6c897ea915bfde25e9579b8bbb121143e3e4dee57ef81ed7"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_reference_initial_field_and_bc_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "f3c2d989c414a1265ab1951ff25db94a88751f80d83e4fb3dfaa67ebb540ae61"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_relaxation_factor_guidance_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "e3bf67f83c8563ef3b1c4d46225b3a75fd4a2deea028b621f7579e34555b148f"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_remove_control_dict_functions_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "d689aad9a6a9a2d0c0c8327181e029dbfba55b05263f9ce9fee32dfcbe73f6c7"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_remove_missing_sampled_include_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "45425b8603943980daad187108b9bc42b517d6cf77540882e44f17cb1ca29f94"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_static_deterministic_repair_macro_v1",
+    "skill_type": "repair",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "83a89c0791be7ff4f1fd34f37b00543359eb326719d365f8fb6da500dfe1b267"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_case_setup_overall_workflow_v1",
+    "skill_type": "setup",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "887340f08283a93de40a6602218450bb5a92816494cc52cbd4c2967ef4e6a93c"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_file_creation_order_v1",
+    "skill_type": "setup",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "8cd859ef5bdb502add14971060915b4b244223fb036fc77bd3622fb1d7a26857"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_include_and_macro_awareness_guidance_v1",
+    "skill_type": "setup",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "f2cfc87bf5b8135f82757e92ebd2531a9f1b1299ea28c1e9b7a606dbb1d7eefe"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_mesh_first_inspection_order_v1",
+    "skill_type": "setup",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "eed0bcefb722f6c910ec255d1992fe99d39490d5e884b84c14c42c3668d4151e"
+  },
+  {
+    "registry_layer": "base_guideline",
+    "registry_version": "baseline",
+    "skill_id": "base_setup_deterministic_guard_router_v1",
+    "skill_type": "setup",
+    "origin_class": "human-curated seed",
+    "source_trace_id": "",
+    "source_segment_id": "",
+    "original_skill_json_sha256": "ba05c54e93aa1a62909ad3e60b28975c736c6d598005f9b0be28aac78b1fcc51"
+  }
+]

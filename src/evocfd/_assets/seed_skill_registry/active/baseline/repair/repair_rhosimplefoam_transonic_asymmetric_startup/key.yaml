@@ -1,0 +1,63 @@
+skill_id: repair_rhosimplefoam_transonic_asymmetric_startup
+skill_type: repair
+retrieval:
+  error_types:
+  - floating_point_exception
+  - numerical_instability
+  - invalid_solver_type
+  - thermophysical_internal_energy_nonpositive
+  log_patterns:
+  - transonic true
+  - 'GAMG:  Solving for p'
+  - time step continuity errors
+  - 'pressureControl: p max'
+  - Unknown asymmetric matrix solver type PCG
+  - libfluidThermophysicalModels
+  - Foam::sigFpe::sigHandler
+  affected_files:
+  - system/fvSolution
+  - system/fvSchemes
+  - constant/fvOptions
+  - 0/U
+  - 0/p
+  - 0/e
+  - 0/nuTilda
+  target_entries:
+  - constant/fvOptions/limitVelocityStartupGuard
+  - solvers/p
+  - solvers/(p|rho)
+  - SIMPLE/transonic
+  - relaxationFactors/fields/p
+  - relaxationFactors/fields/rho
+  - relaxationFactors/equations/U
+  - relaxationFactors/equations/e
+  - relaxationFactors/equations/nuTilda
+  - divSchemes/div(phi,U)
+  - divSchemes/div(phid,p)
+  - divSchemes/div(phi,e)
+  fields:
+  - p
+  - rho
+  - U
+  - e
+  - nuTilda
+  solvers:
+  - rhoSimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - numerical_stabilization
+  - transonic
+  - asymmetric_pressure
+  - compressible_startup
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,31 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Run validate_case_static after reconciliation
+- Check that all field files have boundary patches for every mesh patch
+- Ensure no missing patch errors in OpenFOAM log
+- Run validate_case_static after field writing.
+- Verify that reconcile_boundary_fields reports no missing patches for all active
+  fields.
+- Inspect mesh boundary to confirm patch names and types match field entries.
+- After writing fields, run reconcile_boundary_fields with apply_missing=true to ensure
+  all mesh patches are covered
+- Run validate_case_static to catch any syntax or consistency errors
+- Verify that the solver starts without fatal patch errors
+- After executing the tool_plan, validate_case_static must return no findings.
+- If any findings remain, inspect the findings; if they are not related to empty patches
+  and nut, do not retry.
+- After removing blocks, run validate_case_static to ensure no missing dependencies.
+- Check that the fvOptions file still contains valid OpenFOAM syntax.
+- If the file becomes empty, you may optionally delete it, but it is harmless to leave
+  an empty file.
+- After using patch_boundary_field, run validate_case_static to confirm no anonymous
+  nested block or other errors.
+- Run simpleFoam and check for solver completion without floating-point exceptions
+  or NaN.

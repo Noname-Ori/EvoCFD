@@ -1,0 +1,179 @@
+{
+  "skill_id": "base_dynamic_mesh_solid_body_motion_v2406_macro_v1",
+  "skill_type": "repair",
+  "intent": "Repair OpenFOAM 2406 solid-body dynamic mesh dictionaries that use the legacy solidBodyMotionFvMesh type or incorrectly disable motion with staticFvMesh.",
+  "retrieval_keys": {
+    "error_types": [
+      "dynamic_mesh_legacy_solid_body_motion_type",
+      "dynamic_mesh_motion_disabled_by_static_mesh"
+    ],
+    "files": [
+      "constant/dynamicMeshDict"
+    ],
+    "target_entries": [
+      "dynamicFvMesh",
+      "motionSolver",
+      "motionSolverLibs",
+      "solidBodyMotionFunction",
+      "amplitude",
+      "omega"
+    ],
+    "fields": [],
+    "log_patterns": [
+      "Unknown dynamicFvMesh type solidBodyMotionFvMesh",
+      "dynamicMotionSolverFvMesh",
+      "solidBody"
+    ],
+    "solvers": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "dynamic_mesh"
+    ],
+    "physics_tags": [],
+    "task_tags": [
+      "base_macro",
+      "deterministic_repair",
+      "dynamic_mesh",
+      "openfoam_2406"
+    ],
+    "mesh_conditions": [],
+    "scope_level": "openfoam_structural"
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "dynamic_mesh_legacy_solid_body_motion_type",
+      "dynamic_mesh_motion_disabled_by_static_mesh"
+    ],
+    "required_tools": [
+      "patch_dictionary_entry",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "patch_dictionary_entry",
+      "validate_case_static"
+    ],
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "high",
+      "generalization_basis": [
+        "OpenFOAM 2406 uses dynamicMotionSolverFvMesh plus motionSolver solidBody for solid-body mesh motion.",
+        "staticFvMesh is invalid when the dictionary still contains solid-body motion entries."
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "constant/dynamicMeshDict"
+        ],
+        "target_entries": [
+          "dynamicFvMesh",
+          "motionSolver"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "dynamic_mesh_legacy_solid_body_motion_type",
+          "dynamic_mesh_motion_disabled_by_static_mesh"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "patch_dictionary_entry",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "dynamic_mesh_solid_body_v2406_migration",
+      "operation_kind": "patch_dictionary_entry",
+      "primary_target_entry": "dynamicFvMesh"
+    },
+    "required_evidence": [
+      "dynamic_mesh_legacy_solid_body_motion_type or dynamic_mesh_motion_disabled_by_static_mesh finding",
+      "constant/dynamicMeshDict exists"
+    ],
+    "anti_conditions": [
+      "Do not change amplitude, omega, origin, axis, or other user-specified motion parameters.",
+      "Do not change cellZone unless static validation separately proves the referenced zone is missing.",
+      "Do not replace dynamic motion with staticFvMesh."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "source": "basic_macro",
+    "base_guideline": true,
+    "basic_guideline_layer": true,
+    "evolution_mutable": false
+  },
+  "preconditions": [
+    "validate_case_static reports dynamic mesh legacy type or static mesh disabling motion.",
+    "constant/dynamicMeshDict contains solid-body motion entries."
+  ],
+  "forbidden_actions": [
+    "Do not edit motion amplitude or frequency.",
+    "Do not edit cellZone in this macro.",
+    "Do not rewrite the whole dynamicMeshDict."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "set-dynamic-fv-mesh",
+      "tool_name": "patch_dictionary_entry",
+      "arguments": {
+        "case_path": "${case_path}",
+        "relative_path": "constant/dynamicMeshDict",
+        "key": "dynamicFvMesh",
+        "value": "dynamicMotionSolverFvMesh"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "set-motion-solver-libs",
+      "tool_name": "patch_dictionary_entry",
+      "arguments": {
+        "case_path": "${case_path}",
+        "relative_path": "constant/dynamicMeshDict",
+        "key": "motionSolverLibs",
+        "value": "(fvMotionSolvers)"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "set-motion-solver",
+      "tool_name": "patch_dictionary_entry",
+      "arguments": {
+        "case_path": "${case_path}",
+        "relative_path": "constant/dynamicMeshDict",
+        "key": "motionSolver",
+        "value": "solidBody"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static no longer reports legacy dynamicFvMesh or staticFvMesh motion disabling.",
+    "User-specified motion parameters such as amplitude and omega are unchanged.",
+    "If dynamic_mesh_cell_zone_missing remains, handle it separately using mesh cellZone evidence."
+  ],
+  "history": []
+}

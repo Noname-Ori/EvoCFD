@@ -1,0 +1,64 @@
+skill_mode: guidance
+apply_when:
+- Static validation or solver log points specifically to rhoSimpleFoam pressure-control
+  entries in system/fvSolution.
+avoid_when:
+- Do not change boundary conditions, freestream values, temperature, turbulence values,
+  or mesh files.
+- Do not use this skill for pressure undershoot after the dictionary parses.
+required_error_types: []
+required_tools:
+- normalize_rhosimplefoam_pressure_controls
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- normalize_rhosimplefoam_pressure_controls
+- patch_dictionary_block
+- read_openfoam_file
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: high
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    files:
+    - system/fvSolution
+    target_entries:
+    - SIMPLE/pMin
+    - SIMPLE/pMax
+    - SIMPLE/pMinFactor
+    - SIMPLE/pMaxFactor
+    - rhoMin
+    - rhoMax
+    physics_tags:
+    - compressible
+    error_types:
+    - fvsolution_pressure_control_scalar_invalid
+    - fvsolution_pressure_control_duplicate_entry
+    - fvsolution_pressure_control_legacy_density_limit
+    - dictionary_parse_error
+    log_patterns:
+    - Wrong token type - expected scalar value
+    - SIMPLE/pMin
+    - SIMPLE/pMax
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: patch_dictionary_entry
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism: {}
+required_evidence:
+- system/fvSolution
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

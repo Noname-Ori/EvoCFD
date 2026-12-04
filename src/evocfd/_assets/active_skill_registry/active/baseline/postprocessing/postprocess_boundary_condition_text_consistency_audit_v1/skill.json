@@ -1,0 +1,231 @@
+{
+  "skill_id": "postprocess_boundary_condition_text_consistency_audit_v1",
+  "skill_type": "postprocessing",
+  "intent": "After a successful solver run fails postprocess quality checks, first audit the current OpenFOAM boundary-condition files against the original user/source text. If explicit field-level boundary conditions in the text are not matched by the case files, repair those exact mismatches with MCP tools before changing numerical controls, turbulence model, viscosity, freestream velocity, mesh, or reference data.",
+  "retrieval_keys": {
+    "error_types": [
+      "postprocess_physical_reference_mismatch",
+      "postprocess_reference_mismatch"
+    ],
+    "files": [
+      "0/U",
+      "0/p",
+      "0/nuTilda",
+      "0/nut",
+      "constant/transportProperties",
+      "constant/turbulenceProperties",
+      "constant/polyMesh/boundary",
+      "system/controlDict",
+      "system/fvSolution",
+      "system/fvSchemes"
+    ],
+    "target_entries": [
+      "boundaryField",
+      "U outlet",
+      "pressureInletOutletVelocity",
+      "inletValue",
+      "nuTilda inlet",
+      "nuTilda top",
+      "nuTilda outlet",
+      "inletOutlet",
+      "nut bottom",
+      "nutLowReWallFunction",
+      "calculated",
+      "wall patch",
+      "bottom"
+    ],
+    "fields": [
+      "U",
+      "p",
+      "nuTilda",
+      "nut",
+      "Cf",
+      "wallShearStress"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "postprocess_reference_mismatch",
+      "postprocess_series_physical_mismatch",
+      "computed_high",
+      "computed_low",
+      "constant_like_actual",
+      "boundary conditions",
+      "wall treatment",
+      "wall shear"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "postprocess_reference_feedback",
+      "physical_quality_mismatch",
+      "wall_friction",
+      "rans_wall_treatment",
+      "boundary_layer",
+      "boundary_conditions"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "postprocess_feedback",
+      "postprocess_repair",
+      "boundary_condition_consistency",
+      "explicit_text_consistency",
+      "tmr",
+      "2DZP"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [],
+    "allowed_tools": [
+      "compare_postprocessing_results",
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "inspect_openfoam_dict",
+      "patch_boundary_field",
+      "patch_dictionary_entry",
+      "read_openfoam_file",
+      "render_postprocessing_visualization",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not change constant/polyMesh or rename mesh patches.",
+      "Do not change RASModel, molecular viscosity nu, freestream velocity U_inf, or reference normalization unless the current files contradict explicit original text.",
+      "Do not change fvSolution/fvSchemes before completing the text-vs-current-boundary audit.",
+      "Do not treat a postprocess mismatch as a reason to invent new physical settings; only enforce settings explicitly stated in the original text or reference spec.",
+      "Do not keep repairing the same physical quantity after a repair worsens the postprocess history; preserve or return to the best observed boundary-consistent state."
+    ],
+    "apply_when": [
+      "The solver completed at least one run and postprocess_quality_feedback is present.",
+      "The original user/source text contains explicit field-level boundary conditions or patch-role requirements.",
+      "Current postprocess mismatch could plausibly be caused by boundary condition, wall-treatment, or wall-shear inconsistency."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "physics_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/U",
+          "0/p",
+          "0/nuTilda",
+          "0/nut",
+          "constant/transportProperties",
+          "constant/turbulenceProperties",
+          "constant/polyMesh/boundary",
+          "system/controlDict",
+          "system/fvSolution",
+          "system/fvSchemes"
+        ],
+        "target_entries": [
+          "boundaryField",
+          "U outlet",
+          "pressureInletOutletVelocity",
+          "inletValue",
+          "nuTilda inlet",
+          "nuTilda top",
+          "nuTilda outlet",
+          "inletOutlet",
+          "nut bottom",
+          "nutLowReWallFunction",
+          "calculated",
+          "wall patch",
+          "bottom"
+        ],
+        "physics_tags": [
+          "postprocess_reference_feedback",
+          "physical_quality_mismatch",
+          "wall_friction",
+          "rans_wall_treatment",
+          "boundary_layer",
+          "boundary_conditions"
+        ],
+        "error_types": [
+          "postprocess_physical_reference_mismatch",
+          "postprocess_reference_mismatch"
+        ],
+        "log_patterns": [
+          "postprocess_reference_mismatch",
+          "postprocess_series_physical_mismatch",
+          "computed_high",
+          "computed_low",
+          "constant_like_actual",
+          "boundary conditions",
+          "wall treatment",
+          "wall shear"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "postprocess_explicit_boundary_consistency",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "primary_target_entry": "boundaryField",
+      "stage": "postprocess_feedback_only",
+      "audit_order": [
+        "original_text",
+        "mesh_boundary",
+        "0/U",
+        "0/p",
+        "0/nuTilda",
+        "0/nut"
+      ]
+    },
+    "required_evidence": [
+      "external_repair_evidence.postprocess_quality_feedback"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not change constant/polyMesh or rename mesh patches.",
+    "Do not change RASModel, molecular viscosity nu, freestream velocity U_inf, or reference normalization unless the current files contradict explicit original text.",
+    "Do not change fvSolution/fvSchemes before completing the text-vs-current-boundary audit.",
+    "Do not treat a postprocess mismatch as a reason to invent new physical settings; only enforce settings explicitly stated in the original text or reference spec.",
+    "Do not keep repairing the same physical quantity after a repair worsens the postprocess history; preserve or return to the best observed boundary-consistent state."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Read or use evidence_packet.case_intent.description/original requirement text before editing. Extract explicit field-level boundary requirements from that text.",
+    "Inspect constant/polyMesh/boundary to confirm actual patch names and types; use exact patch names, especially wall patch bottom for 2DZP.",
+    "Read 0/U, 0/p, 0/nuTilda, and 0/nut. Compare every explicitly stated patch entry with the current boundaryField.",
+    "For 2DZP text that specifies U outlet pressureInletOutletVelocity, patch 0/U outlet to type pressureInletOutletVelocity with value uniform (69.4 0 0) and inletValue uniform (69.4 0 0).",
+    "For 2DZP text that specifies SA nuTilda freestream boundary conditions, patch 0/nuTilda inlet, top, and outlet to inletOutlet with inletValue uniform 8.328e-05 and value uniform 8.328e-05; patch bottom to fixedValue value uniform 0.",
+    "For 2DZP text that specifies nut wall treatment, patch 0/nut internalField to uniform 5.552e-06, bottom to nutLowReWallFunction value uniform 0, and inlet/outlet/top to calculated value uniform 5.552e-06.",
+    "After every boundary correction, run validate_case_static. Then rerun solver or continue according to workflow; compare postprocess history only after the corrected boundary state has been executed.",
+    "If no explicit text mismatch is found, state that boundary text consistency passed and choose a different diagnosis such as continue_to_convergence or numerical stabilization."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 0.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "skill_id": "base_constraint_patch_duplicate_with_include_cleanup_macro_v1",
+  "skill_type": "repair",
+  "intent": "Remove a validator-proven explicit constraint patch block when the same field file includes caseDicts/setConstraintTypes.",
+  "retrieval_keys": {
+    "error_types": [
+      "boundary_constraint_patch_duplicate_with_include"
+    ],
+    "files": [
+      "0/*"
+    ],
+    "target_entries": [
+      "boundaryField",
+      "setConstraintTypes",
+      "cyclic",
+      "cyclicAMI",
+      "cyclicACMI",
+      "empty",
+      "wedge",
+      "symmetry"
+    ],
+    "fields": [],
+    "log_patterns": [
+      "setConstraintTypes",
+      "constraint patch"
+    ],
+    "solvers": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "cyclic",
+      "cyclicAMI",
+      "cyclicACMI",
+      "empty",
+      "wedge",
+      "symmetry"
+    ],
+    "physics_tags": [],
+    "task_tags": [
+      "base_macro",
+      "deterministic_repair",
+      "constraint_patch",
+      "boundary_condition"
+    ],
+    "mesh_conditions": [],
+    "scope_level": "openfoam_structural"
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "boundary_constraint_patch_duplicate_with_include"
+    ],
+    "required_tools": [
+      "remove_boundary_patch_block",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "remove_boundary_patch_block",
+      "validate_case_static"
+    ],
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "high",
+      "generalization_basis": [
+        "The validator only emits this finding when a field includes setConstraintTypes and explicitly duplicates a mesh constraint patch with the same constraint type.",
+        "The finding evidence names the exact field file and patch block to remove."
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/*"
+        ],
+        "target_entries": [
+          "boundaryField",
+          "setConstraintTypes"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "boundary_constraint_patch_duplicate_with_include"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "remove_single_boundary_patch_block",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "constraint_patch_duplicate_cleanup",
+      "operation_kind": "remove_boundary_patch_block",
+      "primary_target_entry": "boundaryField"
+    },
+    "required_evidence": [
+      "boundary_constraint_patch_duplicate_with_include finding",
+      "finding evidence contains field_patch_entry",
+      "finding file is under 0/"
+    ],
+    "anti_conditions": [
+      "Do not remove non-constraint physical inlet/outlet/wall patch blocks.",
+      "Do not remove the setConstraintTypes include.",
+      "Do not edit constant/polyMesh/boundary."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "source": "basic_macro",
+    "base_guideline": true,
+    "basic_guideline_layer": true,
+    "evolution_mutable": false
+  },
+  "preconditions": [
+    "validate_case_static reports boundary_constraint_patch_duplicate_with_include.",
+    "finding evidence includes field_patch_entry."
+  ],
+  "forbidden_actions": [
+    "Do not edit mesh files.",
+    "Do not rewrite whole field files.",
+    "Do not change non-target boundary patches."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "remove-duplicate-constraint-patch",
+      "tool_name": "remove_boundary_patch_block",
+      "arguments": {
+        "case_path": "${case_path}",
+        "field_relative_path": "${file}",
+        "patch_name": "${field_patch_entry}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static no longer reports boundary_constraint_patch_duplicate_with_include for the target file.",
+    "The target field still includes caseDicts/setConstraintTypes.",
+    "No non-target patch blocks are modified."
+  ],
+  "history": []
+}

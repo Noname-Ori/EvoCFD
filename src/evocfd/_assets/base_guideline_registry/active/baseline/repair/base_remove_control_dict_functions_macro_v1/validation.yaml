@@ -1,0 +1,14 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- inspect_control_dict_functions records the pre-removal functionObjects
+- remove_control_dict_functions removes only system/controlDict/functions or selected
+  direct functionObjects
+- validate_case_static succeeds or reports an independent non-post-processing finding
+- the next solver run no longer executes the removed functionObjects

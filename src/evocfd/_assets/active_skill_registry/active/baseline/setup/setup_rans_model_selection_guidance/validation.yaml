@@ -1,0 +1,18 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Record whether simulationType is laminar, RAS, LES, or DNS and cite the evidence
+  from user text, reference, solver family, and patch roles.
+- If RAS/kOmegaSST is selected, include 0/k, 0/omega, 0/nut, compressible 0/alphat,
+  wallDist meshWave, div(phi,k), div(phi,omega), and fvSolution coverage.
+- If RAS/kEpsilon is selected, include 0/k, 0/epsilon, 0/nut, compressible 0/alphat,
+  div(phi,k), div(phi,epsilon), and fvSolution coverage.
+- If laminar is selected, remove model-specific turbulence field requirements and
+  do not leave fvSolution solver entries for k/epsilon/omega/nut.
+- Run validate_case_static after the setup plan.

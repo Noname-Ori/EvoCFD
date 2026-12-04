@@ -1,0 +1,15 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- inspect system/fvSolution and current scalar field files before patching
+- solvers/T uses an asymmetric solver accepted by OpenFOAM, such as PBiCGStab with
+  DILU when appropriate
+- validate_case_static succeeds after the patch
+- a follow-up solver run no longer reports missing solvers/T or invalid asymmetric
+  solver type

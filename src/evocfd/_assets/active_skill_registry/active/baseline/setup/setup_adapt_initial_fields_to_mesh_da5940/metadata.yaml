@@ -1,0 +1,45 @@
+skill_id: setup_adapt_initial_fields_to_mesh_da5940
+name: Setup Adapt Initial Fields To Mesh Da5940
+skill_type: setup
+version: 1.0.0
+status: active
+created_at: '2026-06-24T06:50:31.696794+00:00'
+updated_at: '2026-06-24T09:42:54.471400+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-tmr-three-hard-2dcj-20260624-batch063
+  segment_id: e2e-tmr-three-hard-2dcj-20260624-batch063:setup:0
+  case_id: 2DCoflowJet
+owner: human_or_agent
+skill_mode: guidance
+stage: setup
+object: zero_field_files
+mechanism:
+  name: adapt_initial_fields_to_mesh
+  summary: Adapt initial field files from a reference case to match the mesh boundary
+    patches and assign boundary condition types based on inferred patch roles.
+  target_entries:
+  - boundaryField
+  fields:
+  - U
+  - p
+  - T
+  - k
+  - epsilon
+  - nut
+  - alphat
+  - tracer0
+  solvers:
+  - rhoSimpleFoam
+  equation_families:
+  - turbulence
+  - energy
+  matrix_types: []
+  mesh_features:
+  - patch
+  - wall
+  - symmetry
+  - empty
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,56 @@
+skill_mode: macro_tool_plan
+apply_when: []
+avoid_when:
+- Do not clear the entire functions block.
+- Do not remove unrelated function objects or includes.
+- Do not create placeholder surfaces or sampled assets.
+required_error_types:
+- function_object_sampled_object_missing
+required_tools:
+- remove_dictionary_include
+- validate_case_static
+allowed_tools:
+- remove_dictionary_include
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - openfoam_case_structure
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    target_entries:
+    - functions
+    physics_tags: []
+    error_types:
+    - function_object_sampled_object_missing
+    log_patterns:
+    - failed lookup of sampled.
+    - Could not locate subRegion
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: single_function_include_removal
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: remove_orphaned_sampling_include
+  summary: Remove only the functions-level sampling include after runtime lookup failure
+    proves its sampled registry objects are unavailable.
+  primary_target_entry: functions
+required_evidence:
+- function_object_sampled_object_missing signature
+- system/controlDict contains an exact functions-level local include named sampling
+anti_conditions:
+- Do not remove sampling requested by the user or required for the primary simulation
+  result.
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

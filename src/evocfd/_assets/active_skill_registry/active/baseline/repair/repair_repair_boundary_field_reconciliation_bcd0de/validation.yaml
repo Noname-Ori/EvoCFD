@@ -1,0 +1,41 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Run validate_case_static after reconciliation and ensure no boundary_field_inconsistent
+  or boundary_patch_type_mismatch findings remain
+- apply generated MCP repair actions
+- validate_case_static returns success
+- run_openfoam_solver returns success when execution is available
+- after calling reconcile_boundary_fields with apply_missing=true, run validate_case_static
+  again
+- check that no boundary_field_inconsistent or boundary_patch_type_mismatch findings
+  remain
+- After reconciliation, run validate_case_static and ensure no boundary-related fatal
+  findings.
+- After reconcile_boundary_fields, run validate_case_static and confirm zero boundary_patch_type_mismatch
+  findings
+- Optionally inspect the three field files to confirm patches are correctly typed
+- After reconcile_boundary_fields, run validate_case_static to confirm no boundary
+  mismatches remain.
+- Run validate_case_static after reconcile_boundary_fields to confirm no fatal errors
+  remain.
+- If warnings about extra patches persist, note that they are not fatal and may be
+  left for solver tolerance.
+- apply the selected MCP actions
+- run validate_case_static after the modification
+- Run validate_case_static again after reconciliation
+- Ensure no remaining boundary_patch_type_mismatch findings for the affected field
+  files
+- If new mismatch findings appear, re-run reconcile_boundary_fields with apply_missing=true
+  for those files
+- After repair, run validate_case_static and confirm that no boundary_patch_type_mismatch
+  findings remain for nut.
+- after reconcile, run validate_case_static and confirm no fatal findings
+- then run simpleFoam and verify solver completes without boundary errors
+- After repair, validate_case_static must return no findings

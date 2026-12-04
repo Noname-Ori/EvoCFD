@@ -1,0 +1,21 @@
+skill_mode: guidance
+apply_when:
+- Case has been constructed from a reference case with initial field files.
+- reconcile_boundary_fields has been called and returned no missing patches.
+avoid_when:
+- Do not assume thermal conditions apply to non-thermal solvers.
+- Do not call patch_boundary_field for a patch unless the existing boundary condition
+  type differs from the user requirement.
+- mesh patches have no corresponding entries in reference field files
+- user explicitly requests different boundary condition types for all patches
+required_error_types:
+- setup_openfoam_case
+required_tools: []
+allowed_tools:
+- inspect_openfoam_dict
+- read_openfoam_file
+- reconcile_boundary_fields
+- validate_case_static
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

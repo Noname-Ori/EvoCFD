@@ -1,0 +1,29 @@
+skill_id: setup_simplefoam_0287cf
+skill_type: setup
+retrieval:
+  error_types: []
+  log_patterns: []
+  affected_files:
+  - 0/U
+  - system/controlDict
+  target_entries: []
+  fields: []
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - 2d
+  - external_flow
+  - incompressible
+  - openfoam_case
+  - rans
+  - setup
+  - steady
+  - turbulent
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,131 @@
+{
+  "skill_id": "repair_repair_extra_brace_in_fvsolution_simple_0cf71a",
+  "skill_type": "repair",
+  "intent": "Repair a dictionary parse error in system/fvSolution where the root cause is an extra opening brace (e.g. `{` duplicated on its own line) inside the SIMPLE block. This error manifests as a `FOAM FATAL IO ERROR` with the message `Found { but expected }` at or near the SIMPLE block.",
+  "retrieval_keys": {
+    "error_types": [
+      "dictionary_parse_error",
+      "missing_fvsolution_entry"
+    ],
+    "files": [
+      "system/fvSolution",
+      "system/fvSolution/SIMPLE"
+    ],
+    "target_entries": [
+      "SIMPLE",
+      "solvers/pRefValue"
+    ],
+    "fields": [
+      "pRefValue"
+    ],
+    "solvers": [
+      "rhoSimpleFoam"
+    ],
+    "log_patterns": [
+      "FOAM FATAL IO ERROR",
+      "Found { but expected }",
+      "Entry 'pRefValue' not found"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "structural_dictionary_repair"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "dictionary_parse_error"
+    ],
+    "required_tools": [
+      "inspect_openfoam_dict",
+      "patch_dictionary_block"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "validate_case_static",
+      "analyze_solver_log",
+      "run_openfoam_solver"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not hardcode a SIMPLE block body that may differ from the intended block in the case.",
+      "Do not replace the entire fvSolution file without inspecting its current content.",
+      "error is not a dictionary parse error",
+      "error is not about extraneous braces",
+      "the problem is a missing closing brace rather than an extra opening brace",
+      "Do not invent solver-specific parameters unless they match the original intent.",
+      "Do not replace the entire fvSolution file; only modify the SIMPLE block.",
+      "do not edit protected mesh files",
+      "do not apply without matching current failure evidence"
+    ],
+    "apply_when": [
+      "The case has been set up with a system/fvSolution file that contains a SIMPLE block.",
+      "The solver log contains a FATAL IO ERROR with 'Found { but expected }' pointing to system/fvSolution.",
+      "The solver log contains FOAM FATAL IO ERROR with 'Found { but expected }' pointing to system/fvSolution SIMPLE block."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "remove_extra_brace_in_fvSolution_SIMPLE",
+      "summary": "When a dictionary parse error 'Found { but expected }' occurs in system/fvSolution at the SIMPLE block, identify and remove the extra opening brace, then replace the block with the corrected syntax.",
+      "target_entries": [
+        "SIMPLE"
+      ],
+      "fields": [],
+      "solvers": [],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "dictionary_parse_error"
+      ],
+      "log_patterns": [
+        "FOAM FATAL IO ERROR",
+        "Found { but expected }"
+      ]
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not hardcode a SIMPLE block body that may differ from the intended block in the case.",
+    "Do not replace the entire fvSolution file without inspecting its current content.",
+    "error is not a dictionary parse error",
+    "error is not about extraneous braces",
+    "the problem is a missing closing brace rather than an extra opening brace",
+    "Do not invent solver-specific parameters unless they match the original intent.",
+    "Do not replace the entire fvSolution file; only modify the SIMPLE block.",
+    "do not edit protected mesh files",
+    "do not apply without matching current failure evidence"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "After patching the SIMPLE block, run validate_case_static and confirm zero fatal findings.",
+    "If validate_case_static reports any remaining dictionary errors, inspect the file again and repeat the fix.",
+    "apply the selected MCP actions",
+    "run validate_case_static after the modification",
+    "apply generated MCP repair actions",
+    "validate_case_static returns success",
+    "run_openfoam_solver returns success when execution is available"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 34.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

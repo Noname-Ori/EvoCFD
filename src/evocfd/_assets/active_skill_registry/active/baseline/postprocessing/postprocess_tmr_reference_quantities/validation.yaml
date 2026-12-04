@@ -1,0 +1,22 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Record the inferred target_ids and missing_inputs before modifying system/controlDict.
+- Use upsert_openfoam_postprocessing for deterministic functionObject insertion.
+- Run inspect_control_dict_functions after insertion when post-processing functionObjects
+  are added.
+- Run assess_openfoam_convergence after a full RANS run when physical convergence
+  is required.
+- Run collect_postprocessing_outputs after the solver or postProcess utility has generated
+  output files.
+- Run extract_openfoam_postprocessing_results before comparing against reference metrics.
+- Run compare_postprocessing_results only when a reference_spec with explicit metrics
+  and tolerances is available.
+- Run render_postprocessing_report and render_postprocessing_visualization after extraction
+  or comparison.

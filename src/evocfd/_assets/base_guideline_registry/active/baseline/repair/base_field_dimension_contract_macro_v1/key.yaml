@@ -1,0 +1,51 @@
+skill_id: base_field_dimension_contract_macro_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - field_dimension_mismatch
+  log_patterns:
+  - Different dimensions for
+  - dimension mismatch
+  affected_files:
+  - 0/*
+  target_entries:
+  - dimensions
+  fields:
+  - U
+  - T
+  - k
+  - epsilon
+  - omega
+  - nu
+  - nut
+  - mu
+  - mut
+  - rho
+  - h
+  - e
+  - alphat
+  - alpha.*
+  - p
+  - p_rgh
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - compressible
+  - incompressible
+  - turbulent
+  - multiphase
+  mesh_conditions: []
+  task_tags:
+  - base_macro
+  - deterministic_repair
+  - field_dimensions
+  scope_level: openfoam_physical_contract
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

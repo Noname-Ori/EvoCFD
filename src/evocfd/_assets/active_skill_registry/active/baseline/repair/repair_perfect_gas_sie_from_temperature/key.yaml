@@ -1,0 +1,54 @@
+skill_id: repair_perfect_gas_sie_from_temperature
+skill_type: repair
+retrieval:
+  error_types:
+  - thermo_energy_temperature_inconsistent
+  - thermo_internal_energy_nonpositive
+  - missing_model_required_initial_fields
+  - missing_initial_field_from_solver_entry
+  - solver_numerical_instability
+  log_patterns: []
+  affected_files:
+  - constant/thermophysicalProperties
+  - 0/e
+  - 0/T
+  - 0/p
+  target_entries:
+  - thermoType
+  - equationOfState
+  - sensibleInternalEnergy
+  - internalField
+  - boundaryField
+  fields:
+  - e
+  - T
+  - p
+  solvers:
+  - rhoSimpleFoam
+  - rhoPimpleFoam
+  - rhoCentralFoam
+  - sonicFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - compressible
+  - perfectGas
+  - thermophysical
+  - transonic
+  - supersonic
+  mesh_conditions: []
+  task_tags:
+  - repair
+  - thermo
+  - perfect_gas
+  - sensible_internal_energy
+  - compressible_startup
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

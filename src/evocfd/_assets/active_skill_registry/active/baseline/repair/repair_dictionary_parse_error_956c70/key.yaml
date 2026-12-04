@@ -1,0 +1,36 @@
+skill_id: repair_dictionary_parse_error_956c70
+skill_type: repair
+retrieval:
+  error_types:
+  - dictionary_parse_error
+  - missing_fvsolution_entry
+  - thermophysical_energy_solver_mismatch
+  log_patterns:
+  - Entry 'h' not found
+  - FOAM FATAL IO ERROR
+  affected_files:
+  - system/fvSolution
+  - system/fvSolution/solvers
+  target_entries:
+  - relaxationFactors-SIMPLE/equations
+  - solvers/Ux
+  - solvers/Uy
+  - solvers/Uz
+  - solvers/h
+  - solvers/hFinal
+  fields:
+  - Ux
+  - Uy
+  - Uz
+  - h
+  - hFinal
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags: []
+negative_matches:
+  error_types: []
+  log_patterns: []

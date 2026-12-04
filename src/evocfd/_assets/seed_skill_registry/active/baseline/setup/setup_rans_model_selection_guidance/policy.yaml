@@ -1,0 +1,20 @@
+skill_mode: guidance
+allowed_tools:
+- inspect_case
+- inspect_mesh_boundary
+- infer_patch_roles
+- inspect_openfoam_dict
+- read_openfoam_file
+- normalize_turbulence_model_names
+- apply_komega_sst_rans_template
+- normalize_turbulence_transport_numerics
+- set_limit_temperature_startup_guard
+- validate_case_static
+required_tools:
+- validate_case_static
+forbidden_actions:
+- Do not select a RANS model solely because a particular TMR case name is known.
+- Do not blindly switch every RAS case to kOmegaSST.
+- Do not change user-specified laminar, LES, DNS, or named turbulence-model requirements.
+- Do not rewrite farfield boundary conditions as part of model selection unless independent
+  boundary-role evidence requires it.

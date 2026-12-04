@@ -1,0 +1,22 @@
+score:
+  current: 20
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 0
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 4
+  failure: 12
+  policy_rejected: 20
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: bfstmr-residual-only-end200-clean-e2e-20260911-r6-halfpct
+  outcome: workflow_failed_after_repair
+  score_delta: -6
+  token_delta: null

@@ -1,0 +1,89 @@
+{
+  "skill_id": "repair_dictionary_parse_error_3f75f6",
+  "skill_type": "repair",
+  "intent": "Reuse a validated repair segment for a similar OpenFOAM failure.",
+  "retrieval_keys": {
+    "error_types": [
+      "dictionary_parse_error"
+    ],
+    "files": [
+      "0/p/boundaryField/outlet"
+    ],
+    "target_entries": [],
+    "fields": [
+      "p/boundaryField/outlet"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "FOAM FATAL IO ERROR"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "patch_boundary_field"
+    ],
+    "allowed_tools": [
+      "analyze_solver_log",
+      "patch_boundary_field",
+      "run_openfoam_solver",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not edit protected mesh files",
+      "do not apply without matching current failure evidence"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": null,
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not edit protected mesh files",
+    "do not apply without matching current failure evidence"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "template-patch_boundary_field",
+      "tool_name": "patch_boundary_field",
+      "arguments": {
+        "case_path": "${case_path}",
+        "field_relative_path": "0/p",
+        "patch_name": "outlet",
+        "patch_body": "type zeroGradient;"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "apply generated MCP repair actions",
+    "validate_case_static returns success",
+    "run_openfoam_solver returns success when execution is available"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 62.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

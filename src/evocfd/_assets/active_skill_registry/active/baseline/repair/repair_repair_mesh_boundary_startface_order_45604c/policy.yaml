@@ -1,0 +1,15 @@
+skill_mode: guidance
+apply_when:
+- validate_case_static reports mesh_boundary_startface_order
+avoid_when:
+- Do not ignore the validation error and attempt solver execution.
+- Do not manually edit constant/polyMesh/boundary without using the dedicated sort
+  tool or understanding the implications.
+required_error_types:
+- mesh_boundary_startface_order
+required_tools: []
+allowed_tools:
+- validate_case_static
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

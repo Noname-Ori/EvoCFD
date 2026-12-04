@@ -1,0 +1,64 @@
+skill_mode: macro_tool_plan
+apply_when:
+- validate_case_static reports phase_mean_velocity_zero_alpha_risk
+- finding evidence includes the target patch name
+avoid_when:
+- Do not edit 0/alpha.*
+- Do not edit constant/polyMesh
+- Do not change inlet or wall velocity patches
+required_error_types:
+- phase_mean_velocity_zero_alpha_risk
+required_tools:
+- patch_boundary_field
+- validate_case_static
+allowed_tools:
+- patch_boundary_field
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: high
+  generalization_basis:
+  - The validation finding names the exact 0/U patch and referenced alpha field.
+  - The macro edits only the unsafe velocity boundary condition patch.
+  required_context:
+    solvers: []
+    files:
+    - 0/U
+    - 0/alpha.*
+    target_entries:
+    - outletPhaseMeanVelocity
+    - alpha
+    physics_tags:
+    - multiphase
+    error_types:
+    - phase_mean_velocity_zero_alpha_risk
+    log_patterns:
+    - outletPhaseMeanVelocity
+    - division by zero
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: single_boundary_patch
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: phase_mean_velocity_zero_alpha_patch
+  operation_kind: patch_boundary_field
+  primary_target_entry: boundaryField/outletPhaseMeanVelocity
+required_evidence:
+- phase_mean_velocity_zero_alpha_risk finding
+- finding evidence contains patch
+- finding evidence contains alpha
+- 0/U exists
+anti_conditions:
+- Do not change alpha fields or internalField values.
+- Do not rewrite 0/U as a whole file.
+- Do not apply unless the validator has named the exact unsafe patch.
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

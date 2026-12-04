@@ -1,0 +1,31 @@
+skill_id: setup_potentialfoam_23e0ab
+skill_type: setup
+retrieval:
+  error_types: []
+  log_patterns: []
+  affected_files:
+  - 0/U
+  - constant/polyMesh/boundary
+  - system/controlDict
+  - system/fvSchemes
+  - system/fvSolution
+  target_entries: []
+  fields: []
+  solvers:
+  - potentialFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - 2d
+  - incompressible
+  - inviscid
+  - openfoam_case
+  - potential_flow
+  - setup
+  - steady
+negative_matches:
+  error_types: []
+  log_patterns: []

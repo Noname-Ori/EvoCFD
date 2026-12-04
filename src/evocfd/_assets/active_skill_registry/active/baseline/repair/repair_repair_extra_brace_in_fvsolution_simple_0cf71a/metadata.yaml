@@ -1,0 +1,34 @@
+skill_id: repair_repair_extra_brace_in_fvsolution_simple_0cf71a
+name: Repair Repair Extra Brace In Fvsolution Simple 0Cf71A
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-22T13:16:50.359955+00:00'
+updated_at: '2026-06-24T10:42:51.989078+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-tmr-atb-20260622-batch036-setup-revision
+  segment_id: e2e-tmr-atb-20260622-batch036-setup-revision:repair:1
+  case_id: ATB
+owner: human_or_agent
+skill_mode: guidance
+stage: repair
+object: system_fvSolution
+mechanism:
+  name: remove_extra_brace_in_fvSolution_SIMPLE
+  summary: When a dictionary parse error 'Found { but expected }' occurs in system/fvSolution
+    at the SIMPLE block, identify and remove the extra opening brace, then replace
+    the block with the corrected syntax.
+  target_entries:
+  - SIMPLE
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  error_types:
+  - dictionary_parse_error
+  log_patterns:
+  - FOAM FATAL IO ERROR
+  - Found { but expected }

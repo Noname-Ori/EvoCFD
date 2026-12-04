@@ -1,0 +1,72 @@
+skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+skill_type: repair
+retrieval:
+  error_types:
+  - function_object_sampled_object_missing
+  log_patterns:
+  - Could not locate subRegion
+  - Could not locate subRegion "sampled.plane-0.25
+  - Could not locate subRegion "sampled.plane-0.45
+  - Could not locate subRegion "sampled.plane-0.55
+  - failed lookup of sampled.
+  - failed lookup of sampled.plane-0.25 (objectRegistry functionObjectObjects)
+  - Could not locate subRegion "sampled.plane-0.25"
+  - Could not locate subRegion "sampled.plane-0.45"
+  - Could not locate subRegion "sampled.plane-0.55"
+  - controlDict functions reference sampled surface objects whose source surface files
+    are missing
+  - controldict functions reference sampled surface objects whose source surface files
+    are missing
+  - missing surface.*/.stl
+  - missing surface.*\.stl
+  - missing_surface_assets
+  - sampled.*surface.*missing
+  - surface file.*not found
+  - sampled surface objects whose source surface files are missing
+  - could not locate subregion
+  - failed lookup of sampled.plane-0.25
+  - failed lookup of sampled.plane-0.45
+  - failed lookup of sampled.plane-0.55
+  - could not locate subregion "sampled.plane-
+  - could not locate subregion "sampled.plane-0.25"
+  - could not locate subregion "sampled.plane-0.45"
+  - could not locate subregion "sampled.plane-0.55"
+  - failed lookup of sampled
+  affected_files:
+  - system/controlDict
+  - constant/thermophysicalProperties
+  - system/fieldTransfer
+  target_entries:
+  - functions
+  - thermoType
+  - sampled
+  fields: []
+  solvers:
+  - rhoSimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - coflow
+  - compressible
+  - external_flow
+  - heat_transfer
+  - jet
+  - rans
+  - turbulent
+  - verification
+  mesh_conditions: []
+  task_tags:
+  - function_object_repair
+  - repair
+  - structural_dictionary_repair
+  - controlDict
+  - function_object_sampled_object_missing
+  - missing_stl
+  - sampling
+  - remove_missing_sampled_surfaces
+  - function_object
+  - sampled
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,20 @@
+allowed_tools:
+- assess_openfoam_convergence
+- collect_postprocessing_outputs
+- compare_postprocessing_results
+- extract_openfoam_postprocessing_results
+- infer_tmr_postprocess_targets
+- inspect_control_dict_functions
+- inspect_mesh_boundary
+- render_postprocessing_report
+- render_postprocessing_visualization
+- upsert_openfoam_postprocessing
+- validate_case_static
+- validate_openfoam_file_content
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

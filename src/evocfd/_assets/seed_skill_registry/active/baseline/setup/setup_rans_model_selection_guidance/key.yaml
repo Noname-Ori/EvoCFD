@@ -1,0 +1,29 @@
+retrieval_keys:
+  task_tags:
+  - setup
+  - rans
+  - turbulence_model_selection
+  - external_aero
+  - airfoil
+  - wing
+  files:
+  - constant/turbulenceProperties
+  - system/fvSchemes
+  - system/fvSolution
+  - 0/k
+  - 0/epsilon
+  - 0/omega
+  solvers:
+  - rhoSimpleFoam
+  - simpleFoam
+  - pimpleFoam
+  physics_tags:
+  - rans
+  - external_aero
+  - separated_flow
+  - adverse_pressure_gradient
+  error_types:
+  - turbulence_initial_field_nonpositive
+  - fvschemes_missing_wall_distance_method
+  - fvschemes_missing_turbulence_transport_div_scheme
+  - fvsolution_missing_turbulence_transport_solver

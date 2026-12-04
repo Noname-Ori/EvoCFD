@@ -1,0 +1,51 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After creating field files, run reconcile_boundary_fields with apply_missing=true
+- Then run validate_case_static
+- Ensure no fatal errors such as missing patches or fvOptions issues
+- Run validate_case_static after all field files are written
+- Ensure no findings related to missing fields or boundary type mismatches
+- After generating field files, run reconcile_boundary_fields(apply_missing=true)
+  to ensure every mesh patch has a boundary condition.
+- Run validate_case_static to check for static errors.
+- If the solver later fails with boundary condition errors, re-examine the field files
+  and patch roles.
+- After writing field files and reconciling, run validate_case_static
+- Ensure no boundary_field_inconsistent or boundary_patch_type_mismatch findings
+- If validations fail, inspect the specific field and patch and adjust boundary condition
+  entries
+- Run validate_case_static after reconciliation.
+- Check that no fatal findings remain related to boundary field mismatches.
+- After writing fields, run reconcile_boundary_fields(apply_missing=true) to ensure
+  all patches covered.
+- Then run validate_case_static and confirm no critical errors.
+- After writing fields, run reconcile_boundary_fields with apply_missing=true
+- Run validate_case_static and ensure no findings
+- If the solver runs successfully, check that residuals decrease and no FPE occurs
+- Call validate_case_static after reconciliation to confirm no boundary_field_inconsistent
+  findings remain.
+- After writing field files, call reconcile_boundary_fields(apply_missing=true) to
+  ensure all mesh patches are covered
+- Then call validate_case_static and confirm no findings
+- If the solver fails later due to boundary conditions, re-inspect the mesh and field
+  files for mismatches
+- Run validate_case_static after reconciliation and confirm no findings.
+- If findings remain, inspect the mesh boundary again and ensure all patches are present
+  in the field files with valid types.
+- After writing or modifying the nut field, run validate_openfoam_file_content on
+  0/nut.
+- If boundary_patch_value_missing errors are reported for any patch, add value uniform
+  0 to that patch block using patch_boundary_field.
+- Re-run validate_openfoam_file_content to confirm all errors are resolved.
+- After writing field files, run reconcile_boundary_fields with apply_missing=true.
+- Run validate_case_static; ensure no findings.
+- Optionally run a short solver smoke test (e.g., endTime=5, writeInterval=1) to confirm
+  solver starts without errors.
+- After removing any block, run validate_case_static to confirm no other issues.

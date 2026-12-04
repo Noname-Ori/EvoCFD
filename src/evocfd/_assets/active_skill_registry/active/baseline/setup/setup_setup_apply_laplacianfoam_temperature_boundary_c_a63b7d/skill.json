@@ -1,0 +1,133 @@
+{
+  "skill_id": "setup_setup_apply_laplacianfoam_temperature_boundary_c_a63b7d",
+  "skill_type": "setup",
+  "intent": "Ensure the temperature field (0/T) in a laplacianFoam case has the correct boundary conditions as specified by the user. This skill applies the boundary conditions one patch at a time, reconciles the field with the mesh, and validates the case.",
+  "retrieval_keys": {
+    "error_types": [
+      "setup_openfoam_case",
+      "boundary_field_anonymous_nested_patch_body",
+      "dictionary_anonymous_nested_block"
+    ],
+    "files": [
+      "0/T",
+      "system/controlDict"
+    ],
+    "target_entries": [
+      "application",
+      "boundaryField"
+    ],
+    "fields": [
+      "T"
+    ],
+    "solvers": [
+      "laplacianFoam"
+    ],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "heat_conduction",
+      "laplacian",
+      "steady",
+      "thermal",
+      "2d",
+      "steady_state"
+    ],
+    "mesh_conditions": [
+      "patches:patch1,patch2,patch3,patch4",
+      "patches:AMI1,AMI2,bottom,frontAndBack,left,right,top"
+    ],
+    "task_tags": [
+      "boundary_condition",
+      "openfoam_case",
+      "setup",
+      "temperature_initialization",
+      "structural_dictionary_repair"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "setup_openfoam_case",
+      "boundary_field_anonymous_nested_patch_body",
+      "dictionary_anonymous_nested_block"
+    ],
+    "required_tools": [],
+    "allowed_tools": [
+      "inspect_mesh_boundary",
+      "inspect_openfoam_dict",
+      "patch_boundary_field",
+      "reconcile_boundary_fields",
+      "validate_case_static",
+      "write_openfoam_file"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not hardcode patch names or temperature values; always use the user's boundary_requirements",
+      "Do not modify mesh files (constant/polyMesh/*)",
+      "Do not overwrite other field files unless explicitly required by the user",
+      "the mesh does not contain the patches listed in the user's boundary requirements",
+      "the user has not specified any boundary conditions",
+      "BoundaryField is already correctly structured with named patches",
+      "Do not attempt to patch individual entries before the structural error is resolved.",
+      "Do not use patch_boundary_field on a file with an anonymous nested block; the file must be rewritten with correct structure."
+    ],
+    "apply_when": [
+      "The case has a mesh with identifiable patches",
+      "The user has provided boundary_requirements with patch names, types, and values (if applicable)",
+      "The field file exists and has been inspected with inspect_openfoam_dict, confirming the anonymous nested block in the boundaryField."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "ApplyTemperatureBoundaryLaplacianFoam",
+      "summary": "For a laplacianFoam case, ensure the temperature field (0/T) has the correct boundary conditions matching the user's boundary requirements and mesh patches. Use patch_boundary_field for each patch, then reconcile and validate.",
+      "target_entries": [],
+      "fields": [
+        "T"
+      ],
+      "solvers": [
+        "laplacianFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not hardcode patch names or temperature values; always use the user's boundary_requirements",
+    "Do not modify mesh files (constant/polyMesh/*)",
+    "Do not overwrite other field files unless explicitly required by the user",
+    "the mesh does not contain the patches listed in the user's boundary requirements",
+    "the user has not specified any boundary conditions",
+    "BoundaryField is already correctly structured with named patches",
+    "Do not attempt to patch individual entries before the structural error is resolved.",
+    "Do not use patch_boundary_field on a file with an anonymous nested block; the file must be rewritten with correct structure."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "After applying boundary conditions, run reconcile_boundary_fields with apply_missing=true to ensure all mesh patches are covered",
+    "Run validate_case_static and confirm no findings",
+    "After reconstruction, run validate_case_static to ensure no remaining structural errors and that boundary patches are fully covered."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 100.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment is a successful repair triggered by validate_case_static
+      findings of boundary_field_inconsistent and boundary_patch_type_mismatch across
+      multiple 0/ field files. The repair uses infer_patch_roles and reconcile_boundary_fields
+      to add missing patches and resolve type mismatches, followed by a clean validate_case_static.
+      This is a reusable pattern for boundary field reconciliation.
+    segment_id: e2e-tmr-2dzp-20260621-batch006-expanded-fallback:repair:0
+merged_candidates:
+- proposal_id: proposal-repair_boundary_field_inconsistent_0a30e5-15da4fdb
+  candidate_skill_id: repair_boundary_field_inconsistent_0a30e5
+  similarity: 0.7647058823529411
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260622-batch014-regression
+  created_at: '2026-06-21T16:20:43.343198+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+    candidate_skill_id: repair_boundary_field_inconsistent_0a30e5
+    similarity: 0.7647058823529411
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_reconcile_boundary_fields_to_mesh_46aba6-fd68e8e6
+  candidate_skill_id: repair_repair_reconcile_boundary_fields_to_mesh_46aba6
+  similarity: 0.9444444444444444
+  source_trace_ids:
+  - e2e-tmr-2dml-20260622-batch028-skill-evolution
+  created_at: '2026-06-22T08:29:52.682132+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_boundary_field_reconciliation_ac4cf6-27bbb537
+  candidate_skill_id: repair_repair_boundary_field_reconciliation_ac4cf6
+  similarity: 0.8478260869565217
+  source_trace_ids:
+  - e2e-tmr-2dzp-20260623-batch045-full-tmr
+  created_at: '2026-06-23T04:10:59.030541+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+    candidate_skill_id: repair_repair_boundary_field_reconciliation_ac4cf6
+    similarity: 0.8478260869565217
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_boundary_field_reconciliation_8278d8-aef0d600
+  candidate_skill_id: repair_repair_boundary_field_reconciliation_8278d8
+  similarity: 0.9516908212560387
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260623-batch045-full-tmr
+  created_at: '2026-06-23T04:28:29.396813+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+    candidate_skill_id: repair_repair_boundary_field_reconciliation_8278d8
+    similarity: 0.9516908212560387
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_reconcile_zero_boundary_fields_543e0a-e2bbf141
+  candidate_skill_id: repair_repair_reconcile_zero_boundary_fields_543e0a
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-2dml-20260623-batch047-full-tmr
+  created_at: '2026-06-23T06:50:07.397921+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+    candidate_skill_id: repair_repair_reconcile_zero_boundary_fields_543e0a
+    similarity: 1.0
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_boundary_field_reconciliation_570f11-7a0c9cf1
+  candidate_skill_id: repair_repair_boundary_field_reconciliation_570f11
+  similarity: 0.7652173913043478
+  source_trace_ids:
+  - e2e-tmr-2danw-20260623-batch050-full-tmr
+  created_at: '2026-06-23T08:48:40.514175+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_boundary_field_reconciliation_176db4-237ae50f
+  candidate_skill_id: repair_repair_boundary_field_reconciliation_176db4
+  similarity: 0.8571428571428571
+  source_trace_ids:
+  - e2e-tmr-2dml-20260623-batch050-full-tmr
+  created_at: '2026-06-23T09:19:59.827689+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_boundary_field_mismatch_empty_b05802-30ec1100
+  candidate_skill_id: repair_repair_boundary_field_mismatch_empty_b05802
+  similarity: 0.8695652173913043
+  source_trace_ids:
+  - e2e-tmr-2dwmh-20260623-batch052
+  created_at: '2026-06-23T12:22:04.888589+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_nut_empty_patch_mismatch_reconciliation_7fe426-fe14ce51
+  candidate_skill_id: repair_repair_nut_empty_patch_mismatch_reconciliation_7fe426
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-2dml-20260623-batch052
+  created_at: '2026-06-23T12:39:17.788944+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+    candidate_skill_id: repair_repair_nut_empty_patch_mismatch_reconciliation_7fe426
+    similarity: 1.0
+    threshold: 0.62
+- proposal_id: proposal-repair_boundary_field_inconsistent_b4e930-c209ad89
+  candidate_skill_id: repair_boundary_field_inconsistent_b4e930
+  similarity: 0.65
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260623-batch050-full-tmr
+  created_at: '2026-06-24T03:32:17.916423+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_boundary_field_inconsistent_e18c5f-5796cb18
+  candidate_skill_id: repair_boundary_field_inconsistent_e18c5f
+  similarity: 0.65
+  source_trace_ids:
+  - e2e-tmr-2danw-20260623-batch045-full-tmr
+  created_at: '2026-06-24T03:32:18.261734+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_boundary_field_inconsistent_eebb0b-5295547f
+  candidate_skill_id: repair_boundary_field_inconsistent_eebb0b
+  similarity: 0.65
+  source_trace_ids:
+  - e2e-tmr-2dzp-20260623-batch052
+  created_at: '2026-06-24T03:32:18.605583+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_boundary_field_reconciliation_macro_cf30f3-b45045a8
+  candidate_skill_id: repair_repair_boundary_field_reconciliation_macro_cf30f3
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dzp-20260624-batch071
+  created_at: '2026-06-24T10:18:26.564046+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+    candidate_skill_id: repair_repair_boundary_field_reconciliation_macro_cf30f3
+    similarity: 1.0
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_boundary_field_type_mismatch_nut_b3c5d3-bab9310f
+  candidate_skill_id: repair_repair_boundary_field_type_mismatch_nut_b3c5d3
+  similarity: 0.855072463768116
+  source_trace_ids:
+  - e2e-tmr-three-hard-2danw-20260624-batch071
+  created_at: '2026-06-24T10:27:39.232770+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_boundary_field_reconciliation_bcd0de
+    candidate_skill_id: repair_repair_boundary_field_type_mismatch_nut_b3c5d3
+    similarity: 0.855072463768116
+    threshold: 0.62

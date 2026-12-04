@@ -1,0 +1,22 @@
+skill_mode: guidance
+apply_when:
+- The case must be a valid OpenFOAM case with system/controlDict containing a functions
+  block that includes a sampled function object referencing missing STL files.
+avoid_when:
+- Do not delete the functions block if it contains other necessary function objects
+  like abort or scalarTransport.
+- Do not remove the entire functions block unless only the problematic function object
+  remains.
+- surface sampling is required for post-processing
+- the user explicitly requests to keep the function objects
+required_error_types:
+- function_object_sampled_object_missing
+required_tools:
+- inspect_control_dict_functions
+allowed_tools:
+- inspect_control_dict_functions
+- remove_dictionary_block
+- validate_case_static
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

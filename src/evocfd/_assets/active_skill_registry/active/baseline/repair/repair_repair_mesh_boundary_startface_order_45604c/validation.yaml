@@ -1,0 +1,13 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Run validate_case_static after repair; the error must be absent and no new mesh-boundary
+  errors should appear.
+- Optionally inspect mesh boundary with inspect_mesh_boundary to confirm patches are
+  still present and types unchanged.

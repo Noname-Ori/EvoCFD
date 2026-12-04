@@ -1,0 +1,13 @@
+apply_when: []
+avoid_when:
+- do not change patch type without mesh boundary evidence
+required_error_types:
+- patch_constraint_mismatch
+- boundary_field_inconsistent
+required_tools:
+- inspect_mesh_boundary
+allowed_tools:
+- inspect_mesh_boundary
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

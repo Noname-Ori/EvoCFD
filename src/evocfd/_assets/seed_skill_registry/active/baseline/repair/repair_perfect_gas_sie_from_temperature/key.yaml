@@ -1,0 +1,42 @@
+skill_id: repair_perfect_gas_sie_from_temperature
+skill_type: repair
+retrieval:
+  error_types:
+  - thermophysical_internal_energy_nonpositive
+  - thermophysical_energy_temperature_mismatch
+  - missing_initial_field_from_solver_entry
+  - missing_model_required_initial_fields
+  log_patterns: []
+  affected_files:
+  - constant/thermophysicalProperties
+  - 0/T
+  - 0/e
+  - system/fvSolution
+  target_entries:
+  - thermoType/energy
+  - thermoType/equationOfState
+  - internalField
+  fields:
+  - T
+  - e
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - perfectGas
+  - sensibleInternalEnergy
+  - compressible
+  mesh_conditions: []
+  task_tags:
+  - static_validation
+  - thermophysical_startup
+  - energy_temperature_consistency
+  scope_level: physics_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

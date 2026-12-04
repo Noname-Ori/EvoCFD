@@ -1,0 +1,33 @@
+skill_id: repair_repair_fvoptions_missing_cellzone_3c18d4
+skill_type: repair
+retrieval:
+  error_types:
+  - fvoptions_missing_cell_zone
+  log_patterns:
+  - 'fvOptions block porosity1 references missing cellZone: porousZone'
+  - references missing cellZone
+  affected_files:
+  - system/fvOptions
+  target_entries:
+  - cellZone
+  - fvOptions/cellZone
+  fields: []
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - no_cell_zones
+  physics_tags: []
+  mesh_conditions:
+  - no_cell_zones
+  task_tags:
+  - repair
+  - static_validation
+  - fvoptions_cleanup
+  - fvOptions_cleanup
+  - missing_cell_zone
+  - remove_fvOptions
+negative_matches:
+  error_types: []
+  log_patterns: []

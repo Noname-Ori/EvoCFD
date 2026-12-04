@@ -1,0 +1,37 @@
+skill_id: setup_setup_reconcile_initial_fields_to_mesh_add266
+name: Setup Setup Reconcile Initial Fields To Mesh Add266
+skill_type: setup
+version: 1.0.0
+status: active
+created_at: '2026-06-21T16:04:00.274495+00:00'
+updated_at: '2026-06-24T11:29:30.794145+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-tmr-2dwmh-20260621-batch013-background
+  segment_id: e2e-tmr-2dwmh-20260621-batch013-background:setup:0
+  case_id: nasa_wmh_rans
+owner: human_or_agent
+skill_mode: guidance
+stage: setup
+object: zero_field_files
+mechanism:
+  name: reconcile_initial_boundary_fields
+  summary: Use reconcile_boundary_fields with apply_missing=true to add missing boundary
+    patches to initial field files, matching the mesh boundary.
+  target_entries:
+  - boundaryField
+  fields:
+  - U
+  - p
+  - k
+  - epsilon
+  - nut
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - boundary_mismatch
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,17 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: '2026-08-02T11:25:00+00:00'
+  approved_by: human_seed
+blocking_issues: []
+review_notes:
+- Registered to move embedded runtime deterministic numerical repair routing into
+  the base deterministic skill layer.
+promotion_requirements: []
+promotion_decision:
+  status: approved
+  basis:
+  - type: human_seed_base_router
+    status: approved

@@ -1,0 +1,35 @@
+allowed_tools:
+- ensure_pressure_reference_cell
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- inspect_control_dict_functions
+- materialize_fvdom_radiation_intensity_field
+- materialize_thermal_shell_initial_fields
+- normalize_acmi_turbulence_constraint_patches
+- normalize_boundary_field_nested_patch_bodies
+- normalize_compressible_alphat_wall_functions
+- normalize_const_transport_viscosity
+- normalize_fvsolution_relaxation_factors_alias
+- normalize_fvsolution_solver_blocks
+- normalize_invalid_freestream_patch_types
+- normalize_openfoam2406_porosity_fvoptions
+- normalize_rhosimplefoam_pressure_controls
+- normalize_turbulence_model_names
+- normalize_turbulence_positive_initial_fields
+- normalize_turbulence_transport_numerics
+- patch_dictionary_entry
+- reconcile_case_field_dimensions
+- reconcile_perfect_gas_energy_temperature
+- remove_control_dict_functions
+- remove_dictionary_block
+- remove_missing_zone_fvoptions
+- remove_orphan_initial_field_files
+- sort_poly_mesh_boundary_by_start_face
+- validate_case_static
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

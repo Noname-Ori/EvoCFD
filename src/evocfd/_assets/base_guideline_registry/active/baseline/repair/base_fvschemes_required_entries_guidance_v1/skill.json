@@ -1,0 +1,147 @@
+{
+  "skill_id": "base_fvschemes_required_entries_guidance_v1",
+  "skill_type": "repair",
+  "intent": "When fvSchemes is missing entries, use the selected solver family and current field set to patch the required schemes conservatively while preserving valid existing schemes and macro aliases.",
+  "retrieval_keys": {
+    "error_types": [
+      "missing_scheme_entry",
+      "fvschemes_missing_entry"
+    ],
+    "files": [
+      "system/fvSchemes",
+      "0/*"
+    ],
+    "target_entries": [
+      "ddtSchemes",
+      "gradSchemes",
+      "divSchemes",
+      "laplacianSchemes",
+      "interpolationSchemes",
+      "snGradSchemes"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "fvSchemes",
+      "discretization"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "missing_scheme_entry",
+      "fvschemes_missing_entry"
+    ],
+    "required_tools": [
+      "inspect_openfoam_dict",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "patch_dictionary_block",
+      "patch_dictionary_entry",
+      "set_limited_nonorthogonal_schemes",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not replace all schemes with unstable high-order choices",
+      "do not ignore existing reference style",
+      "do not remove valid stress, turbulence, or macro scheme entries during setup"
+    ],
+    "apply_when": [
+      "OpenFOAM reports a missing discretization scheme",
+      "static validation detects absent required fvSchemes entry",
+      "solver-family fields imply missing div or laplacian schemes"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "fvSchemes required entries vary by solver family"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/fvSchemes",
+          "0/*"
+        ],
+        "target_entries": [
+          "ddtSchemes",
+          "gradSchemes",
+          "divSchemes",
+          "laplacianSchemes",
+          "interpolationSchemes",
+          "snGradSchemes"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "missing_scheme_entry",
+          "fvschemes_missing_entry"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "patch_dictionary_block",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "fvschemes_required_entry_completion",
+      "summary": "Patch required fvSchemes entries based on solver-family needs and current fields.",
+      "operation_kind": "patch_dictionary_block",
+      "primary_target_entry": "fvSchemes"
+    },
+    "required_evidence": [
+      "system/fvSchemes content",
+      "selected solver",
+      "existing 0 fields",
+      "log names missing scheme"
+    ],
+    "anti_conditions": [
+      "do not replace all schemes with unstable high-order choices",
+      "do not ignore existing reference style",
+      "do not remove valid stress, turbulence, or macro scheme entries during setup"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not replace all schemes with unstable high-order choices",
+    "do not ignore existing reference style",
+    "do not remove valid stress, turbulence, or macro scheme entries during setup"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}
