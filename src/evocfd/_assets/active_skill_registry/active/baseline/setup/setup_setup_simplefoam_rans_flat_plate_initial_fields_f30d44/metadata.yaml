@@ -1,0 +1,42 @@
+skill_id: setup_setup_simplefoam_rans_flat_plate_initial_fields_f30d44
+name: Setup Setup Simplefoam Rans Flat Plate Initial Fields F30D44
+skill_type: setup
+version: 1.0.0
+status: active
+created_at: '2026-06-21T12:14:45.788289+00:00'
+updated_at: '2026-06-24T10:35:15.544006+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-tmr-2dzp-20260621-batch004-after-wsl-move
+  segment_id: e2e-tmr-2dzp-20260621-batch004-after-wsl-move:setup:0
+  case_id: flat_plate_zpg_rans_2d
+owner: human_or_agent
+skill_mode: guidance
+stage: setup
+object: zero_field_files
+mechanism:
+  name: setup_initial_rans_fields_flat_plate
+  summary: Create initial field files for simpleFoam RANS flat plate case using reference
+    field values and adapting boundary conditions to mesh patches and user boundary
+    requirements.
+  target_entries: []
+  fields:
+  - U
+  - p
+  - k
+  - epsilon
+  - nut
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - empty
+  - wall
+  - patch
+  - symmetryPlane
+  - 2D
+  - flat_plate
+  error_types: []
+  log_patterns: []

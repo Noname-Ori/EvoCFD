@@ -1,0 +1,80 @@
+skill_mode: guidance
+apply_when:
+- OpenFOAM reports no solver for a field
+- validate_case_static detects missing fvSolution solver entries
+- validate_case_static detects invalid fvSolution solver/preconditioner tokens
+- residualControl references fields not present in solvers
+avoid_when: &id001
+- do not patch only the first missing field when related turbulence fields are also
+  present
+- do not delete existing working solver settings
+- do not rewrite regex solver groups such as "(p|pFinal)" into weaker separate entries
+  without evidence
+- do not generate unquoted regex-like dictionary keys when adding Final solver entries
+required_error_types:
+- missing_solver_entry
+- fvsolution_missing_solver
+- fvsolution_missing_final_solver
+- fvsolution_combined_solver_preconditioner_token
+- fvsolution_solver_preconditioner_incompatible
+required_tools:
+- inspect_openfoam_dict
+- validate_case_static
+allowed_tools:
+- inspect_case
+- inspect_openfoam_dict
+- read_openfoam_file
+- normalize_fvsolution_solver_blocks
+- patch_dictionary_block
+- patch_dictionary_entry
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: high
+  generalization_basis:
+  - fvSolution solvers block must cover fields solved by the case
+  required_context:
+    solvers: []
+    files:
+    - system/fvSolution
+    - 0/*
+    target_entries:
+    - solvers
+    physics_tags: []
+    error_types:
+    - missing_solver_entry
+    - fvsolution_missing_solver
+    - fvsolution_missing_final_solver
+    - fvsolution_combined_solver_preconditioner_token
+    - fvsolution_solver_preconditioner_incompatible
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: patch_dictionary_block
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: fvsolution_solver_entry_completion
+  summary: Patch missing system/fvSolution solver entries while preserving valid existing
+    groups and algorithm controls.
+  operation_kind: patch_dictionary_entry
+  primary_target_entry: solvers
+required_evidence:
+- system/fvSolution content
+- 0 field names
+- residualControl entries
+- solver log naming missing field solver
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

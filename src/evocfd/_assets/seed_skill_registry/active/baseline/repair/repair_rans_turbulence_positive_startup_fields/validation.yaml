@@ -1,0 +1,15 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- inspect_initial_fields identifies zero or near-zero turbulence internalField and
+  a positive same-field patch value
+- set_internal_field_from_boundary_value copies only that same-field value into internalField
+- boundary values, turbulence model, mesh, and transport properties are unchanged
+- validate_case_static passes after the copy
+- a short smoke run reaches End or gets past the previous turbulence divide FPE

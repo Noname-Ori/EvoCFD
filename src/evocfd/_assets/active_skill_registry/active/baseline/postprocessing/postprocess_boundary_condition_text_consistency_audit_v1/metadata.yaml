@@ -1,0 +1,68 @@
+skill_id: postprocess_boundary_condition_text_consistency_audit_v1
+name: Postprocess Boundary Condition Text Consistency Audit V1
+skill_type: postprocessing
+version: 1.0.0
+status: active
+created_at: '2026-08-06T09:36:20.049282+00:00'
+updated_at: '2026-08-06T09:36:20.049282+00:00'
+created_from:
+  source_type: seed_or_legacy_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - 0/U
+    - 0/p
+    - 0/nuTilda
+    - 0/nut
+    - constant/transportProperties
+    - constant/turbulenceProperties
+    - constant/polyMesh/boundary
+    - system/controlDict
+    - system/fvSolution
+    - system/fvSchemes
+    target_entries:
+    - boundaryField
+    - U outlet
+    - pressureInletOutletVelocity
+    - inletValue
+    - nuTilda inlet
+    - nuTilda top
+    - nuTilda outlet
+    - inletOutlet
+    - nut bottom
+    - nutLowReWallFunction
+    - calculated
+    - wall patch
+    - bottom
+    physics_tags:
+    - postprocess_reference_feedback
+    - physical_quality_mismatch
+    - wall_friction
+    - rans_wall_treatment
+    - boundary_layer
+    - boundary_conditions
+    error_types:
+    - postprocess_physical_reference_mismatch
+    - postprocess_reference_mismatch
+    log_patterns:
+    - postprocess_reference_mismatch
+    - postprocess_series_physical_mismatch
+    - computed_high
+    - computed_low
+    - constant_like_actual
+    - boundary conditions
+    - wall treatment
+    - wall shear
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []

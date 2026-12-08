@@ -1,0 +1,40 @@
+skill_id: setup_setup_apply_laplacianfoam_temperature_boundary_c_a63b7d
+skill_type: setup
+retrieval:
+  error_types:
+  - setup_openfoam_case
+  - boundary_field_anonymous_nested_patch_body
+  - dictionary_anonymous_nested_block
+  log_patterns: []
+  affected_files:
+  - 0/T
+  - system/controlDict
+  target_entries:
+  - application
+  - boundaryField
+  fields:
+  - T
+  solvers:
+  - laplacianFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - heat_conduction
+  - laplacian
+  - steady
+  - thermal
+  - 2d
+  - steady_state
+  mesh_conditions:
+  - patches:patch1,patch2,patch3,patch4
+  - patches:AMI1,AMI2,bottom,frontAndBack,left,right,top
+  task_tags:
+  - boundary_condition
+  - openfoam_case
+  - setup
+  - temperature_initialization
+  - structural_dictionary_repair
+negative_matches:
+  error_types: []
+  log_patterns: []

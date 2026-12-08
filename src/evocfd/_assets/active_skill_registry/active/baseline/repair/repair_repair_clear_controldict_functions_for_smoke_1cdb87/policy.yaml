@@ -1,0 +1,27 @@
+skill_mode: guidance
+apply_when:
+- The solver log contains 'Sample cell could not be found at position'
+- The error is fatal and prevents solver execution
+- The case is in an initial setup smoke test (not final production run)
+- The user has not explicitly indicated that function objects are required for validation
+avoid_when:
+- Do not clear individual function objects partially; clear the entire block to avoid
+  leftover dependencies
+- Do not re-add function objects without verifying mesh coverage of sample points/cell
+  zones
+- function objects are critical for final solution validation
+- user has explicitly requested specific function objects
+- do not edit protected mesh files
+- do not apply without matching current failure evidence
+required_error_types:
+- function_object_sample_cell_missing
+required_tools:
+- patch_dictionary_block
+allowed_tools:
+- analyze_solver_log
+- patch_dictionary_block
+- validate_case_static
+- run_openfoam_solver
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

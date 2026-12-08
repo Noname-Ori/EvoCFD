@@ -1,0 +1,170 @@
+{
+  "skill_id": "setup_rans_model_selection_guidance",
+  "skill_type": "setup",
+  "intent": "When setting up a RANS case, decide the turbulence model family before writing `constant/turbulenceProperties` and the `0/*` turbulence fields. Do not simply inherit the selected reference case model if the reference physics differs from the target physics.",
+  "retrieval_keys": {
+    "error_types": [],
+    "files": [],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "infer_patch_roles",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "normalize_turbulence_model_names",
+      "apply_komega_sst_rans_template",
+      "normalize_turbulence_transport_numerics",
+      "set_limit_temperature_startup_guard",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [],
+    "apply_when": [],
+    "fallback": {},
+    "automatic_adoption": null,
+    "scope": {
+      "level": "physics_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "OpenFOAM rhoSimpleFoam aerofoil tutorial uses kOmegaSST for external aero",
+        "Manual hard-case evidence showed internal-flow kEpsilon inheritance can destabilize external aero startup",
+        "RANS model contracts require companion fields, wallDist, fvSchemes, and fvSolution coverage"
+      ],
+      "required_context": {
+        "solvers": [
+          "rhoSimpleFoam",
+          "simpleFoam",
+          "pimpleFoam"
+        ],
+        "files": [
+          "constant/turbulenceProperties",
+          "constant/polyMesh/boundary",
+          "system/fvSchemes",
+          "system/fvSolution"
+        ],
+        "target_entries": [
+          "RAS/RASModel"
+        ],
+        "physics_tags": [
+          "rans",
+          "external_aero",
+          "airfoil",
+          "wing",
+          "separated_boundary_layer"
+        ],
+        "error_types": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [
+          "laminar_required",
+          "les_required"
+        ],
+        "error_types": []
+      }
+    },
+    "risk": null,
+    "mechanism": null,
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [],
+  "tool_plan": [
+    {
+      "action_id": "record-template-0:inspect_case",
+      "tool_name": "inspect_case",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-1:inspect_mesh_boundary",
+      "tool_name": "inspect_mesh_boundary",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-2:infer_patch_roles",
+      "tool_name": "infer_patch_roles",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-3:inspect_openfoam_dict",
+      "tool_name": "inspect_openfoam_dict",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-4:apply_komega_sst_rans_template",
+      "tool_name": "apply_komega_sst_rans_template",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-5:normalize_turbulence_transport_numerics",
+      "tool_name": "normalize_turbulence_transport_numerics",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-6:set_limit_temperature_startup_guard",
+      "tool_name": "set_limit_temperature_startup_guard",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-7:validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [],
+  "history": []
+}

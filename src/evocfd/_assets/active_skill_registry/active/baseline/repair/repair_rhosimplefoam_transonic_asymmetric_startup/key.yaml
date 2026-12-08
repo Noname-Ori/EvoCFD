@@ -1,0 +1,67 @@
+skill_id: repair_rhosimplefoam_transonic_asymmetric_startup
+skill_type: repair
+retrieval:
+  error_types:
+  - solver_numerical_instability
+  - floating_point_exception
+  - pressure_solver_stress
+  - thermo_fpe
+  - velocity_runaway
+  log_patterns:
+  - pressureControl
+  - p max
+  - p min
+  - time step continuity errors
+  - 'GAMG:  Solving for p'
+  - Floating point exception
+  - sigFpe
+  affected_files:
+  - system/fvSolution
+  - system/fvSchemes
+  - constant/fvOptions
+  - 0/U
+  - 0/p
+  - 0/T
+  - 0/e
+  - constant/thermophysicalProperties
+  target_entries:
+  - SIMPLE
+  - transonic
+  - solvers/p
+  - relaxationFactors
+  - limitVelocity
+  - div(phi,U)
+  - div(phi,e)
+  fields:
+  - U
+  - p
+  - T
+  - e
+  - rho
+  solvers:
+  - rhoSimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - compressible
+  - transonic
+  - supersonic
+  - jet
+  - nozzle
+  - external_aero
+  mesh_conditions: []
+  task_tags:
+  - repair
+  - rhoSimpleFoam
+  - transonic_startup
+  - compressible_startup
+  - numerical_stabilization
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

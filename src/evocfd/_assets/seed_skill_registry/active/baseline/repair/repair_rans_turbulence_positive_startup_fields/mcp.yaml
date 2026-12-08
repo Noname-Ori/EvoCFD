@@ -1,0 +1,18 @@
+allowed_tools:
+- inspect_initial_fields
+- run_openfoam_solver
+- set_internal_field_from_boundary_value
+- validate_case_static
+recommended_sequence:
+- set_internal_field_from_boundary_value
+- validate_case_static
+- run_openfoam_solver
+tool_constraints:
+  set_internal_field_from_boundary_value:
+    require_same_field_source: true
+    require_nonzero_source: true
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

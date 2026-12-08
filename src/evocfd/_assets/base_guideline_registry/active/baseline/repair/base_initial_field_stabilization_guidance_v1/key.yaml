@@ -1,0 +1,49 @@
+skill_id: base_initial_field_stabilization_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  - floating_point_exception
+  - startup_divergence
+  - startup_field_initialization
+  - initial_field_mismatch
+  - missing_file
+  - missing_field_file
+  - missing_initial_field_from_solver_entry
+  - invalid_internal_field_syntax
+  - field_dimension_mismatch
+  - inlet_velocity_initial_jump
+  - velocity_internal_field_exceeds_zero_boundary_values
+  log_patterns:
+  - internalField
+  - boundaryField
+  - dimensions
+  - uniform
+  - nonuniform
+  - bounding
+  - first time step
+  affected_files:
+  - 0/*
+  target_entries:
+  - internalField
+  - boundaryField
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - initial_fields
+  - numerical_stability
+  - protected_description_values
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

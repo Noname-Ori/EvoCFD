@@ -1,0 +1,14 @@
+allowed_tools:
+- inspect_control_dict_functions
+- remove_control_dict_functions
+- validate_case_static
+recommended_sequence:
+- inspect_control_dict_functions
+- remove_control_dict_functions
+- validate_case_static
+tool_constraints:
+  remove_control_dict_functions:
+    target_file: system/controlDict
+    default_target_entry: functions
+    forbidden_when:
+    - post_processing_required

@@ -1,0 +1,72 @@
+skill_id: base_compressible_rans_startup_divergence_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  - solver_numerical_instability
+  - floating_point_exception
+  - continuity_error_explosion
+  - bounded_field_values
+  log_patterns:
+  - pressureControl
+  - bounding
+  - Negative initial temperature
+  - Courant Number
+  - floating point exception
+  affected_files:
+  - 0/*
+  - constant/thermophysicalProperties
+  - constant/turbulenceProperties
+  - system/fvSchemes
+  - system/fvSolution
+  - system/controlDict
+  target_entries:
+  - initial_fields
+  - pressureControl
+  - relaxationFactors
+  - divSchemes
+  fields:
+  - U
+  - p
+  - rho
+  - T
+  - e
+  - h
+  - k
+  - epsilon
+  - omega
+  - nut
+  solvers:
+  - rhoSimpleFoam
+  - rhoPimpleFoam
+  - rhoCentralFoam
+  - sonicFoam
+  equation_families:
+  - compressible_flow
+  - pressure_velocity_coupling
+  - energy
+  - turbulence
+  matrix_types:
+  - compressible_flow
+  - turbulence_transport
+  mesh_features: []
+  physics_tags:
+  - compressible
+  - RANS
+  - transonic
+  - high_speed
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - numerical_stability
+  - startup_divergence
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  solvers:
+  - simpleFoam
+  physics_tags:
+  - incompressible

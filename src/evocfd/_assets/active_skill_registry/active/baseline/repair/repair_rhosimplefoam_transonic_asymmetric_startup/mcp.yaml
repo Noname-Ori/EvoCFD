@@ -1,0 +1,19 @@
+allowed_tools:
+- analyze_solver_log
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- inspect_openfoam_dict
+- read_openfoam_file
+- set_field_relaxation_factors
+- set_limit_velocity_startup_guard
+- set_limited_nonorthogonal_schemes
+- set_pressure_solver_fallback
+- summarize_residual_instability
+- validate_case_static
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

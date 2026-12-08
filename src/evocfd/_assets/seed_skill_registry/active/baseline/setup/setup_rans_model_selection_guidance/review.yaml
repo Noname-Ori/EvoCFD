@@ -1,0 +1,9 @@
+review:
+  risk_level: medium
+  review_required: true
+  rationale: RANS model selection is a physical modeling decision; use evidence and
+    keep it in setup when possible.
+  damage_checks:
+  - Ensure user did not request a different turbulence model.
+  - Ensure boundary conditions were not changed by this skill.
+  - Ensure companion model files are complete after model selection.

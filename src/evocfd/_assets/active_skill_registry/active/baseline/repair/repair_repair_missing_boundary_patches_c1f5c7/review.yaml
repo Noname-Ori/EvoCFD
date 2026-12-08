@@ -1,0 +1,37 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment shows a successful repair using reconcile_boundary_fields
+      to fix missing mesh patches in zero field files. The error type is boundary_field_inconsistent
+      with missing patches. The repair is generic and replayable via guidance.
+    segment_id: tmr-workflow-bfstm r-001:repair:0
+merged_candidates:
+- proposal_id: proposal-repair_repair_boundary_inconsistency_reconcile_b56d96-cc974995
+  candidate_skill_id: repair_repair_boundary_inconsistency_reconcile_b56d96
+  similarity: 0.7222222222222222
+  source_trace_ids:
+  - tmr-workflow-2dml-004
+  created_at: '2026-06-20T15:29:10.043989+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_missing_boundary_patches_reconcile_e39af6-3efc3f7b
+  candidate_skill_id: repair_repair_missing_boundary_patches_reconcile_e39af6
+  similarity: 0.7428571428571429
+  source_trace_ids:
+  - e2e-tmr-2danw-20260621-batch003
+  created_at: '2026-06-21T08:48:51.823734+00:00'
+  diagnostics: []

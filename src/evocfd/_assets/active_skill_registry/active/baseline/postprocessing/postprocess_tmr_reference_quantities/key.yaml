@@ -1,0 +1,63 @@
+skill_id: postprocess_tmr_reference_quantities
+skill_type: postprocessing
+retrieval:
+  error_types:
+  - function_object_missing
+  - postprocessing_missing
+  - reference_quantity_requested
+  - postprocess_reference_mismatch
+  log_patterns:
+  - postprocess_requests
+  - tmr_reference_compare
+  - missing_inputs
+  - reference_spec
+  affected_files:
+  - system/controlDict
+  - postProcessing
+  - constant/polyMesh/boundary
+  target_entries:
+  - postprocess_requests
+  - reference_spec
+  - target_ids
+  - required_inputs
+  - wall_cp_cf
+  - force_coefficients
+  - line_profiles
+  fields:
+  - Cf
+  - Cp
+  - wallShearStress
+  - yPlus
+  - U
+  - p
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - airfoil
+  - wing
+  - flat_plate
+  - bump
+  - hump
+  - channel
+  - asbl
+  - boundary_layer
+  - jet
+  - rans
+  mesh_conditions: []
+  task_tags:
+  - postprocessing
+  - postprocess_requests
+  - tmr
+  - validation
+  - reference_quantities
+  - openfoam
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

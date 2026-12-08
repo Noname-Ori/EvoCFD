@@ -1,0 +1,206 @@
+{
+  "skill_id": "repair_simplefoam_pressure_gamg_startup_runaway",
+  "skill_type": "repair",
+  "intent": "Repair `simpleFoam` smoke-startup failures where pressure continuity and the",
+  "retrieval_keys": {
+    "error_types": [
+      "floating_point_exception",
+      "numerical_instability"
+    ],
+    "files": [
+      "system/fvSolution",
+      "system/fvSchemes",
+      "0/p"
+    ],
+    "target_entries": [
+      "solvers/p",
+      "solvers/pFinal",
+      "SIMPLE/nNonOrthogonalCorrectors",
+      "relaxationFactors/fields/p"
+    ],
+    "fields": [
+      "p"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "GAMG:  Solving for p",
+      "No Iterations 1000",
+      "time step continuity errors",
+      "Foam::sigFpe::sigHandler"
+    ],
+    "equation_families": [
+      "pressure"
+    ],
+    "matrix_types": [
+      "symmetric"
+    ],
+    "mesh_features": [],
+    "physics_tags": [
+      "incompressible_steady_rans"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "numerical_stabilization",
+      "pressure_solver_fallback",
+      "pressure_continuity_runaway"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [],
+    "allowed_tools": [
+      "analyze_solver_log",
+      "run_openfoam_solver",
+      "set_limited_nonorthogonal_schemes",
+      "set_pressure_solver_fallback",
+      "set_simple_numerical_stabilization",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not apply to rhoSimpleFoam or transonic compressible startup",
+      "do not use asymmetric pressure fallback for simpleFoam",
+      "do not change non-pressure transport solver blocks on the first pressure-primary repair",
+      "do not alter physical boundary values or mesh files",
+      "do not copy settings from non-tutorial holdout cases"
+    ],
+    "apply_when": [
+      "the current solver is simpleFoam",
+      "runtime evidence shows pressure-primary startup runaway",
+      "pressure GAMG blocks exist in system/fvSolution",
+      "pressure continuity or p linear-solver iterations are the first catastrophic signal"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "bounded_numerical_mechanism"
+      ],
+      "required_context": {
+        "solvers": [
+          "simpleFoam"
+        ],
+        "files": [
+          "system/fvSolution",
+          "system/fvSchemes"
+        ],
+        "target_entries": [
+          "solvers/p",
+          "solvers/pFinal",
+          "SIMPLE/nNonOrthogonalCorrectors",
+          "relaxationFactors/fields/p"
+        ],
+        "physics_tags": [
+          "incompressible_steady_rans"
+        ],
+        "error_types": [
+          "floating_point_exception",
+          "numerical_instability"
+        ],
+        "log_patterns": [
+          "GAMG:  Solving for p",
+          "No Iterations 1000",
+          "time step continuity errors",
+          "Foam::sigFpe::sigHandler"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [
+          "rhoSimpleFoam",
+          "rhoCentralFoam"
+        ],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [
+          "compressible_transonic"
+        ],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "high",
+      "mutation_type": "change_solver_controls",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "simplefoam_pressure_gamg_startup_stabilization",
+      "summary": "Repair pressure-primary simpleFoam startup runaway with symmetric pressure solver fallback and bounded SIMPLE controls.",
+      "operation_kind": "bounded_pressure_solver_repair",
+      "primary_target_entry": "system/fvSolution/solvers/p"
+    },
+    "required_evidence": [
+      "solver application is simpleFoam",
+      "failing solver log tail or analyze_solver_log output",
+      "pressure GAMG block inventory from system/fvSolution",
+      "p high iterations, pressure solver stress, or huge continuity error",
+      "current SIMPLE controls and relaxation factors"
+    ],
+    "anti_conditions": [
+      "compressible solver family",
+      "transport-primary failure as first signal",
+      "final accuracy or convergence study",
+      "physical initial-value tuning without explicit user permission"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not apply to rhoSimpleFoam or transonic compressible startup",
+    "do not use asymmetric pressure fallback for simpleFoam",
+    "do not change non-pressure transport solver blocks on the first pressure-primary repair",
+    "do not alter physical boundary values or mesh files",
+    "do not copy settings from non-tutorial holdout cases"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "record-template-0:set_pressure_solver_fallback",
+      "tool_name": "set_pressure_solver_fallback",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-1:set_simple_numerical_stabilization",
+      "tool_name": "set_simple_numerical_stabilization",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-2:set_limited_nonorthogonal_schemes",
+      "tool_name": "set_limited_nonorthogonal_schemes",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static is clean or all fatal findings are addressed before numerical stabilization",
+    "set_pressure_solver_fallback patches only pressure GAMG blocks and uses symmetric PCG/DIC fallback",
+    "set_simple_numerical_stabilization may be used only after runtime pressure-runaway evidence",
+    "set_limited_nonorthogonal_schemes may be used only as bounded scheme protection, not physical tuning",
+    "a short simpleFoam smoke run reaches End or makes clear progress without the same pressure GAMG continuity runaway",
+    "after a smoke attempt, compare pressure iterations, continuity error, and fatal stack before and after the edit"
+  ],
+  "history": []
+}

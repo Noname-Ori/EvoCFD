@@ -1,0 +1,14 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After applying boundary conditions, run reconcile_boundary_fields with apply_missing=true
+  to ensure all mesh patches are covered
+- Run validate_case_static and confirm no findings
+- After reconstruction, run validate_case_static to ensure no remaining structural
+  errors and that boundary patches are fully covered.

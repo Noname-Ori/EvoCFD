@@ -1,0 +1,22 @@
+score:
+  current: 100
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 25
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 146
+  failure: 4
+  policy_rejected: 0
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: tmr-postprocess-screening-001_2dzp-r01
+  outcome: success
+  score_delta: 8
+  token_delta: null

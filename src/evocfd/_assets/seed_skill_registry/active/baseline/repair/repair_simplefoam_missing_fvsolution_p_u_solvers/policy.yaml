@@ -1,0 +1,63 @@
+skill_mode: guidance
+apply_when: []
+avoid_when:
+- do not edit constant/polyMesh files
+- do not add solver entries for fields that are absent from the current 0/ directory
+- do not omit k, epsilon, omega, or related turbulence fields when current 0/ files
+  or residualControl require them
+- do not use this skill for scalarTransportFoam T solver entries
+- do not use GAMG blindly when AMI assembled-matrix bad_cast evidence is present
+required_error_types:
+- missing_fvsolution_entry
+required_tools:
+- read_openfoam_file
+- inspect_openfoam_dict
+- patch_dictionary_block
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- read_openfoam_file
+- validate_case_static
+scope:
+  level: exact_signature
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - simpleFoam
+    files:
+    - system/fvSolution
+    target_entries:
+    - solvers/p
+    - solvers/U
+    - solvers/k
+    - solvers/epsilon
+    - solvers/omega
+    physics_tags: []
+    error_types:
+    - missing_fvsolution_entry
+    log_patterns:
+    - Entry 'p' not found in dictionary "system/fvSolution/solvers"
+    - Entry 'U' not found in dictionary "system/fvSolution/solvers"
+    - Entry 'k' not found in dictionary "system/fvSolution/solvers"
+    - Entry 'epsilon' not found in dictionary "system/fvSolution/solvers"
+    - Entry 'omega' not found in dictionary "system/fvSolution/solvers"
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: high
+  mutation_type: change_solver_controls
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism: {}
+required_evidence: []
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

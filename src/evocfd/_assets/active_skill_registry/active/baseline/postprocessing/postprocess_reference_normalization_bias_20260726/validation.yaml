@@ -1,0 +1,13 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Check convergence_assessment first.
+- Inspect reference_spec actual normalization and current field/boundary values.
+- Patch only directly evidenced normalization or freestream consistency issues.
+- Rerun postprocess comparison and render visualization.

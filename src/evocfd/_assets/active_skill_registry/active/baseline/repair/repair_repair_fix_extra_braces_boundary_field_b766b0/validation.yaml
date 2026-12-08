@@ -1,0 +1,13 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Run validate_case_static after repair to confirm no new static issues
+- After adding the entry, run validate_case_static to ensure no new dictionary errors.
+- Optionally inspect the modified 0/p with inspect_openfoam_dict to confirm the entry
+  is present.

@@ -1,0 +1,47 @@
+skill_id: repair_simplefoam_pressure_gamg_startup_runaway
+skill_type: repair
+retrieval:
+  error_types:
+  - floating_point_exception
+  - numerical_instability
+  log_patterns:
+  - 'GAMG:  Solving for p'
+  - No Iterations 1000
+  - time step continuity errors
+  - Foam::sigFpe::sigHandler
+  affected_files:
+  - system/fvSolution
+  - system/fvSchemes
+  - 0/p
+  target_entries:
+  - solvers/p
+  - solvers/pFinal
+  - SIMPLE/nNonOrthogonalCorrectors
+  - relaxationFactors/fields/p
+  fields:
+  - p
+  solvers:
+  - simpleFoam
+  equation_families:
+  - pressure
+  matrix_types:
+  - symmetric
+  mesh_features: []
+  physics_tags:
+  - incompressible_steady_rans
+  mesh_conditions: []
+  task_tags:
+  - numerical_stabilization
+  - pressure_solver_fallback
+  - pressure_continuity_runaway
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns:
+  - rhoSimpleFoam
+  - rhoCentralFoam
+  - transonic

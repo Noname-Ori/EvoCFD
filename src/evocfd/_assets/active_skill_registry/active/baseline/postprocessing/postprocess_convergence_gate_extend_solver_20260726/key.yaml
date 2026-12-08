@@ -1,0 +1,46 @@
+skill_id: postprocess_convergence_gate_extend_solver_20260726
+skill_type: postprocessing
+retrieval:
+  error_types:
+  - postprocess_reference_mismatch
+  - postprocess_physical_reference_mismatch
+  log_patterns:
+  - postprocess_reference_mismatch
+  - not_converged
+  - convergence_assessment
+  - extend_or_continue_solver_before_physical_repair
+  affected_files:
+  - system/controlDict
+  target_entries:
+  - postprocess_quality_feedback
+  - convergence_assessment
+  - endTime
+  - writeInterval
+  fields:
+  - p
+  - U
+  - k
+  - epsilon
+  - omega
+  - nuTilda
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - postprocess_reference_feedback
+  - convergence_not_converged
+  - convergence_uncertain
+  mesh_conditions: []
+  task_tags:
+  - postprocess_feedback
+  - postprocess_repair
+  - convergence_gate
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

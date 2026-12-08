@@ -1,0 +1,24 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static is clean or all fatal findings are addressed before numerical
+  stabilization
+- initialize_positive_thermo_internal_energy is used only for non-positive or deterministically
+  inconsistent 0/e
+- set_pressure_solver_fallback uses matrix_type=asymmetric when pressure matrix evidence
+  rejects PCG/DIC
+- set_limit_velocity_startup_guard writes only constant/fvOptions and leaves physical
+  boundary and initial values unchanged
+- set_limited_nonorthogonal_schemes targets compressible pressure/energy/velocity
+  convection entries rather than rewriting all fvSchemes
+- set_field_relaxation_factors is secondary and field-specific, not a blanket move
+  to extreme damping
+- a short rhoSimpleFoam smoke run reaches End without FPE
+- after a smoke pass, summarize pressure range, continuity errors, and velocity-limiter
+  activity separately from pass/fail

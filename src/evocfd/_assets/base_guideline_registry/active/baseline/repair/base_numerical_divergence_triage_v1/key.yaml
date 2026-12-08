@@ -1,0 +1,68 @@
+skill_id: base_numerical_divergence_triage_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  - solver_numerical_instability
+  - floating_point_exception
+  - divergence
+  - nan
+  - continuity_error_explosion
+  - bounded_field_values
+  log_patterns:
+  - floating point exception
+  - continuity error
+  - Courant Number
+  - bounding
+  affected_files:
+  - 0/*
+  - system/fvSchemes
+  - system/fvSolution
+  - constant/*
+  target_entries:
+  - initial_fields
+  - divSchemes
+  - relaxationFactors
+  fields:
+  - U
+  - p
+  - p_rgh
+  - rho
+  - T
+  - e
+  - h
+  - k
+  - epsilon
+  - omega
+  - nut
+  - nuTilda
+  - alphat
+  - alpha
+  solvers: []
+  equation_families:
+  - momentum
+  - pressure
+  - density
+  - energy
+  - turbulence
+  - phase_fraction
+  matrix_types:
+  - transient_transport
+  - pressure_velocity_coupling
+  - compressible_flow
+  - turbulence_transport
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - numerical_stability
+  - triage
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,13 @@
+allowed_tools:
+- analyze_solver_log
+- patch_boundary_field
+- run_openfoam_solver
+- validate_case_static
+recommended_sequence:
+- patch_boundary_field
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

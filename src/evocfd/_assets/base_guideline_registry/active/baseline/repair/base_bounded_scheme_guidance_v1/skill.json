@@ -1,0 +1,158 @@
+{
+  "skill_id": "base_bounded_scheme_guidance_v1",
+  "skill_type": "repair",
+  "intent": "After numerical instability is observed and tied to convective, turbulence, or phase transport schemes, use bounded, limited, or more dissipative schemes as a targeted smoke-test stabilization.",
+  "retrieval_keys": {
+    "error_types": [
+      "numerical_instability",
+      "solver_numerical_instability",
+      "floating_point_exception",
+      "bounded_field_values",
+      "divergence",
+      "continuity_error_explosion",
+      "turbulence_bounding_fpe"
+    ],
+    "files": [
+      "system/fvSchemes"
+    ],
+    "target_entries": [
+      "divSchemes",
+      "laplacianSchemes",
+      "snGradSchemes"
+    ],
+    "fields": [
+      "U",
+      "k",
+      "epsilon",
+      "omega",
+      "nuTilda",
+      "alpha"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "floating point exception",
+      "Courant Number",
+      "bounding",
+      "bounding k",
+      "bounding epsilon"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "bounded_schemes",
+      "numerical_stability"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "numerical_instability",
+      "bounded_field_values",
+      "divergence"
+    ],
+    "required_tools": [
+      "inspect_openfoam_dict",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "patch_dictionary_entry",
+      "set_limited_nonorthogonal_schemes",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not replace stable reference schemes without evidence",
+      "do not apply one scheme to incompatible fields",
+      "do not use this during setup before a runtime instability or explicit missing-scheme diagnostic"
+    ],
+    "apply_when": [
+      "convection-related instability appears",
+      "turbulence or phase fields are repeatedly bounded",
+      "diagnostic recommends limited or upwind schemes"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "bounded schemes are solver and field dependent"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/fvSchemes"
+        ],
+        "target_entries": [
+          "divSchemes",
+          "laplacianSchemes",
+          "snGradSchemes"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "numerical_instability",
+          "bounded_field_values",
+          "divergence"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "patch_dictionary_block",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "bounded_scheme_stabilization",
+      "summary": "Patch fvSchemes toward bounded or limited forms when numerical evidence supports more dissipative discretization.",
+      "operation_kind": "patch_dictionary_block",
+      "primary_target_entry": "divSchemes"
+    },
+    "required_evidence": [
+      "solver log bounding records",
+      "Courant or continuity behavior",
+      "fvSchemes current entries",
+      "mesh nonorthogonality evidence"
+    ],
+    "anti_conditions": [
+      "do not replace stable reference schemes without evidence",
+      "do not apply one scheme to incompatible fields",
+      "do not use this during setup before a runtime instability or explicit missing-scheme diagnostic"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not replace stable reference schemes without evidence",
+    "do not apply one scheme to incompatible fields",
+    "do not use this during setup before a runtime instability or explicit missing-scheme diagnostic"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}

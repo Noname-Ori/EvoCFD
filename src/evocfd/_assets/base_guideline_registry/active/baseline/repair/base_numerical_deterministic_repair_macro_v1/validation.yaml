@@ -1,0 +1,19 @@
+success_criteria:
+  static:
+  - static or legality validation succeeds after modifying actions
+  execution:
+  - next solver attempt is permitted only after validation
+evidence_required:
+- numerical_diagnostic_report
+- recommended_mcp_actions
+- adopted_skill_id
+- mcp_results
+- after_validation
+protocol:
+- Record the diagnostic status, recommended tools, and adopted skill id before dispatching
+  actions.
+- Dispatch only MCP actions from the deterministic numerical allowlist.
+- Run validate_case_static or validate_case_modification_legality before the next
+  solver attempt.
+- If any action fails, stop the direct numerical repair path and fall back to the
+  normal repair loop.

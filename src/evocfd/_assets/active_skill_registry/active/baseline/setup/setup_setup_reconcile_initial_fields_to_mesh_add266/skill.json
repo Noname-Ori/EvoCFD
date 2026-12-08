@@ -1,0 +1,320 @@
+{
+  "skill_id": "setup_setup_reconcile_initial_fields_to_mesh_add266",
+  "skill_type": "setup",
+  "intent": "This skill ensures that initial field files (0/U, 0/p, 0/k, 0/epsilon, 0/nut) have boundary patches covering all patches in the mesh after constructing a case from a reference. It uses the reconcile_boundary_fields tool to add missing patches with appropriate boundary types inferred from the mesh and the reference field templates.",
+  "retrieval_keys": {
+    "error_types": [
+      "setup_openfoam_case",
+      "boundary_patch_type_mismatch",
+      "boundary_field_anonymous_nested_patch_body",
+      "dictionary_anonymous_nested_block"
+    ],
+    "files": [
+      "0/U",
+      "0/epsilon",
+      "0/k",
+      "0/nut",
+      "0/p",
+      "constant/polyMesh/boundary",
+      "system/controlDict",
+      "system/fvOptions",
+      "0/omega",
+      "0/nuTilda",
+      "constant/transportProperties",
+      "constant/turbulenceProperties"
+    ],
+    "target_entries": [
+      "application",
+      "boundaryField",
+      "porosity1",
+      "0/U",
+      "0/k",
+      "0/nut",
+      "0/omega",
+      "0/p",
+      "constant/transportProperties",
+      "nu"
+    ],
+    "fields": [
+      "U",
+      "epsilon",
+      "k",
+      "nut",
+      "p",
+      "omega",
+      "nuTilda"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "mesh patch .* has type empty, but field patch .* uses type calculated; expected empty"
+    ],
+    "equation_families": [
+      "RANS",
+      "incompressible"
+    ],
+    "matrix_types": [],
+    "mesh_features": [
+      "boundary_mismatch",
+      "2D",
+      "empty",
+      "inlet",
+      "outlet",
+      "wall",
+      "empty patches",
+      "inlet patch",
+      "outlet patch",
+      "wall patch",
+      "patch",
+      "back",
+      "front",
+      "wing"
+    ],
+    "physics_tags": [
+      "external_flow",
+      "incompressible",
+      "rans",
+      "steady",
+      "turbulent",
+      "2d",
+      "high_reynolds",
+      "internal_flow"
+    ],
+    "mesh_conditions": [
+      "patches:back,bottom,front,inlet,outlet,top",
+      "2D mesh",
+      "patches include front/back (empty)",
+      "patches include inlet (patch)",
+      "patches include outlet (patch)",
+      "patches include wing (wall)",
+      "patches:back,front,inlet,outlet,wing",
+      "at least one inlet, outlet, wall, and empty patch present",
+      "mesh has empty patches, e.g., front and back",
+      "patches:wing,inlet,outlet,front,back"
+    ],
+    "task_tags": [
+      "case_construction",
+      "initial_field_reconciliation",
+      "openfoam_case",
+      "setup",
+      "field_initialization",
+      "initial_fields",
+      "cleanup_reference_files",
+      "boundary_patching",
+      "initial_field_setup",
+      "setup_openfoam_case"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "setup_openfoam_case",
+      "boundary_patch_type_mismatch",
+      "boundary_field_anonymous_nested_patch_body",
+      "dictionary_anonymous_nested_block"
+    ],
+    "required_tools": [
+      "reconcile_boundary_fields",
+      "infer_patch_roles",
+      "inspect_mesh_boundary",
+      "validate_case_static",
+      "remove_dictionary_block",
+      "create_field_file",
+      "inspect_case",
+      "patch_dictionary_entry"
+    ],
+    "allowed_tools": [
+      "infer_patch_roles",
+      "inspect_mesh_boundary",
+      "reconcile_boundary_fields",
+      "validate_case_static",
+      "inspect_case",
+      "sort_poly_mesh_boundary_by_start_face",
+      "validate_openfoam_file_content",
+      "write_openfoam_file",
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "remove_dictionary_block",
+      "patch_boundary_field",
+      "create_field_file",
+      "patch_dictionary_block",
+      "patch_dictionary_entry"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not modify mesh files",
+      "Do not remove user-specified boundary conditions without confirmation",
+      "no_initial_field_files",
+      "no_mesh",
+      "Do not edit mesh files (constant/polyMesh/points, faces, etc.).",
+      "Do not overwrite existing valid field files without user confirmation.",
+      "Do not use absolute paths; always use case-relative paths.",
+      "Do not use variable placeholders (e.g., $turbulentKE) in field files; use concrete numerical values.",
+      "compressible solver",
+      "non-Newtonian transport model",
+      "user provides custom field files with explicit patch types",
+      "Do not edit constant/polyMesh files",
+      "Do not hardcode physical values (velocity, turbulence) without user confirmation; use placeholders and warn.",
+      "mesh not present",
+      "solver is not simpleFoam",
+      "Do not manually edit patches when the tool can fix them automatically.",
+      "Do not modify mesh files.",
+      "Do not remove or rename the nut file.",
+      "field is not nut",
+      "mesh has no empty patches",
+      "the mismatch is not a simple type substitution (e.g., missing patches require manual value assignment)",
+      "Do not remove blocks that are required by the solver or other physics models.",
+      "Do not remove blocks without confirming the user intent does not need them.",
+      "Do not remove the entire fvOptions file; only remove individual blocks that are confirmed irrelevant.",
+      "The block is referenced by other function objects or dictionaries.",
+      "The block is required for the solver (e.g., explicitSource for energy equation).",
+      "The user intent explicitly includes porous, MRF, or source terms.",
+      "Do not include outer braces '{}' in patch_body; only provide the key-value entries directly.",
+      "do not edit mesh files",
+      "do not overwrite existing field files without backup",
+      "do not set boundary conditions that conflict with wall functions for k, omega, nut on wing",
+      "front/back are not empty",
+      "mesh patches missing any of the required patches"
+    ],
+    "apply_when": [
+      "Mesh is present in constant/polyMesh",
+      "Initial field files are present in 0/ directory",
+      "Case was constructed from a reference case with different boundary patches",
+      "Case has mesh at constant/polyMesh.",
+      "simpleFoam is the solver application.",
+      "Turbulence model is RAS kOmegaSST.",
+      "Case is 2D with empty front and back patches.",
+      "User has not provided explicit field files.",
+      "Mesh boundary is available and patches have been inspected",
+      "User boundary requirements have been provided or inferred from patch names",
+      "Case contains 0/nut file.",
+      "validate_case_static reports boundary_patch_type_mismatch for 0/nut with expected field type 'empty' for mesh patches of type 'empty'.",
+      "Mesh includes patches of type 'empty' (e.g., front and back).",
+      "The case has been constructed from a reference case and the fvOptions file exists.",
+      "The physics intent is known from the user request (physics_tags).",
+      "The agent has inspected the fvOptions file to list all blocks and their types.",
+      "agent has identified the need to modify a boundary patch in a field file",
+      "mesh is present at constant/polyMesh",
+      "constant/transportProperties exists with transportModel Newtonian",
+      "constant/turbulenceProperties exists with RASModel kOmegaSST",
+      "system/controlDict has application simpleFoam"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "reconcile_initial_boundary_fields",
+      "summary": "Use reconcile_boundary_fields with apply_missing=true to add missing boundary patches to initial field files, matching the mesh boundary.",
+      "target_entries": [
+        "boundaryField"
+      ],
+      "fields": [
+        "U",
+        "p",
+        "k",
+        "epsilon",
+        "nut"
+      ],
+      "solvers": [
+        "simpleFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [
+        "boundary_mismatch"
+      ],
+      "error_types": [],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not modify mesh files",
+    "Do not remove user-specified boundary conditions without confirmation",
+    "no_initial_field_files",
+    "no_mesh",
+    "Do not edit mesh files (constant/polyMesh/points, faces, etc.).",
+    "Do not overwrite existing valid field files without user confirmation.",
+    "Do not use absolute paths; always use case-relative paths.",
+    "Do not use variable placeholders (e.g., $turbulentKE) in field files; use concrete numerical values.",
+    "compressible solver",
+    "non-Newtonian transport model",
+    "user provides custom field files with explicit patch types",
+    "Do not edit constant/polyMesh files",
+    "Do not hardcode physical values (velocity, turbulence) without user confirmation; use placeholders and warn.",
+    "mesh not present",
+    "solver is not simpleFoam",
+    "Do not manually edit patches when the tool can fix them automatically.",
+    "Do not modify mesh files.",
+    "Do not remove or rename the nut file.",
+    "field is not nut",
+    "mesh has no empty patches",
+    "the mismatch is not a simple type substitution (e.g., missing patches require manual value assignment)",
+    "Do not remove blocks that are required by the solver or other physics models.",
+    "Do not remove blocks without confirming the user intent does not need them.",
+    "Do not remove the entire fvOptions file; only remove individual blocks that are confirmed irrelevant.",
+    "The block is referenced by other function objects or dictionaries.",
+    "The block is required for the solver (e.g., explicitSource for energy equation).",
+    "The user intent explicitly includes porous, MRF, or source terms.",
+    "Do not include outer braces '{}' in patch_body; only provide the key-value entries directly.",
+    "do not edit mesh files",
+    "do not overwrite existing field files without backup",
+    "do not set boundary conditions that conflict with wall functions for k, omega, nut on wing",
+    "front/back are not empty",
+    "mesh patches missing any of the required patches"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "record-template-0:reconcile_boundary_fields",
+      "tool_name": "reconcile_boundary_fields",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-1:validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "Run validate_case_static after reconciliation",
+    "Check that all field files have boundary patches for every mesh patch",
+    "Ensure no missing patch errors in OpenFOAM log",
+    "Run validate_case_static after field writing.",
+    "Verify that reconcile_boundary_fields reports no missing patches for all active fields.",
+    "Inspect mesh boundary to confirm patch names and types match field entries.",
+    "After writing fields, run reconcile_boundary_fields with apply_missing=true to ensure all mesh patches are covered",
+    "Run validate_case_static to catch any syntax or consistency errors",
+    "Verify that the solver starts without fatal patch errors",
+    "After executing the tool_plan, validate_case_static must return no findings.",
+    "If any findings remain, inspect the findings; if they are not related to empty patches and nut, do not retry.",
+    "After removing blocks, run validate_case_static to ensure no missing dependencies.",
+    "Check that the fvOptions file still contains valid OpenFOAM syntax.",
+    "If the file becomes empty, you may optionally delete it, but it is harmless to leave an empty file.",
+    "After using patch_boundary_field, run validate_case_static to confirm no anonymous nested block or other errors.",
+    "Run simpleFoam and check for solver completion without floating-point exceptions or NaN."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 42.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

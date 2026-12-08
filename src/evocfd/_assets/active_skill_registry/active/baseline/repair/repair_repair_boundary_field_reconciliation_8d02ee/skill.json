@@ -1,0 +1,137 @@
+{
+  "skill_id": "repair_repair_boundary_field_reconciliation_8d02ee",
+  "skill_type": "repair",
+  "intent": "Reconcile the boundaryField of a field file (e.g., 0/T) against the mesh boundary patches. This ensures every mesh patch has a corresponding entry in the field's boundaryField and no extra patches are present, preventing static validation failures and solver startup errors.",
+  "retrieval_keys": {
+    "error_types": [
+      "boundary_field_inconsistent",
+      "missing_boundary_field"
+    ],
+    "files": [
+      "0/T",
+      "0/cellToRegion"
+    ],
+    "target_entries": [
+      "boundaryField"
+    ],
+    "fields": [
+      "T",
+      "cellToRegion"
+    ],
+    "solvers": [
+      "laplacianFoam"
+    ],
+    "log_patterns": [
+      "field contains patches not present in mesh: cyclicAMI",
+      "field file has no parseable boundaryField: 0/cellToRegion",
+      "field is missing mesh patches: solid1_b_bottom, solid1_b_frontAndBack, solid1_bottom, solid1_frontAndBack, solid2_b_frontAndBack, solid2_b_top, solid2_frontAndBack, solid2_top",
+      "missing mesh patches"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "cyclicAMI",
+      "empty",
+      "patch",
+      "wall"
+    ],
+    "physics_tags": [
+      "conduction",
+      "cyclicAMI",
+      "multi_region",
+      "steady",
+      "thermal"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "boundary_field_inconsistent"
+    ],
+    "required_tools": [
+      "reconcile_boundary_fields"
+    ],
+    "allowed_tools": [
+      "inspect_mesh_boundary",
+      "read_openfoam_file",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not delete the field file",
+      "do not edit the mesh boundary file (constant/polyMesh/boundary)",
+      "do not modify the internalField or dimensions of the field",
+      "the field file is not a standard OpenFOAM field (e.g., 0/cellToRegion)",
+      "the field is not a volume field (e.g., a surface field)",
+      "the mesh boundary file is missing or unreadable"
+    ],
+    "apply_when": [
+      "static validation has identified boundary_field_inconsistent for a field file",
+      "the mesh boundary information is available (inspect_mesh_boundary success)",
+      "the field file is a volume field with a boundaryField block"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "boundary_field_reconciliation",
+      "summary": "Reconcile a field’s boundaryField patches against the mesh boundary: add missing patches with inferred types and remove extra patches not present in the mesh.",
+      "target_entries": [
+        "boundaryField"
+      ],
+      "fields": [
+        "T"
+      ],
+      "solvers": [
+        "laplacianFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [
+        "patch",
+        "cyclicAMI",
+        "empty",
+        "wall"
+      ],
+      "error_types": [
+        "boundary_field_inconsistent"
+      ],
+      "log_patterns": [
+        "missing mesh patches"
+      ]
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not delete the field file",
+    "do not edit the mesh boundary file (constant/polyMesh/boundary)",
+    "do not modify the internalField or dimensions of the field",
+    "the field file is not a standard OpenFOAM field (e.g., 0/cellToRegion)",
+    "the field is not a volume field (e.g., a surface field)",
+    "the mesh boundary file is missing or unreadable"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "call validate_case_static after reconciliation to confirm the boundary_field_inconsistent error is resolved",
+    "check that no new fatal errors are introduced",
+    "warnings about non-standard fields (e.g., cellToRegion) are acceptable and should not trigger re‑repair"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 54.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+skill_mode: guidance
+apply_when:
+- Case uses compressible thermophysical properties and 0/e is missing, non-positive,
+  or inconsistent with existing 0/T evidence.
+avoid_when:
+- Do not invent Cp, Cv, molecular weight, or e values in the LLM plan.
+- Do not change user-specified T, p, thermophysical constants, mesh, or turbulence
+  model.
+required_error_types: []
+required_tools:
+- validate_case_static
+allowed_tools:
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- inspect_case
+- inspect_openfoam_dict
+- read_openfoam_file
+- reconcile_boundary_fields
+- reconcile_perfect_gas_energy_temperature
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: high
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    - rhoPimpleFoam
+    - rhoCentralFoam
+    - sonicFoam
+    files:
+    - constant/thermophysicalProperties
+    - 0/e
+    - 0/T
+    - 0/p
+    target_entries:
+    - thermoType
+    - equationOfState
+    - sensibleInternalEnergy
+    - internalField
+    - boundaryField
+    physics_tags:
+    - compressible
+    - perfectGas
+    - thermophysical
+    - transonic
+    - supersonic
+    error_types:
+    - thermo_energy_temperature_inconsistent
+    - thermo_internal_energy_nonpositive
+    - missing_model_required_initial_fields
+    - missing_initial_field_from_solver_entry
+    - solver_numerical_instability
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: change_physics_model
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism: {}
+required_evidence:
+- constant/thermophysicalProperties
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

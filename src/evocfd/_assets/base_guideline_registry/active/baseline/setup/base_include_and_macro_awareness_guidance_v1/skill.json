@@ -1,0 +1,138 @@
+{
+  "skill_id": "base_include_and_macro_awareness_guidance_v1",
+  "skill_type": "setup",
+  "intent": "When OpenFOAM files use local include, includeEtc ./..., or macro references, treat referenced local files and same-file macro definitions as part of the effective file content before editing.",
+  "retrieval_keys": {
+    "error_types": [
+      "dictionary_parse_error",
+      "missing_entry",
+      "boundary_field_inconsistent"
+    ],
+    "files": [
+      "0/*",
+      "system/*",
+      "constant/*"
+    ],
+    "target_entries": [
+      "#include",
+      "$macro"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "program_coupling",
+      "include",
+      "macro"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "dictionary_parse_error",
+      "missing_entry",
+      "boundary_field_inconsistent"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "inspect_openfoam_dict"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "read_openfoam_file",
+      "inspect_openfoam_dict",
+      "patch_dictionary_entry",
+      "patch_dictionary_block",
+      "patch_boundary_field",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not patch caller and included owner with conflicting values",
+      "do not expand global includeEtc files as editable local files"
+    ],
+    "apply_when": [
+      "a file contains local include or includeEtc ./...",
+      "a field or dictionary uses macro references",
+      "editing the caller would duplicate an included entry"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "high",
+      "generalization_basis": [
+        "OpenFOAM dictionaries can delegate entries to local include files or macros"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/*",
+          "system/*",
+          "constant/*"
+        ],
+        "target_entries": [
+          "#include",
+          "$macro"
+        ],
+        "physics_tags": [],
+        "error_types": [],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "patch_dictionary_entry",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "include_macro_owner_awareness",
+      "summary": "Patch the owner file of an included or macro-defined entry instead of duplicating conflicting entries in the caller.",
+      "operation_kind": "program_coupling_guidance",
+      "primary_target_entry": "#include"
+    },
+    "required_evidence": [
+      "local_include_graph",
+      "macro_graph",
+      "read file content showing include or macro references"
+    ],
+    "anti_conditions": [
+      "do not patch caller and included owner with conflicting values",
+      "do not expand global includeEtc files as editable local files"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not patch caller and included owner with conflicting values",
+    "do not expand global includeEtc files as editable local files"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}

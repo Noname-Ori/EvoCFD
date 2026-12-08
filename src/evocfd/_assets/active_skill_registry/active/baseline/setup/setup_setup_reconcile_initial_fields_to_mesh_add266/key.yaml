@@ -1,0 +1,98 @@
+skill_id: setup_setup_reconcile_initial_fields_to_mesh_add266
+skill_type: setup
+retrieval:
+  error_types:
+  - setup_openfoam_case
+  - boundary_patch_type_mismatch
+  - boundary_field_anonymous_nested_patch_body
+  - dictionary_anonymous_nested_block
+  log_patterns:
+  - mesh patch .* has type empty, but field patch .* uses type calculated; expected
+    empty
+  affected_files:
+  - 0/U
+  - 0/epsilon
+  - 0/k
+  - 0/nut
+  - 0/p
+  - constant/polyMesh/boundary
+  - system/controlDict
+  - system/fvOptions
+  - 0/omega
+  - 0/nuTilda
+  - constant/transportProperties
+  - constant/turbulenceProperties
+  target_entries:
+  - application
+  - boundaryField
+  - porosity1
+  - 0/U
+  - 0/k
+  - 0/nut
+  - 0/omega
+  - 0/p
+  - constant/transportProperties
+  - nu
+  fields:
+  - U
+  - epsilon
+  - k
+  - nut
+  - p
+  - omega
+  - nuTilda
+  solvers:
+  - simpleFoam
+  equation_families:
+  - RANS
+  - incompressible
+  matrix_types: []
+  mesh_features:
+  - boundary_mismatch
+  - 2D
+  - empty
+  - inlet
+  - outlet
+  - wall
+  - empty patches
+  - inlet patch
+  - outlet patch
+  - wall patch
+  - patch
+  - back
+  - front
+  - wing
+  physics_tags:
+  - external_flow
+  - incompressible
+  - rans
+  - steady
+  - turbulent
+  - 2d
+  - high_reynolds
+  - internal_flow
+  mesh_conditions:
+  - patches:back,bottom,front,inlet,outlet,top
+  - 2D mesh
+  - patches include front/back (empty)
+  - patches include inlet (patch)
+  - patches include outlet (patch)
+  - patches include wing (wall)
+  - patches:back,front,inlet,outlet,wing
+  - at least one inlet, outlet, wall, and empty patch present
+  - mesh has empty patches, e.g., front and back
+  - patches:wing,inlet,outlet,front,back
+  task_tags:
+  - case_construction
+  - initial_field_reconciliation
+  - openfoam_case
+  - setup
+  - field_initialization
+  - initial_fields
+  - cleanup_reference_files
+  - boundary_patching
+  - initial_field_setup
+  - setup_openfoam_case
+negative_matches:
+  error_types: []
+  log_patterns: []

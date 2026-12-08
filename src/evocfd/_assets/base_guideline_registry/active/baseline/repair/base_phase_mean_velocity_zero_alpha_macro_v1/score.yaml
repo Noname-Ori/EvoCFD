@@ -1,0 +1,22 @@
+score:
+  current: 60
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 25
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 0
+  failure: 0
+  policy_rejected: 0
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: null
+  outcome: null
+  score_delta: 0
+  token_delta: null

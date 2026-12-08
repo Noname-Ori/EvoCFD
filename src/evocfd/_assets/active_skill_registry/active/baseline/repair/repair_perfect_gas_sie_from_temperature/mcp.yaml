@@ -1,0 +1,16 @@
+allowed_tools:
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- inspect_case
+- inspect_openfoam_dict
+- read_openfoam_file
+- reconcile_boundary_fields
+- reconcile_perfect_gas_energy_temperature
+- validate_case_static
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

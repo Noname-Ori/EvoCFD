@@ -1,0 +1,97 @@
+skill_mode: guidance
+apply_when:
+- Mesh is present in constant/polyMesh
+- Initial field files are present in 0/ directory
+- Case was constructed from a reference case with different boundary patches
+- Case has mesh at constant/polyMesh.
+- simpleFoam is the solver application.
+- Turbulence model is RAS kOmegaSST.
+- Case is 2D with empty front and back patches.
+- User has not provided explicit field files.
+- Mesh boundary is available and patches have been inspected
+- User boundary requirements have been provided or inferred from patch names
+- Case contains 0/nut file.
+- validate_case_static reports boundary_patch_type_mismatch for 0/nut with expected
+  field type 'empty' for mesh patches of type 'empty'.
+- Mesh includes patches of type 'empty' (e.g., front and back).
+- The case has been constructed from a reference case and the fvOptions file exists.
+- The physics intent is known from the user request (physics_tags).
+- The agent has inspected the fvOptions file to list all blocks and their types.
+- agent has identified the need to modify a boundary patch in a field file
+- mesh is present at constant/polyMesh
+- constant/transportProperties exists with transportModel Newtonian
+- constant/turbulenceProperties exists with RASModel kOmegaSST
+- system/controlDict has application simpleFoam
+avoid_when:
+- Do not modify mesh files
+- Do not remove user-specified boundary conditions without confirmation
+- no_initial_field_files
+- no_mesh
+- Do not edit mesh files (constant/polyMesh/points, faces, etc.).
+- Do not overwrite existing valid field files without user confirmation.
+- Do not use absolute paths; always use case-relative paths.
+- Do not use variable placeholders (e.g., $turbulentKE) in field files; use concrete
+  numerical values.
+- compressible solver
+- non-Newtonian transport model
+- user provides custom field files with explicit patch types
+- Do not edit constant/polyMesh files
+- Do not hardcode physical values (velocity, turbulence) without user confirmation;
+  use placeholders and warn.
+- mesh not present
+- solver is not simpleFoam
+- Do not manually edit patches when the tool can fix them automatically.
+- Do not modify mesh files.
+- Do not remove or rename the nut file.
+- field is not nut
+- mesh has no empty patches
+- the mismatch is not a simple type substitution (e.g., missing patches require manual
+  value assignment)
+- Do not remove blocks that are required by the solver or other physics models.
+- Do not remove blocks without confirming the user intent does not need them.
+- Do not remove the entire fvOptions file; only remove individual blocks that are
+  confirmed irrelevant.
+- The block is referenced by other function objects or dictionaries.
+- The block is required for the solver (e.g., explicitSource for energy equation).
+- The user intent explicitly includes porous, MRF, or source terms.
+- Do not include outer braces '{}' in patch_body; only provide the key-value entries
+  directly.
+- do not edit mesh files
+- do not overwrite existing field files without backup
+- do not set boundary conditions that conflict with wall functions for k, omega, nut
+  on wing
+- front/back are not empty
+- mesh patches missing any of the required patches
+required_error_types:
+- setup_openfoam_case
+- boundary_patch_type_mismatch
+- boundary_field_anonymous_nested_patch_body
+- dictionary_anonymous_nested_block
+required_tools:
+- reconcile_boundary_fields
+- infer_patch_roles
+- inspect_mesh_boundary
+- validate_case_static
+- remove_dictionary_block
+- create_field_file
+- inspect_case
+- patch_dictionary_entry
+allowed_tools:
+- infer_patch_roles
+- inspect_mesh_boundary
+- reconcile_boundary_fields
+- validate_case_static
+- inspect_case
+- sort_poly_mesh_boundary_by_start_face
+- validate_openfoam_file_content
+- write_openfoam_file
+- inspect_openfoam_dict
+- read_openfoam_file
+- remove_dictionary_block
+- patch_boundary_field
+- create_field_file
+- patch_dictionary_block
+- patch_dictionary_entry
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

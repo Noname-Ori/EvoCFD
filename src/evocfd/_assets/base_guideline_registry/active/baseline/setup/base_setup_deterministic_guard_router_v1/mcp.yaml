@@ -1,0 +1,20 @@
+allowed_tools:
+- inspect_case
+- inspect_mesh_boundary
+- infer_patch_roles
+- reconcile_boundary_fields
+- create_field_file
+- write_openfoam_file
+- validate_openfoam_file_content
+- validate_fill_scope
+- reconcile_perfect_gas_energy_temperature
+- normalize_fvsolution_solver_blocks
+- validate_case_static
+- validate_case_modification_legality
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

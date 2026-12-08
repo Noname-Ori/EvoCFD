@@ -1,0 +1,18 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: '2026-07-17T00:00:00+00:00'
+  approved_by: human
+blocking_issues: []
+review_notes:
+- Deterministic router is implemented in RepairAgent and is not intended for mutation
+  by offline evolution.
+promotion_requirements:
+- static-router-unit-test
+- trace-skill-event-visible
+promotion_decision:
+  status: approved
+  basis:
+  - deterministic wrapper for existing low-risk static repairs

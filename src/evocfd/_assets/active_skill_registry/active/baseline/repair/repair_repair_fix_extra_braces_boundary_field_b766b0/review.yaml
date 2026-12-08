@@ -1,0 +1,34 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment demonstrates a dictionary_parse_error with 'Found {
+      but expected }' caused by redundant nested braces in the boundaryField block
+      of multiple 0/ field files. The repair agent successfully rewrote the files
+      to remove the extra braces, enabling solver execution. This pattern is reusable
+      when similar parse errors occur in field files, but the fix should be a guidance
+      skill because the exact boundary content is case-specific and cannot be blindly
+      replayed from a macro plan.
+    segment_id: tmr-workflow-2dcj-004:repair:2
+merged_candidates:
+- proposal_id: proposal-repair_repair_missing_freestream_value_pressure_05c826-f5b5af6a
+  candidate_skill_id: repair_repair_missing_freestream_value_pressure_05c826
+  similarity: 0.9761904761904762
+  source_trace_ids:
+  - tmr-workflow-2dzp-005
+  created_at: '2026-06-20T16:08:42.940618+00:00'
+  diagnostics: []

@@ -1,0 +1,96 @@
+skill_mode: guidance
+apply_when:
+- Target setup has turbulenceProperties, a RANS-capable solver, compressible jet/aero
+  evidence, or user text naming laminar/RANS/LES/DNS.
+- The user has not explicitly required a different named model than the one selected.
+avoid_when:
+- Do not blindly inherit kEpsilon from an internal-flow reference for an external
+  aero airfoil/wing case.
+- Do not switch an explicitly laminar case to RAS just because a RANS-capable solver
+  is used.
+- Do not change farfield boundary conditions as part of model selection.
+- Do not create epsilon fields for kOmegaSST unless another active model or solver
+  entry requires them.
+required_error_types: []
+required_tools:
+- validate_case_static
+allowed_tools:
+- apply_komega_sst_rans_template
+- infer_patch_roles
+- initialize_bounded_thermo_startup_fields
+- inspect_case
+- inspect_mesh_boundary
+- inspect_openfoam_dict
+- normalize_turbulence_transport_numerics
+- read_openfoam_file
+- set_limit_temperature_startup_guard
+- validate_case_static
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    - simpleFoam
+    - pimpleFoam
+    - rhoPimpleFoam
+    - rhoCentralFoam
+    files:
+    - constant/turbulenceProperties
+    - system/fvSchemes
+    - system/fvSolution
+    - 0/k
+    - 0/epsilon
+    - 0/omega
+    - 0/nut
+    - 0/alphat
+    target_entries:
+    - simulationType
+    - RASModel
+    - turbulenceProperties
+    - wallDist
+    - div(phi,k)
+    - div(phi,omega)
+    - div(phi,epsilon)
+    physics_tags:
+    - rans
+    - ras
+    - laminar
+    - external_aero
+    - airfoil
+    - wing
+    - jet
+    - nozzle
+    - compressible
+    - transonic
+    - supersonic
+    - separated_flow
+    - adverse_pressure_gradient
+    error_types:
+    - missing_model_required_initial_fields
+    - missing_initial_field_from_solver_entry
+    - turbulence_initial_field_nonpositive
+    - solver_numerical_instability
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: high
+  mutation_type: change_physics_model
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism: {}
+required_evidence:
+- constant/turbulenceProperties
+anti_conditions:
+- LES required
+- DNS required
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

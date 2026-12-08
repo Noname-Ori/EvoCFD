@@ -1,0 +1,57 @@
+skill_id: postprocess_tmr_reference_quantities
+name: Postprocess Tmr Reference Quantities
+skill_type: postprocessing
+version: 1.0.0
+status: active
+created_at: '2026-08-05T13:34:28.941151+00:00'
+updated_at: '2026-08-05T13:34:28.941151+00:00'
+created_from:
+  source_type: seed_or_legacy_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    - postProcessing
+    - constant/polyMesh/boundary
+    target_entries:
+    - postprocess_requests
+    - reference_spec
+    - target_ids
+    - required_inputs
+    - wall_cp_cf
+    - force_coefficients
+    - line_profiles
+    physics_tags:
+    - airfoil
+    - wing
+    - flat_plate
+    - bump
+    - hump
+    - channel
+    - asbl
+    - boundary_layer
+    - jet
+    - rans
+    error_types:
+    - function_object_missing
+    - postprocessing_missing
+    - reference_quantity_requested
+    - postprocess_reference_mismatch
+    log_patterns:
+    - postprocess_requests
+    - tmr_reference_compare
+    - missing_inputs
+    - reference_spec
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []

@@ -1,0 +1,12 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After skipping unnecessary patching, run validate_case_static.
+- If the solver starts and completes without boundary condition errors, the skill
+  is effective.

@@ -1,0 +1,24 @@
+allowed_tools:
+- inspect_initial_fields
+- inspect_numerical_settings
+- read_openfoam_file
+- stabilize_spalart_allmaras_nutilda_transport
+- validate_case_static
+recommended_sequence:
+- inspect_initial_fields
+- inspect_numerical_settings
+- stabilize_spalart_allmaras_nutilda_transport
+- validate_case_static
+tool_constraints:
+  stabilize_spalart_allmaras_nutilda_transport:
+    include_solver_fallback_default: false
+    forbidden_physical_edits:
+    - 0/U
+    - 0/p
+    - constant/transportProperties
+    - constant/turbulenceProperties/RAS/RASModel
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

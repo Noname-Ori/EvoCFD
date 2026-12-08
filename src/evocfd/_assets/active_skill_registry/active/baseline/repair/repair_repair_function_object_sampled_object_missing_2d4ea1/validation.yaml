@@ -1,0 +1,53 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After any modification, run validate_case_static to confirm no syntax errors.
+- Run the solver again to verify the fatal error is resolved.
+- apply generated MCP repair actions
+- validate_case_static returns success
+- run_openfoam_solver returns success when execution is available
+- After removing sampled objects, run validate_case_static to confirm the error is
+  resolved
+- Check that other function objects remain intact and no new errors appear
+- Run validate_case_static
+- Confirm no function_object_sampled_object_missing error
+- apply the selected MCP actions
+- run validate_case_static after the modification
+- After repairing, run validate_case_static to confirm no function_object_sampled_object_missing
+  findings
+- Check that the solver can start without fatal errors
+- After patching, run validate_case_static and confirm that no fatal function_object_sampled_object_missing
+  errors remain and no new static validation failures are introduced.
+- After repair, run validate_case_static to confirm no function_object_sampled_object_missing
+  remains.
+- If the solver runs successfully, confirm the function objects produce expected output.
+- After applying the repair, run validate_case_static again.
+- The function_object_sampled_object_missing finding must be absent from the new validation
+  results.
+- No new fatal findings should appear.
+- The case should still be able to run the solver (or at least pass static validation).
+- After removing the affected function objects, run validate_case_static and confirm
+  that the function_object_sampled_object_missing error is no longer present.
+- After removing the offending include or block, run validate_case_static to confirm
+  the error is resolved.
+- Check that other function objects (e.g., abort, scalarTransport) remain functional
+  and no new errors appear.
+- After removing the include, run validate_case_static to confirm the error is resolved.
+- Check that any remaining function objects (e.g., abort, scalarTransport) are still
+  present and valid.
+- After repair, run validate_case_static to confirm the error is resolved.
+- validate_case_static must return no findings
+- After removal, run validate_case_static to confirm the error is resolved.
+- After modifying the functions block, run validate_case_static to confirm no remaining
+  findings.
+- If the solver runs successfully, the repair is confirmed.
+- After removing the block, run validate_case_static to confirm no more fatal errors
+  remain.
+- Verify that the remaining function objects (abort, scalarTransport) are still present
+  and structurally correct by inspecting system/controlDict if needed.

@@ -1,0 +1,95 @@
+skill_mode: guidance
+apply_when:
+- solver diverges
+- floating point exception
+- NaN or bounding warnings
+- Courant or pressure solver stress appears
+avoid_when: &id001
+- do not guess physical values
+- do not apply multiple stabilizations at once without evidence
+- do not use runtime stabilization guidance during initial setup before a real failed
+  run or validation finding
+required_error_types:
+- numerical_instability
+- floating_point_exception
+- divergence
+- nan
+required_tools:
+- summarize_residual_instability
+- analyze_solver_log
+- validate_case_static
+allowed_tools:
+- summarize_residual_instability
+- inspect_case
+- inspect_boundary_condition_health
+- inspect_initial_fields
+- inspect_numerical_settings
+- analyze_solver_log
+- inspect_openfoam_dict
+- read_openfoam_file
+- validate_case_static
+- reconcile_perfect_gas_energy_temperature
+- normalize_freestream_boundary_condition
+- normalize_turbulence_positive_initial_fields
+- normalize_turbulence_model_names
+- normalize_control_dict_duplicate_entries
+- normalize_turbulence_transport_numerics
+- normalize_const_transport_viscosity
+- set_solver_smoke_controls
+- set_simple_numerical_stabilization
+- set_limited_nonorthogonal_schemes
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - numerical divergence has multiple causes and should be triaged before editing
+  required_context:
+    solvers: []
+    files:
+    - 0/*
+    - system/fvSchemes
+    - system/fvSolution
+    - constant/*
+    target_entries: []
+    physics_tags: []
+    error_types:
+    - numerical_instability
+    - floating_point_exception
+    - divergence
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: diagnostic_guidance_with_deterministic_static_repair_exception
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: numerical_divergence_triage
+  summary: Classify divergence as initial field, boundary, timestep, scheme, solver,
+    mesh, or physical-property issue before edits; apply deterministic thermophysical
+    field reconciliation only when static validation proves a closed-form mismatch.
+  operation_kind: diagnostic_guidance_with_deterministic_static_repair
+  primary_target_entry: runtime_log
+required_evidence:
+- repair_hypotheses from summarize_residual_instability when a solver log is available
+- solver log tail
+- last successful time or step
+- field boundedness warnings
+- whether initial field magnitudes are specified by the user requirement or case description
+- consistency of U, p, T/e, k, epsilon, omega, and nut with turbulence model, inlet/reference
+  scales, and boundary values
+- mesh and boundary health
+- current numerical schemes
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

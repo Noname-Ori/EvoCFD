@@ -1,0 +1,22 @@
+score:
+  current: 8
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 0
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 1
+  failure: 10
+  policy_rejected: 0
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: e2e-tmr-three-hard-atb-20260624-batch063
+  outcome: workflow_failed_after_repair
+  score_delta: -6
+  token_delta: null

@@ -1,0 +1,31 @@
+skill_id: repair_repair_mesh_boundary_startface_order_45604c
+name: Repair Repair Mesh Boundary Startface Order 45604C
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-23T09:01:56.207032+00:00'
+updated_at: '2026-06-23T09:01:56.207032+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-tmr-2dwmh-20260623-batch050-full-tmr
+  segment_id: e2e-tmr-2dwmh-20260623-batch050-full-tmr:repair:0
+  case_id: 2DWMH
+owner: human_or_agent
+skill_mode: guidance
+stage: repair
+object: mesh_metadata
+mechanism:
+  name: sort_poly_mesh_boundary_by_start_face
+  summary: Reorder polyMesh/boundary patches by increasing startFace to resolve mesh_boundary_startface_order
+    validation error
+  target_entries: []
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - non-ordered startFace
+  error_types:
+  - mesh_boundary_startface_order
+  log_patterns: []

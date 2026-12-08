@@ -1,0 +1,335 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment demonstrates a successful repair of a function_object_sampled_object_missing
+      error by simplifying the controlDict functions block. The error pattern and
+      the safe repair steps are reusable across cases, but the exact includes to keep
+      are case-specific, so a guidance skill is appropriate.
+    segment_id: e2e-tmr-2dcj-20260621-batch012-smoke-control:repair:0
+merged_candidates:
+- proposal_id: proposal-repair_function_object_sampled_object_missing_dfefae-08d6c884
+  candidate_skill_id: repair_function_object_sampled_object_missing_dfefae
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-2dcj-20260622-batch014-regression
+  created_at: '2026-06-21T16:28:41.857854+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_dfefae
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_remove_missing_sampled_surfaces_d0d419-8df1ec06
+  candidate_skill_id: repair_repair_remove_missing_sampled_surfaces_d0d419
+  similarity: 0.7777777777777778
+  source_trace_ids:
+  - e2e-tmr-2dcj-20260622-batch028-skill-evolution
+  created_at: '2026-06-22T08:24:01.121364+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_missing_sampled_surface_files_d49f70-d4346a6d
+  candidate_skill_id: repair_repair_missing_sampled_surface_files_d49f70
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-asj-20260622-batch028-skill-evolution
+  created_at: '2026-06-22T08:41:49.928352+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_function_object_sampled_object_missing_re_3439fe-5c3b31ec
+  candidate_skill_id: repair_repair_function_object_sampled_object_missing_re_3439fe
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-atb-20260622-batch030-setup-skill-diagnostics
+  created_at: '2026-06-22T09:32:54.267214+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_repair_function_object_sampled_object_missing_re_3439fe
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_function_object_sampled_object_missing_83549e-3b1d1439
+  candidate_skill_id: repair_repair_function_object_sampled_object_missing_83549e
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-atb-20260622-batch031-tooling-diagnostics
+  created_at: '2026-06-22T10:16:52.717948+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_function_object_sampled_object_missing_6adfd2-0f0f1d21
+  candidate_skill_id: repair_repair_function_object_sampled_object_missing_6adfd2
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-atb-20260622-batch033-deadline-setup
+  created_at: '2026-06-22T11:46:55.404879+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_repair_function_object_sampled_object_missing_6adfd2
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_sampled_object_missing_5e4d2b-93080ac1
+  candidate_skill_id: repair_repair_sampled_object_missing_5e4d2b
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-atb-20260622-batch035-setup-preflight
+  created_at: '2026-06-22T12:49:56.632092+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_repair_sampled_object_missing_5e4d2b
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_function_object_sampled_object_missing_in_d1096d-d8ae45a3
+  candidate_skill_id: repair_repair_function_object_sampled_object_missing_in_d1096d
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-atb-20260622-batch036-setup-revision
+  created_at: '2026-06-22T13:15:37.295174+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_controldict_remove_missing_sampling_surfa_099607-37e02ac9
+  candidate_skill_id: repair_repair_controldict_remove_missing_sampling_surfa_099607
+  similarity: 0.7888888888888889
+  source_trace_ids:
+  - e2e-tmr-asj-20260622-batch042-optional-inspect-guard
+  created_at: '2026-06-22T15:57:26.649039+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_remove_missing_sampled_surface_functions_4d94c9-056b83be
+  candidate_skill_id: repair_repair_remove_missing_sampled_surface_functions_4d94c9
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-asj-20260623-batch043-setup-skill-alias-guard
+  created_at: '2026-06-22T16:11:36.458002+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_function_object_sampled_object_missing_2d_4d723f-04f54f7d
+  candidate_skill_id: repair_repair_function_object_sampled_object_missing_2d_4d723f
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-atb-20260623-batch044-setup-control-guard
+  created_at: '2026-06-22T16:34:06.636676+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_remove_missing_sampled_surface_include_d8b694-55eb06e6
+  candidate_skill_id: repair_repair_remove_missing_sampled_surface_include_d8b694
+  similarity: 0.8055555555555556
+  source_trace_ids:
+  - e2e-tmr-2dcj-20260623-batch045-full-tmr
+  created_at: '2026-06-23T04:45:26.168326+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_remove_missing_sampled_surfaces_bf875a-944b4c37
+  candidate_skill_id: repair_repair_remove_missing_sampled_surfaces_bf875a
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-atb-20260623-batch045-full-tmr
+  created_at: '2026-06-23T05:08:07.002813+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_remove_sampled_block_missing_stl_dc4891-446bae5f
+  candidate_skill_id: repair_repair_remove_sampled_block_missing_stl_dc4891
+  similarity: 0.8611111111111112
+  source_trace_ids:
+  - e2e-tmr-2dcj-20260623-batch050-full-tmr
+  created_at: '2026-06-23T09:10:34.486231+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_repair_remove_sampled_block_missing_stl_dc4891
+    similarity: 0.8611111111111112
+    threshold: 0.62
+- proposal_id: proposal-repair_repair_remove_missing_sampled_surface_function_o_59b635-0b8678ab
+  candidate_skill_id: repair_repair_remove_missing_sampled_surface_function_o_59b635
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-asj-20260623-batch050-full-tmr
+  created_at: '2026-06-23T09:33:24.597410+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_remove_sampled_include_missing_stl_5d1687-4ce44a68
+  candidate_skill_id: repair_repair_remove_sampled_include_missing_stl_5d1687
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr_failed_regression-2dcj-20260623-batch053
+  created_at: '2026-06-23T14:48:20.114466+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_function_object_sampled_object_missing_0a0773-535af490
+  candidate_skill_id: repair_function_object_sampled_object_missing_0a0773
+  similarity: 0.8235294117647058
+  source_trace_ids:
+  - e2e-tmr-asj-20260623-batch049-diagnostic-jump-check
+  created_at: '2026-06-24T03:33:22.130110+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_repair_remove_missing_sampled_function_object_5be36b-737123b8
+  candidate_skill_id: repair_repair_remove_missing_sampled_function_object_5be36b
+  similarity: 0.9861111111111112
+  source_trace_ids:
+  - e2e-tmr-three-regression-2dcj-20260624-batch055
+  created_at: '2026-06-24T03:56:21.791557+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_function_object_sampled_object_missing_223cc5-90e8b271
+  candidate_skill_id: repair_function_object_sampled_object_missing_223cc5
+  similarity: 0.8235294117647058
+  source_trace_ids:
+  - e2e-tmr-three-hard-atb-20260624-batch057
+  created_at: '2026-06-24T05:17:35.531393+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_223cc5
+    similarity: 0.8235294117647058
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_970544-45696911
+  candidate_skill_id: repair_function_object_sampled_object_missing_970544
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-atb-20260624-batch057
+  created_at: '2026-06-24T05:17:36.136838+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_970544
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_e4a5f3-d62585b1
+  candidate_skill_id: repair_function_object_sampled_object_missing_e4a5f3
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-asj-structural-repair-20260624-batch061
+  created_at: '2026-06-24T06:08:02.776162+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_e4a5f3
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_104113-09d18b84
+  candidate_skill_id: repair_function_object_sampled_object_missing_104113
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dcj-20260624-batch062
+  created_at: '2026-06-24T06:20:56.760383+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_104113
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_c993da-05734579
+  candidate_skill_id: repair_function_object_sampled_object_missing_c993da
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-atb-20260624-batch067
+  created_at: '2026-06-24T08:32:40.331324+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_c993da
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_57ce6d-affa494e
+  candidate_skill_id: repair_function_object_sampled_object_missing_57ce6d
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dcj-20260624-batch068
+  created_at: '2026-06-24T08:39:33.187809+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_57ce6d
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_5a0e8d-4e5f480b
+  candidate_skill_id: repair_function_object_sampled_object_missing_5a0e8d
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dcj-20260624-batch070
+  created_at: '2026-06-24T09:41:55.736406+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_5a0e8d
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_fcef52-18d42280
+  candidate_skill_id: repair_function_object_sampled_object_missing_fcef52
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-asj-20260624-batch070
+  created_at: '2026-06-24T09:52:02.813192+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_fcef52
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_1c8ab9-3d6259b9
+  candidate_skill_id: repair_function_object_sampled_object_missing_1c8ab9
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dcj-20260624-batch071
+  created_at: '2026-06-24T10:48:51.843366+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_1c8ab9
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_59e82e-b4eb8553
+  candidate_skill_id: repair_function_object_sampled_object_missing_59e82e
+  similarity: 0.8235294117647058
+  source_trace_ids:
+  - e2e-tmr-three-hard-asj-20260624-batch071
+  created_at: '2026-06-24T11:08:57.408629+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_59e82e
+    similarity: 0.8235294117647058
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sampled_object_missing_027a7a-221faa1c
+  candidate_skill_id: repair_function_object_sampled_object_missing_027a7a
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-asj-20260624-batch071
+  created_at: '2026-06-24T11:08:58.511812+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+    candidate_skill_id: repair_function_object_sampled_object_missing_027a7a
+    similarity: 0.8333333333333334
+    threshold: 0.62
+maintenance:
+  latest_mcp_audit:
+    action: mcp_audit_repair
+    actions:
+    - cleared_guidance_tool_plan_templates
+    created_at: '2026-06-24T11:11:05.358382+00:00'
+    diagnostics:
+    - skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+      severity: error
+      issue_type: tool_plan_missing_required_argument
+      message: 'remove_dictionary_block action is missing required argument(s): relative_path,
+        block_name'
+      evidence:
+        tool_name: remove_dictionary_block
+        missing:
+        - relative_path
+        - block_name
+    - skill_id: repair_repair_function_object_sampled_object_missing_2d4ea1
+      severity: error
+      issue_type: tool_plan_missing_required_argument
+      message: 'patch_dictionary_block action is missing required argument(s): relative_path,
+        block_name, block_body'
+      evidence:
+        tool_name: patch_dictionary_block
+        missing:
+        - relative_path
+        - block_name
+        - block_body

@@ -1,0 +1,77 @@
+skill_mode: deterministic_router
+apply_when:
+- setup planner inserts llm-setup:auto or llm-setup:guard actions
+- current case/reference/static evidence determines the guard action
+- the guard action is in the allowed tool list
+avoid_when:
+- do not infer unknown solver, turbulence, or thermophysical model choices
+- do not bypass validate_case_static after mutating setup guards
+- do not treat this router as an evolved case-specific skill
+required_error_types: []
+required_tools:
+- validate_case_static
+allowed_tools:
+- inspect_case
+- inspect_mesh_boundary
+- infer_patch_roles
+- reconcile_boundary_fields
+- create_field_file
+- write_openfoam_file
+- validate_openfoam_file_content
+- validate_fill_scope
+- reconcile_perfect_gas_energy_temperature
+- normalize_fvsolution_solver_blocks
+- validate_case_static
+- validate_case_modification_legality
+scope:
+  level: openfoam_setup_contract
+  confidence: high
+  generalization_basis:
+  - The setup planner only inserts these actions from current case files, reference-file
+    presence, mesh boundary evidence, or static OpenFOAM dictionary contracts.
+  - The router does not choose solver physics or turbulence models; it only enforces
+    deterministic setup invariants before validation.
+  required_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags:
+    - openfoam_setup_contract
+    error_types: []
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: deterministic_setup_guard
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: setup_guard_to_deterministic_mcp_router
+  summary: Authorize setup planner guard actions that add missing reference files,
+    inspect mesh before mutations, reconcile boundary coverage, validate proposed
+    file content, and normalize bounded OpenFOAM dictionary contracts.
+  operation_kind: deterministic_router
+required_evidence:
+- current case path
+- reference file snapshot when creating missing files
+- existing case file snapshot for protected-write checks
+- mesh boundary evidence before boundary reconciliation
+- post-action validate_case_static result
+anti_conditions:
+- Do not choose or change the physical model.
+- Do not rewrite an existing protected OpenFOAM file unless a separate guard has explicit
+  validation evidence and justification.
+- Do not invent missing geometry, sampled surfaces, or physical fields not present
+  in intent/reference/static evidence.
+fallback:
+  if_uncertain: continue_to_guidance_or_llm
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_macro
+evolution_mutable: false

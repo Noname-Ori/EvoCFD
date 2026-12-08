@@ -1,0 +1,74 @@
+skill_mode: guidance
+apply_when:
+- static validation reports boundaryField mismatch
+- static validation reports boundary-condition required entries or sub-blocks
+- solver log names a missing or unknown patch
+- 0 field files do not match mesh boundary
+avoid_when: &id001
+- do not change physical boundary type without role evidence
+- do not delete mesh patches
+required_error_types:
+- boundary_field_inconsistent
+- missing_boundary_patch
+- extra_boundary_patch
+- boundary_condition_required_entry_missing
+- boundary_condition_required_block_missing
+required_tools:
+- inspect_mesh_boundary
+- validate_case_static
+allowed_tools:
+- inspect_mesh_boundary
+- inspect_boundary_condition_health
+- read_openfoam_file
+- patch_boundary_field
+- reconcile_boundary_fields
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: high
+  generalization_basis:
+  - boundaryField must match mesh patches
+  required_context:
+    solvers: []
+    files:
+    - 0/*
+    - constant/polyMesh/boundary
+    target_entries:
+    - boundaryField
+    physics_tags: []
+    error_types:
+    - boundary_field_inconsistent
+    - missing_boundary_patch
+    - extra_boundary_patch
+    - boundary_condition_required_entry_missing
+    - boundary_condition_required_block_missing
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: reconcile_boundary
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: boundary_field_reconciliation
+  summary: Align 0/* boundaryField patch entries with constant/polyMesh/boundary while
+    preserving physical meaning when evidence is available.
+  operation_kind: reconcile_boundary
+  primary_target_entry: boundaryField
+required_evidence:
+- mesh patch list
+- field boundaryField entries
+- validation finding naming missing or extra patches
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

@@ -1,0 +1,69 @@
+skill_mode: guidance
+apply_when:
+- setup has missing OpenFOAM files
+- new case is being built from mesh and requirement
+avoid_when: &id001
+- do not overwrite existing valid files unless current evidence requires it
+- do not write protected mesh files
+- do not rewrite a complete dictionary when only a missing entry needs a patch
+required_error_types:
+- missing_file
+- setup_validation
+required_tools:
+- inspect_case
+- validate_case_static
+allowed_tools:
+- inspect_case
+- inspect_mesh_boundary
+- write_openfoam_file
+- create_field_file
+- reconcile_boundary_fields
+- validate_openfoam_file_content
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - OpenFOAM setup dependencies are file-ordered
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    - system/fvSchemes
+    - system/fvSolution
+    - constant/*
+    - 0/*
+    target_entries: []
+    physics_tags: []
+    error_types: []
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: add_missing_structure
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: ordered_openfoam_file_creation
+  summary: Create controlDict, schemes, solution, constants, then 0 fields, with validation
+    after writes.
+  operation_kind: setup_guidance
+  primary_target_entry: case_files
+required_evidence:
+- selected solver
+- mesh boundary
+- reference files
+- existing case files
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

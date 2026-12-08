@@ -1,0 +1,36 @@
+skill_id: base_fvschemes_required_entries_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - missing_scheme_entry
+  - fvschemes_missing_entry
+  log_patterns: []
+  affected_files:
+  - system/fvSchemes
+  - 0/*
+  target_entries:
+  - ddtSchemes
+  - gradSchemes
+  - divSchemes
+  - laplacianSchemes
+  - interpolationSchemes
+  - snGradSchemes
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - fvSchemes
+  - discretization
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

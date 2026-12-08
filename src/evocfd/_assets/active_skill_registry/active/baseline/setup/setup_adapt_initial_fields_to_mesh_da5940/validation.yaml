@@ -1,0 +1,27 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After writing all fields, run reconcile_boundary_fields with apply_missing=true
+- Run validate_case_static to ensure no missing-patch errors remain
+- apply the selected MCP actions
+- run validate_case_static after the modification
+- After applying changes, run validate_case_static and confirm that no fvsolution_pressure_reference_missing
+  or fvsolution_pressure_control_legacy_density_limit findings remain
+- If the case still fails validation, re-inspect the SIMPLE block and adjust pRefCell/pRefPoint
+  to a valid cell index or point inside the domain
+- After removal, call validate_case_static to ensure no missing patches remain
+- Inspect each field with inspect_openfoam_dict and verify that every patch in boundaryField
+  matches the mesh
+- Run validate_case_static after patching. The three fatal errors should be resolved.
+- Verify that the patched relaxationFactors block contains the inline fields and equations
+  sub-blocks.
+- Verify that the SIMPLE block contains pRefCell (or pRefPoint), pRefValue, and no
+  longer contains rhoMin or rhoMax.
+- Run validate_case_static after reconciliation.
+- Confirm that all boundary_field_inconsistent findings are resolved.

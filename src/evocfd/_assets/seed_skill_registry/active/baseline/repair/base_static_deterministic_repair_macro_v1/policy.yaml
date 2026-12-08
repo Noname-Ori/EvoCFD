@@ -1,0 +1,126 @@
+skill_mode: macro_tool_plan
+apply_when:
+- A static-validation finding is present
+- The selected MCP action is idempotent and bounded to the reported file/entry
+avoid_when:
+- Do not invent physical values
+- Do not change turbulence model selection
+- Do not rewrite mesh geometry
+- Do not remove post-processing functionObjects that are required by the user's post-processing
+  objective
+required_error_types: []
+required_tools:
+- validate_case_static
+allowed_tools:
+- ensure_pressure_reference_cell
+- initialize_bounded_thermo_startup_fields
+- initialize_positive_thermo_internal_energy
+- inspect_control_dict_functions
+- materialize_fvdom_radiation_intensity_field
+- materialize_thermal_shell_initial_fields
+- normalize_acmi_turbulence_constraint_patches
+- normalize_boundary_field_nested_patch_bodies
+- normalize_compressible_alphat_wall_functions
+- normalize_const_transport_viscosity
+- normalize_fvsolution_relaxation_factors_alias
+- normalize_fvsolution_solver_blocks
+- normalize_invalid_freestream_patch_types
+- normalize_openfoam2406_porosity_fvoptions
+- normalize_rhosimplefoam_pressure_controls
+- normalize_turbulence_model_names
+- normalize_turbulence_positive_initial_fields
+- normalize_turbulence_transport_numerics
+- patch_dictionary_entry
+- reconcile_case_field_dimensions
+- reconcile_perfect_gas_energy_temperature
+- remove_control_dict_functions
+- remove_dictionary_block
+- remove_missing_zone_fvoptions
+- remove_orphan_initial_field_files
+- sort_poly_mesh_boundary_by_start_face
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - openfoam_case_structure
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    - system/fvSolution
+    - system/fvSchemes
+    - constant/fvOptions
+    - constant/thermophysicalProperties
+    - 0/p
+    - 0/T
+    - 0/e
+    - 0/k
+    - 0/epsilon
+    - 0/omega
+    - 0/nuTilda
+    - 0/cellToRegion
+    target_entries:
+    - functions
+    - solvers
+    - SIMPLE/pRefCell
+    - SIMPLE/pRefValue
+    - PIMPLE/pRefCell
+    - PIMPLE/pRefValue
+    - PISO/pRefCell
+    - PISO/pRefValue
+    - SIMPLE/pMin
+    - SIMPLE/pMax
+    - divSchemes
+    - wallDist
+    - writeControl
+    - initial_fields
+    physics_tags: []
+    error_types:
+    - static_validation_failed
+    - missing_initial_field_from_solver_entry
+    - missing_model_required_initial_fields
+    - thermophysical_energy_temperature_mismatch
+    - thermophysical_internal_energy_nonpositive
+    - absolute_pressure_nonpositive
+    - thermophysical_temperature_nonpositive
+    - function_object_sampled_object_missing
+    - control_dict_function_include_outside_functions
+    - control_dict_invalid_word_enum_value
+    - orphan_initial_field_file
+    - fvsolution_pressure_reference_missing
+    - fvsolution_pressure_control_scalar_invalid
+    - fvsolution_pressure_control_duplicate_entry
+    - turbulence_initial_field_nonpositive
+    - fvschemes_missing_turbulence_transport_div_scheme
+    - fvsolution_missing_turbulence_transport_solver
+    - mesh_boundary_startface_order
+    - fvoptions_missing_cell_zone
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: deterministic_static_normalization
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: static_validation_recommended_tool_router
+  summary: Use static validation findings as contracts and execute only validator-recommended
+    bounded MCP tools, then validate again.
+  operation_kind: deterministic_static_repair
+required_evidence:
+- validate_case_static finding type, file, severity, and evidence
+- recommended_tool or exact deterministic finding supported by the current case
+- after-validation result
+anti_conditions:
+- runtime-only numerical instability without static finding
+- physical tuning or reference-case copying
+- broad rewrite of existing case files
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

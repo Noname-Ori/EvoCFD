@@ -1,0 +1,12 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static no longer reports phase_mean_velocity_zero_alpha_risk
+- 0/U boundaryField keeps all non-target patches unchanged
+- validate_case_modification_legality succeeds after the macro patch

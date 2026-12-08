@@ -1,0 +1,13 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Run or inspect assess_openfoam_convergence output.
+- If not converged, patch system/controlDict endTime/writeInterval to continue a bounded
+  solve and validate statically.
+- After rerun, compare residual status before interpreting physical reference mismatch.

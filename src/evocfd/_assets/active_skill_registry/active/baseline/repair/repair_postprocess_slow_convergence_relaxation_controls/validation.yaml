@@ -1,0 +1,13 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static succeeds after relaxation-factor edits.
+- next solver continuation does not introduce FPE, NaN, or continuity blow-up.
+- residual reduction rate or postprocess metrics improve after the bounded numerical-control
+  change.

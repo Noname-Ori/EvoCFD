@@ -1,0 +1,19 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static is clean or all fatal findings are addressed before numerical
+  stabilization
+- set_transport_solver_fallback patches only existing non-pressure transport blocks
+  implicated by the log
+- set_field_relaxation_factors lowers only the implicated transport field family
+- pressure solver blocks and physical boundary values are unchanged by this skill
+- a short simpleFoam smoke run reaches End or makes clear progress without the same
+  transport-solver stall/FPE
+- after a smoke attempt, compare high-iteration counts, residual behavior, and bounding
+  warnings before and after the edit

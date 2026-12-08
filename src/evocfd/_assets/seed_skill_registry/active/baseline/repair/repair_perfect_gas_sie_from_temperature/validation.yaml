@@ -1,0 +1,15 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Use validate_case_static to confirm the energy finding
+- Use reconcile_perfect_gas_energy_temperature for e/T mismatch
+- Use initialize_positive_thermo_internal_energy for non-positive 0/e with valid 0/T
+- Use initialize_bounded_thermo_startup_fields only for bounded startup p/T/e repair
+  or missing required 0/e
+- Run validate_case_static after the MCP repair

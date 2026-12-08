@@ -1,0 +1,24 @@
+skill_mode: guidance
+apply_when:
+- Solver is scalarTransportFoam
+- Error log contains 'Entry 'laplacian(DT,T)' not found'
+- system/fvSchemes laplacianSchemes block does not contain entry laplacian(DT,T)
+avoid_when:
+- Case uses a different scalar transport equation name (e.g., laplacian(DT,S) for
+  field S)
+- Do not alter the transportProperties or diffusivity field DT
+- Do not change the default scheme unless required by the repair
+- Do not modify other fvSchemes blocks (gradSchemes, divSchemes, snGradSchemes, etc.)
+- The error is for a different fvSchemes entry (e.g., divSchemes)
+- laplacianSchemes block already contains entry laplacian(DT,T)
+required_error_types:
+- missing_fvschemes_entry
+required_tools:
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- validate_case_static
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

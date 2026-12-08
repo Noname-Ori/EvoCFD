@@ -1,0 +1,70 @@
+skill_mode: macro_tool_plan
+apply_when:
+- The current objective is main solver execution, smoke validation, or regression
+  testing rather than post-processing output.
+- The solver reaches End and then aborts during functionObject execution or process
+  teardown.
+- A functionObject failure blocks validation and the functionObjects are optional
+  post-processing.
+avoid_when:
+- Do not apply when post-processing outputs are an explicit required deliverable.
+- Do not delete postProcessing directories or function include files.
+- Do not change physical fields, fvSchemes, fvSolution, mesh files, or solver controls.
+required_error_types: []
+required_tools:
+- inspect_control_dict_functions
+- remove_control_dict_functions
+- validate_case_static
+allowed_tools:
+- inspect_control_dict_functions
+- remove_control_dict_functions
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - openfoam_case_structure
+  - optional_function_object_semantics
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    target_entries:
+    - functions
+    physics_tags: []
+    error_types: []
+    log_patterns:
+    - functionObject
+    - post-processing
+    - postProcessing
+    - malloc_consolidate
+    - regionSizeDistribution
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags:
+    - post_processing_required
+    error_types: []
+risk:
+  level: medium
+  mutation_type: remove_optional_controlDict_functions
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: remove_optional_controlDict_functions
+  summary: Remove the optional controlDict functions block so main solver validation
+    is not coupled to post-processing functionObjects.
+  primary_target_entry: functions
+required_evidence:
+- system/controlDict contains a functions block
+- post-processing is not required for the current experiment
+- runtime or static evidence points at functionObjects, sampled objects, or post-End
+  teardown abort
+anti_conditions:
+- The user explicitly asks to preserve post-processing outputs.
+- The functionObject creates data needed by the solver itself rather than after-run
+  analysis.
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

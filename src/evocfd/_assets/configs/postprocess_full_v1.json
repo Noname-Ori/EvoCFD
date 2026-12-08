@@ -1,0 +1,66 @@
+{
+  "preset_id": "postprocess_full_v1",
+  "created_for": "article-quality physical postprocess validation cases",
+  "source_run": "2dzp_sa_clean_e2e_glm52_20260820_r6_slow_efficiency_review (historical provenance; raw results not distributed)",
+  "policy": {
+    "use_for_cases": [
+      "2DZP",
+      "future TMR/FoamBench physical-quality cases unless explicitly pre-registered otherwise"
+    ],
+    "allowed_per_case_changes": [
+      "requirement_file",
+      "mesh_path",
+      "case_name",
+      "trace_id",
+      "output_root",
+      "postprocess_reference_spec",
+      "reference tolerance values"
+    ],
+    "not_allowed_as_ad_hoc_changes": [
+      "solver continuation budget",
+      "solver timeout",
+      "convergence residual threshold",
+      "postprocess decision mode",
+      "agent model/provider"
+    ]
+  },
+  "agent": {
+    "provider": "glm",
+    "model": "glm-5.2"
+  },
+  "workflow_budget": {
+    "backend": "wsl",
+    "max_repair_attempts": 20,
+    "solver_timeout_seconds": 14400,
+    "run_to_convergence": true,
+    "convergence_end_time": 500,
+    "convergence_write_interval": 500,
+    "convergence_residual_threshold": 1e-06,
+    "solver_continuation_fraction_of_latest_time": 0.5,
+    "max_solver_continuations": 24,
+    "max_uncertain_solver_continuations_before_agent": 2,
+    "max_high_continuity_solver_continuations_before_agent": 1,
+    "high_continuity_delegation_threshold": 0.001,
+    "max_slow_convergence_solver_continuations_before_agent": 4,
+    "slow_convergence_recent_window": 4,
+    "slow_convergence_min_improvement_ratio": 1.2,
+    "slow_convergence_low_solver_iteration_threshold": 250,
+    "clean_outputs_before_solver": true,
+    "enable_postprocess_feedback": true,
+    "repair_postprocess_failures": true,
+    "enable_postprocess_decision_agent": true,
+    "postprocess_quality_mode": "strict",
+    "postprocess_default_series_mare_tolerance": 0.05,
+    "enable_residual_vlm_convergence_gate": true,
+    "residual_vlm_model": "ZHIPU/GLM-5.3-Flash",
+    "residual_vlm_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "residual_vlm_timeout_seconds": 120,
+    "residual_vlm_max_tokens": 4096
+  },
+  "reference_quality_policy": {
+    "mode": "strict",
+    "metric": "mean_abs_relative_error",
+    "2dzp_tmr_sa_cfl3d_mare_tolerance_for_next_test": 0.01,
+    "note": "The preset fixes runtime and decision budgets. Per-case reference tolerances remain part of the pre-registered reference spec."
+  }
+}

@@ -1,0 +1,15 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- inspect system/fvSolution and the current 0/ field files before patching
+- system/fvSolution keeps a top-level solvers block
+- all added solver entries correspond to current field files, residualControl entries,
+  or the triggering log entry
+- validate_case_static succeeds after the patch
+- a follow-up solver run no longer reports the same missing fvSolution solver entry

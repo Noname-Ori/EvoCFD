@@ -1,0 +1,288 @@
+{
+  "skill_id": "repair_repair_boundary_field_reconciliation_bcd0de",
+  "skill_type": "repair",
+  "intent": "Repair boundary field inconsistencies in OpenFOAM zero-directory field files (0/U, 0/p, 0/k, etc.) that are detected by `validate_case_static`. Typical issues include missing mesh patches in the field's `boundaryField` and patch type mismatches (e.g., a field patch assigned `symmetry` but the mesh patch is `patch`).",
+  "retrieval_keys": {
+    "error_types": [
+      "boundary_field_inconsistent",
+      "boundary_patch_type_mismatch"
+    ],
+    "files": [
+      "0/U",
+      "0/epsilon",
+      "0/k",
+      "0/nut",
+      "0/p",
+      "0/*",
+      "0/omega"
+    ],
+    "target_entries": [
+      "boundaryField"
+    ],
+    "fields": [
+      "U",
+      "epsilon",
+      "k",
+      "nut",
+      "p",
+      "any",
+      "omega"
+    ],
+    "solvers": [
+      "any",
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "field contains patches not present in mesh: plate",
+      "field is missing mesh patches: bottom, center",
+      "mesh patch top has type patch, but field patch top uses type symmetry; expected None",
+      "field contains patches not present in mesh: (body|upperWall|lowerWall), airIntake, frontAndBack, inlet",
+      "field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack",
+      "field contains patches not present in mesh: (body|upperWall|lowerWall), frontAndBack, inlet",
+      "field contains patches not present in mesh: frontAndBack",
+      "field is missing mesh patches: back, bottom, front, inlet1, inlet2, innerWall, top",
+      "mesh patch back has type empty, but field patch .* uses type calculated; expected empty",
+      "mesh patch back has type empty, but field patch .* uses type zeroGradient; expected empty",
+      "mesh patch front has type empty, but field patch .* uses type calculated; expected empty",
+      "mesh patch front has type empty, but field patch .* uses type zeroGradient; expected empty",
+      "missing mesh patches",
+      "not present in mesh",
+      "field contains patches not present in mesh: (body|upperWall|lowerWall), airIntake, frontAndBack",
+      "field is missing mesh patches: back, bottom, center, front, top",
+      "mesh patch center has type symmetryPlane, but field patch .* uses type zeroGradient; expected symmetryPlane",
+      "mesh patch center1 has type symmetry, but field patch .* uses type calculated; expected symmetry",
+      "mesh patch center1 has type symmetry, but field patch .* uses type zeroGradient; expected symmetry",
+      "mesh patch center2 has type symmetry, but field patch .* uses type calculated; expected symmetry",
+      "mesh patch center2 has type symmetry, but field patch .* uses type zeroGradient; expected symmetry",
+      "field contains patches not present in mesh: topAndBottom",
+      "field is missing mesh patches: wing",
+      "mesh patch back has type empty, but field patch (front|back|topAndBottom|inlet|outlet) uses type calculated; expected empty",
+      "mesh patch front has type empty, but field patch (front|back|topAndBottom|inlet|outlet) uses type calculated; expected empty",
+      "mesh patch .* has type empty, but field patch .* uses type calculated; expected empty"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "empty",
+      "patch",
+      "wall",
+      "symmetryPlane",
+      "symmetry"
+    ],
+    "physics_tags": [
+      "RAS",
+      "incompressible",
+      "kEpsilon",
+      "turbulent",
+      "rans",
+      "steady",
+      "RANS"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "boundary_reconciliation",
+      "boundary_field_reconciliation",
+      "boundary_condition_fix",
+      "boundary_patch_type_mismatch_repair"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "boundary_field_inconsistent",
+      "boundary_patch_type_mismatch"
+    ],
+    "required_tools": [
+      "infer_patch_roles",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "infer_patch_roles",
+      "reconcile_boundary_fields",
+      "validate_case_static",
+      "analyze_solver_log",
+      "run_openfoam_solver",
+      "inspect_case",
+      "read_openfoam_file",
+      "inspect_mesh_boundary"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not manually edit boundaryField entries without using reconcile_boundary_fields",
+      "Do not skip infer_patch_roles before reconciliation",
+      "do not edit protected mesh files",
+      "do not apply without matching current failure evidence",
+      "do not manually edit zero field boundaryField entries; use reconcile_boundary_fields",
+      "mesh boundary information is not available",
+      "Do not change solver settings unrelated to boundary conditions",
+      "Do not delete field files",
+      "Do not manually edit mesh files",
+      "mesh is not present or cannot be parsed",
+      "Do not manually edit field boundary patches with patch_boundary_field before running reconcile_boundary_fields",
+      "Do not modify mesh files",
+      "Do not remove the entire field file",
+      "field file contains critical user-defined non-uniform boundary values that would be lost",
+      "mesh boundary file is corrupted or missing",
+      "do not apply without matching current observable evidence",
+      "Do not delete or rename field files.",
+      "Do not manually edit boundaryField dictionaries without using reconcile_boundary_fields.",
+      "mesh boundary is missing or corrupted",
+      "the field file is not under 0/ directory",
+      "Do not delete field files or their contents",
+      "Do not manually edit field files to fix patch types; rely on reconcile_boundary_fields",
+      "Do not modify mesh files or constant/polyMesh/boundary",
+      "constant/polyMesh/boundary file is missing or unreadable",
+      "the mesh boundary type information is unavailable",
+      "Do not change the physical boundary conditions (e.g., inlet velocities) while fixing empty patch types",
+      "Do not manually edit other field files without running validate_case_static afterwards",
+      "the mesh does not contain empty patches",
+      "the mismatches involve patches other than empty (e.g., wall, patch) or fields other than nut",
+      "change physical field values except boundary types",
+      "mesh is missing or corrupted",
+      "modify mesh files",
+      "other fatal errors require manual intervention",
+      "Do not alter the mesh or constant/polyMesh/boundary",
+      "Do not manually edit boundaryField entries of 0/nut outside of reconcile_boundary_fields",
+      "Do not modify other field files or system files"
+    ],
+    "apply_when": [
+      "mesh boundary is known (e.g., from inspect_mesh_boundary or earlier validation)",
+      "Case contains mesh in constant/polyMesh",
+      "Field files exist in 0/ directory",
+      "mesh boundary has been successfully parsed (e.g., via inspect_mesh_boundary)",
+      "field files 0/epsilon, 0/k, and 0/nut exist and contain a boundaryField dictionary",
+      "static validation (validate_case_static) has produced boundary_patch_type_mismatch findings",
+      "Static validation returns boundary_patch_type_mismatch or boundary_field_inconsistent findings for 0/ field files.",
+      "Mesh boundary has been inspected (optional but recommended).",
+      "A previous validate_case_static or inspect case has identified boundary_field_inconsistent or boundary_patch_type_mismatch findings.",
+      "The mesh boundary file constant/polyMesh/boundary exists and is readable.",
+      "validate_case_static has been run and produced boundary_patch_type_mismatch findings that reference specific field files (e.g., 0/epsilon, 0/k, 0/nut)",
+      "the mesh boundary file constant/polyMesh/boundary exists and is readable",
+      "the field files are standard OpenFOAM zero directory files with a boundaryField section",
+      "0/nut file exists",
+      "mesh has patches of type empty (typically front and back in 2D)",
+      "validate_case_static has been run and returned boundary_patch_type_mismatch for nut on empty patches",
+      "mesh boundary file constant/polyMesh/boundary exists and is readable",
+      "0/ field files exist for U, p, epsilon, k, nut",
+      "validate_case_static reports boundary_patch_type_mismatch on 0/nut with empty patches"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "boundary_field_reconciliation",
+      "summary": "When validate_case_static reports boundary_field_inconsistent (missing mesh patches) or boundary_patch_type_mismatch in any field file, use infer_patch_roles to determine patch roles and then reconcile_boundary_fields with apply_missing=true to add missing patches and correct type mismatches.",
+      "target_entries": [
+        "boundaryField"
+      ],
+      "fields": [],
+      "solvers": [],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "boundary_field_inconsistent",
+        "boundary_patch_type_mismatch"
+      ],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not manually edit boundaryField entries without using reconcile_boundary_fields",
+    "Do not skip infer_patch_roles before reconciliation",
+    "do not edit protected mesh files",
+    "do not apply without matching current failure evidence",
+    "do not manually edit zero field boundaryField entries; use reconcile_boundary_fields",
+    "mesh boundary information is not available",
+    "Do not change solver settings unrelated to boundary conditions",
+    "Do not delete field files",
+    "Do not manually edit mesh files",
+    "mesh is not present or cannot be parsed",
+    "Do not manually edit field boundary patches with patch_boundary_field before running reconcile_boundary_fields",
+    "Do not modify mesh files",
+    "Do not remove the entire field file",
+    "field file contains critical user-defined non-uniform boundary values that would be lost",
+    "mesh boundary file is corrupted or missing",
+    "do not apply without matching current observable evidence",
+    "Do not delete or rename field files.",
+    "Do not manually edit boundaryField dictionaries without using reconcile_boundary_fields.",
+    "mesh boundary is missing or corrupted",
+    "the field file is not under 0/ directory",
+    "Do not delete field files or their contents",
+    "Do not manually edit field files to fix patch types; rely on reconcile_boundary_fields",
+    "Do not modify mesh files or constant/polyMesh/boundary",
+    "constant/polyMesh/boundary file is missing or unreadable",
+    "the mesh boundary type information is unavailable",
+    "Do not change the physical boundary conditions (e.g., inlet velocities) while fixing empty patch types",
+    "Do not manually edit other field files without running validate_case_static afterwards",
+    "the mesh does not contain empty patches",
+    "the mismatches involve patches other than empty (e.g., wall, patch) or fields other than nut",
+    "change physical field values except boundary types",
+    "mesh is missing or corrupted",
+    "modify mesh files",
+    "other fatal errors require manual intervention",
+    "Do not alter the mesh or constant/polyMesh/boundary",
+    "Do not manually edit boundaryField entries of 0/nut outside of reconcile_boundary_fields",
+    "Do not modify other field files or system files"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "record-template-0:reconcile_boundary_fields",
+      "tool_name": "reconcile_boundary_fields",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-1:validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "Run validate_case_static after reconciliation and ensure no boundary_field_inconsistent or boundary_patch_type_mismatch findings remain",
+    "apply generated MCP repair actions",
+    "validate_case_static returns success",
+    "run_openfoam_solver returns success when execution is available",
+    "after calling reconcile_boundary_fields with apply_missing=true, run validate_case_static again",
+    "check that no boundary_field_inconsistent or boundary_patch_type_mismatch findings remain",
+    "After reconciliation, run validate_case_static and ensure no boundary-related fatal findings.",
+    "After reconcile_boundary_fields, run validate_case_static and confirm zero boundary_patch_type_mismatch findings",
+    "Optionally inspect the three field files to confirm patches are correctly typed",
+    "After reconcile_boundary_fields, run validate_case_static to confirm no boundary mismatches remain.",
+    "Run validate_case_static after reconcile_boundary_fields to confirm no fatal errors remain.",
+    "If warnings about extra patches persist, note that they are not fatal and may be left for solver tolerance.",
+    "apply the selected MCP actions",
+    "run validate_case_static after the modification",
+    "Run validate_case_static again after reconciliation",
+    "Ensure no remaining boundary_patch_type_mismatch findings for the affected field files",
+    "If new mismatch findings appear, re-run reconcile_boundary_fields with apply_missing=true for those files",
+    "After repair, run validate_case_static and confirm that no boundary_patch_type_mismatch findings remain for nut.",
+    "after reconcile, run validate_case_static and confirm no fatal findings",
+    "then run simpleFoam and verify solver completes without boundary errors",
+    "After repair, validate_case_static must return no findings"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 84.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

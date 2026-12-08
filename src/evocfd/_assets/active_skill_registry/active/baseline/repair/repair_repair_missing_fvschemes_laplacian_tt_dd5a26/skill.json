@@ -1,0 +1,118 @@
+{
+  "skill_id": "repair_repair_missing_fvschemes_laplacian_tt_dd5a26",
+  "skill_type": "repair",
+  "intent": "Fix scalarTransportFoam failures caused by missing laplacian(DT,T) scheme entry in system/fvSchemes/laplacianSchemes.",
+  "retrieval_keys": {
+    "error_types": [
+      "dictionary_parse_error",
+      "missing_fvschemes_entry"
+    ],
+    "files": [
+      "system/fvSchemes",
+      "system/fvSchemes/laplacianSchemes"
+    ],
+    "target_entries": [
+      "laplacianSchemes",
+      "laplacianSchemes/laplacian(DT,T)"
+    ],
+    "fields": [
+      "T"
+    ],
+    "solvers": [
+      "scalarTransportFoam"
+    ],
+    "log_patterns": [
+      "Entry 'laplacian(DT,T)' not found",
+      "FOAM FATAL IO ERROR"
+    ],
+    "equation_families": [
+      "laplacian"
+    ],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "passive_scalar"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "missing_fvschemes_entry"
+    ],
+    "required_tools": [
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Case uses a different scalar transport equation name (e.g., laplacian(DT,S) for field S)",
+      "Do not alter the transportProperties or diffusivity field DT",
+      "Do not change the default scheme unless required by the repair",
+      "Do not modify other fvSchemes blocks (gradSchemes, divSchemes, snGradSchemes, etc.)",
+      "The error is for a different fvSchemes entry (e.g., divSchemes)",
+      "laplacianSchemes block already contains entry laplacian(DT,T)"
+    ],
+    "apply_when": [
+      "Solver is scalarTransportFoam",
+      "Error log contains 'Entry 'laplacian(DT,T)' not found'",
+      "system/fvSchemes laplacianSchemes block does not contain entry laplacian(DT,T)"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "missing_fvschemes_laplacian_entry_scalar_transport",
+      "summary": "Add the missing laplacian(DT,T) scheme entry in system/fvSchemes/laplacianSchemes when scalarTransportFoam fails with a missing_fvschemes_entry error.",
+      "target_entries": [
+        "laplacianSchemes/laplacian(DT,T)"
+      ],
+      "fields": [
+        "T"
+      ],
+      "solvers": [
+        "scalarTransportFoam"
+      ],
+      "equation_families": [
+        "laplacian"
+      ],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "missing_fvschemes_entry"
+      ],
+      "log_patterns": [
+        "Entry 'laplacian(DT,T)' not found"
+      ]
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Case uses a different scalar transport equation name (e.g., laplacian(DT,S) for field S)",
+    "Do not alter the transportProperties or diffusivity field DT",
+    "Do not change the default scheme unless required by the repair",
+    "Do not modify other fvSchemes blocks (gradSchemes, divSchemes, snGradSchemes, etc.)",
+    "The error is for a different fvSchemes entry (e.g., divSchemes)",
+    "laplacianSchemes block already contains entry laplacian(DT,T)"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Run validate_case_static after repair",
+    "Run scalarTransportFoam and verify that the FOAM FATAL IO ERROR for laplacian(DT,T) is resolved",
+    "Check that the solver completes without further missing-entry errors"
+  ],
+  "history": []
+}

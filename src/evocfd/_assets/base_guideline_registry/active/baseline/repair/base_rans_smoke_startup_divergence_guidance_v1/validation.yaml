@@ -1,0 +1,6 @@
+validation_protocol:
+- Run validate_case_static after each write-capable repair.
+- Run a short smoke solver test after static validation is clean.
+- Compare progress, first FPE location, bounding records, and continuity errors against
+  the previous run.
+- If the same failure remains, reclassify before trying another direction.

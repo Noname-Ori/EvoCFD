@@ -1,0 +1,16 @@
+allowed_tools:
+- analyze_solver_log
+- prepare_solver_continuation_from_latest_time
+- set_field_relaxation_factors
+- set_transport_solver_fallback
+- validate_case_static
+recommended_sequence:
+- set_transport_solver_fallback
+- set_field_relaxation_factors
+- validate_case_static
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

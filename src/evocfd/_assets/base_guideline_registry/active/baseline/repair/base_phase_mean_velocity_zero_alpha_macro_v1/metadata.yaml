@@ -1,0 +1,38 @@
+skill_id: base_phase_mean_velocity_zero_alpha_macro_v1
+name: Base Phase Mean Velocity Zero Alpha Macro V1
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-09T07:35:14.386828+00:00'
+updated_at: '2026-07-09T07:35:14.386828+00:00'
+created_from:
+  source_type: seed_or_legacy_skill
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: openfoam_structural
+  confidence: high
+  generalization_basis:
+  - The validation finding names the exact 0/U patch and referenced alpha field.
+  - The macro edits only the unsafe velocity boundary condition patch.
+  required_context:
+    solvers: []
+    files:
+    - 0/U
+    - 0/alpha.*
+    target_entries:
+    - outletPhaseMeanVelocity
+    - alpha
+    physics_tags:
+    - multiphase
+    error_types:
+    - phase_mean_velocity_zero_alpha_risk
+    log_patterns:
+    - outletPhaseMeanVelocity
+    - division by zero
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []

@@ -1,0 +1,54 @@
+skill_mode: macro_tool_plan
+apply_when: []
+avoid_when: []
+required_error_types: []
+required_tools:
+- inspect_case
+- infer_patch_roles
+- reconcile_boundary_fields
+- validate_case_static
+allowed_tools:
+- infer_patch_roles
+- inspect_case
+- reconcile_boundary_fields
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - simpleFoam
+    - pimpleFoam
+    - icoFoam
+    - interFoam
+    files:
+    - system/controlDict
+    - system/fvSchemes
+    - system/fvSolution
+    - constant/polyMesh/boundary
+    - 0/U
+    - 0/p
+    target_entries: []
+    physics_tags: []
+    error_types:
+    - setup_openfoam_case
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: high
+  mutation_type: change_solver_controls
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism: {}
+required_evidence: []
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

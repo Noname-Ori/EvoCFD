@@ -1,0 +1,107 @@
+skill_mode: guidance
+apply_when:
+- The solver completed at least one run and postprocess_quality_feedback is present.
+- The original user/source text contains explicit field-level boundary conditions
+  or patch-role requirements.
+- Current postprocess mismatch could plausibly be caused by boundary condition, wall-treatment,
+  or wall-shear inconsistency.
+avoid_when:
+- Do not change constant/polyMesh or rename mesh patches.
+- Do not change RASModel, molecular viscosity nu, freestream velocity U_inf, or reference
+  normalization unless the current files contradict explicit original text.
+- Do not change fvSolution/fvSchemes before completing the text-vs-current-boundary
+  audit.
+- Do not treat a postprocess mismatch as a reason to invent new physical settings;
+  only enforce settings explicitly stated in the original text or reference spec.
+- Do not keep repairing the same physical quantity after a repair worsens the postprocess
+  history; preserve or return to the best observed boundary-consistent state.
+required_error_types: []
+required_tools: []
+allowed_tools:
+- compare_postprocessing_results
+- inspect_case
+- inspect_mesh_boundary
+- inspect_openfoam_dict
+- patch_boundary_field
+- patch_dictionary_entry
+- read_openfoam_file
+- render_postprocessing_visualization
+- validate_case_static
+scope:
+  level: physics_family
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers: []
+    files:
+    - 0/U
+    - 0/p
+    - 0/nuTilda
+    - 0/nut
+    - constant/transportProperties
+    - constant/turbulenceProperties
+    - constant/polyMesh/boundary
+    - system/controlDict
+    - system/fvSolution
+    - system/fvSchemes
+    target_entries:
+    - boundaryField
+    - U outlet
+    - pressureInletOutletVelocity
+    - inletValue
+    - nuTilda inlet
+    - nuTilda top
+    - nuTilda outlet
+    - inletOutlet
+    - nut bottom
+    - nutLowReWallFunction
+    - calculated
+    - wall patch
+    - bottom
+    physics_tags:
+    - postprocess_reference_feedback
+    - physical_quality_mismatch
+    - wall_friction
+    - rans_wall_treatment
+    - boundary_layer
+    - boundary_conditions
+    error_types:
+    - postprocess_physical_reference_mismatch
+    - postprocess_reference_mismatch
+    log_patterns:
+    - postprocess_reference_mismatch
+    - postprocess_series_physical_mismatch
+    - computed_high
+    - computed_low
+    - constant_like_actual
+    - boundary conditions
+    - wall treatment
+    - wall shear
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: postprocess_explicit_boundary_consistency
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  primary_target_entry: boundaryField
+  stage: postprocess_feedback_only
+  audit_order:
+  - original_text
+  - mesh_boundary
+  - 0/U
+  - 0/p
+  - 0/nuTilda
+  - 0/nut
+required_evidence:
+- external_repair_evidence.postprocess_quality_feedback
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

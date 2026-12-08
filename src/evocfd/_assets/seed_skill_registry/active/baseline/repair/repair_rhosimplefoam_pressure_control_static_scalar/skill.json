@@ -1,0 +1,175 @@
+{
+  "skill_id": "repair_rhosimplefoam_pressure_control_static_scalar",
+  "skill_type": "repair",
+  "intent": "Repair `rhoSimpleFoam` startup failures where `system/fvSolution` pressure-control entries are malformed for OpenFOAM scalar parsing.",
+  "retrieval_keys": {
+    "error_types": [
+      "static_validation_failed",
+      "wrong_token_type",
+      "fvsolution_pressure_control_scalar_invalid",
+      "fvsolution_pressure_control_duplicate_entry"
+    ],
+    "files": [
+      "system/fvSolution"
+    ],
+    "target_entries": [
+      "SIMPLE/pMin",
+      "SIMPLE/pMax",
+      "PIMPLE/pMin",
+      "PIMPLE/pMax"
+    ],
+    "fields": [
+      "p"
+    ],
+    "solvers": [
+      "rhoSimpleFoam"
+    ],
+    "log_patterns": [
+      "Wrong token type - expected scalar value",
+      "system/fvSolution/SIMPLE/pMax",
+      "system/fvSolution/SIMPLE/pMin"
+    ],
+    "equation_families": [
+      "compressible_pressure_velocity"
+    ],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "compressible",
+      "rans"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "static_validation",
+      "fvSolution",
+      "pressure_control"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [],
+    "required_tools": [
+      "normalize_rhosimplefoam_pressure_controls",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "normalize_rhosimplefoam_pressure_controls",
+      "read_openfoam_file",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "solver application is not rhoSimpleFoam",
+      "the intended repair requires changing boundary conditions or physical freestream values",
+      "0/p has no positive pressure evidence and factor limits require a nonzero pRefValue"
+    ],
+    "apply_when": [
+      "validate_case_static reports fvsolution_pressure_control_scalar_invalid",
+      "validate_case_static reports fvsolution_pressure_control_duplicate_entry",
+      "rhoSimpleFoam log reports Wrong token type at system/fvSolution/SIMPLE/pMin or pMax"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "high",
+      "generalization_basis": [
+        "OpenFOAM dictionary scalar contract"
+      ],
+      "required_context": {
+        "solvers": [
+          "rhoSimpleFoam"
+        ],
+        "files": [
+          "system/fvSolution"
+        ],
+        "target_entries": [
+          "SIMPLE/pMin",
+          "SIMPLE/pMax",
+          "PIMPLE/pMin",
+          "PIMPLE/pMax"
+        ],
+        "physics_tags": [
+          "compressible",
+          "rans"
+        ],
+        "error_types": [
+          "fvsolution_pressure_control_scalar_invalid",
+          "fvsolution_pressure_control_duplicate_entry"
+        ],
+        "log_patterns": [
+          "Wrong token type - expected scalar value"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "deterministic_dictionary_normalization",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "rhosimplefoam_pressure_control_scalar_normalization",
+      "summary": "Normalize malformed or duplicated rhoSimpleFoam pMin/pMax pressure-control entries to plain scalar dictionary entries.",
+      "operation_kind": "structural_dictionary_repair",
+      "primary_target_entry": "system/fvSolution/SIMPLE/pMin,pMax"
+    },
+    "required_evidence": [
+      "validate_case_static finding or solver log pointing to system/fvSolution pressure-control scalar parsing",
+      "current controlDict application is rhoSimpleFoam"
+    ],
+    "anti_conditions": [
+      "non-rhoSimpleFoam solver",
+      "boundary-condition or physical-value diagnosis"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "solver application is not rhoSimpleFoam",
+    "the intended repair requires changing boundary conditions or physical freestream values",
+    "0/p has no positive pressure evidence and factor limits require a nonzero pRefValue"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "record-template-0:normalize_rhosimplefoam_pressure_controls",
+      "tool_name": "normalize_rhosimplefoam_pressure_controls",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-1:validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static reports a pressure-control scalar or duplicate-entry finding before repair",
+    "normalize_rhosimplefoam_pressure_controls edits only system/fvSolution",
+    "pMin, pMax, pMinFactor, and pMaxFactor entries are plain scalar tokens after repair",
+    "validate_case_static no longer reports fvsolution_pressure_control_* findings"
+  ],
+  "history": []
+}

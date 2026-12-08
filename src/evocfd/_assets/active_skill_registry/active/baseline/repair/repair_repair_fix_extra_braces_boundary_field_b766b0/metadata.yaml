@@ -1,0 +1,39 @@
+skill_id: repair_repair_fix_extra_braces_boundary_field_b766b0
+name: Repair Repair Fix Extra Braces Boundary Field B766B0
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-06-20T15:21:54.206560+00:00'
+updated_at: '2026-06-20T16:08:42.940618+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - tmr-workflow-2dcj-004
+  segment_id: tmr-workflow-2dcj-004:repair:2
+  case_id: 2DCJ
+owner: human_or_agent
+skill_mode: guidance
+stage: repair
+object: zero_field_files
+mechanism:
+  name: fix_extra_braces_boundary_field
+  summary: Remove redundant nested braces in boundaryField blocks that cause 'Found
+    { but expected }' parse errors in 0/ field files.
+  target_entries:
+  - boundaryField
+  fields:
+  - p
+  - U
+  - k
+  - epsilon
+  - nut
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  error_types:
+  - dictionary_parse_error
+  log_patterns:
+  - FOAM FATAL IO ERROR
+  - Found { but expected }

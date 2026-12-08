@@ -1,0 +1,68 @@
+skill_mode: macro_tool_plan
+apply_when:
+- validate_case_static reports fvsolution_pressure_control_scalar_invalid
+- validate_case_static reports fvsolution_pressure_control_duplicate_entry
+- rhoSimpleFoam log reports Wrong token type at system/fvSolution/SIMPLE/pMin or pMax
+avoid_when:
+- solver application is not rhoSimpleFoam
+- the intended repair requires changing boundary conditions or physical freestream
+  values
+- 0/p has no positive pressure evidence and factor limits require a nonzero pRefValue
+required_error_types: []
+required_tools:
+- normalize_rhosimplefoam_pressure_controls
+- validate_case_static
+allowed_tools:
+- normalize_rhosimplefoam_pressure_controls
+- read_openfoam_file
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: high
+  generalization_basis:
+  - OpenFOAM dictionary scalar contract
+  required_context:
+    solvers:
+    - rhoSimpleFoam
+    files:
+    - system/fvSolution
+    target_entries:
+    - SIMPLE/pMin
+    - SIMPLE/pMax
+    - PIMPLE/pMin
+    - PIMPLE/pMax
+    physics_tags:
+    - compressible
+    - rans
+    error_types:
+    - fvsolution_pressure_control_scalar_invalid
+    - fvsolution_pressure_control_duplicate_entry
+    log_patterns:
+    - Wrong token type - expected scalar value
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: deterministic_dictionary_normalization
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: rhosimplefoam_pressure_control_scalar_normalization
+  summary: Normalize malformed or duplicated rhoSimpleFoam pMin/pMax pressure-control
+    entries to plain scalar dictionary entries.
+  operation_kind: structural_dictionary_repair
+  primary_target_entry: system/fvSolution/SIMPLE/pMin,pMax
+required_evidence:
+- validate_case_static finding or solver log pointing to system/fvSolution pressure-control
+  scalar parsing
+- current controlDict application is rhoSimpleFoam
+anti_conditions:
+- non-rhoSimpleFoam solver
+- boundary-condition or physical-value diagnosis
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

@@ -1,0 +1,57 @@
+skill_mode: guidance
+apply_when: []
+avoid_when:
+- do not change mesh files
+- do not replace all fvSolution controls
+- do not apply this skill to ordinary simpleFoam missing p/U entries without AMI bad_cast
+  evidence
+required_error_types:
+- bad_cast
+- foam_fatal_error
+required_tools:
+- read_openfoam_file
+- inspect_openfoam_dict
+- patch_dictionary_block
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- read_openfoam_file
+- validate_case_static
+scope:
+  level: exact_signature
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - simpleFoam
+    files:
+    - system/fvSolution
+    target_entries:
+    - solvers/p
+    physics_tags: []
+    error_types:
+    - bad_cast
+    - foam_fatal_error
+    log_patterns:
+    - Attempt to cast type lduPrimitiveMeshAssembly to type fvMesh
+    - faceAreaPairGAMGAgglomeration
+    - Using lduPrimitiveAssembly
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: high
+  mutation_type: change_solver_controls
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism: {}
+required_evidence: []
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

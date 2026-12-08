@@ -1,0 +1,168 @@
+{
+  "skill_id": "base_constraint_patch_setconstrainttypes_guidance_v1",
+  "skill_type": "repair",
+  "intent": "Guide repair of OpenFOAM constraint mesh patches when field files include caseDicts/setConstraintTypes.",
+  "retrieval_keys": {
+    "error_types": [
+      "boundary_field_inconsistent",
+      "boundary_patch_type_mismatch",
+      "boundary_constraint_patch_duplicate_with_include",
+      "boundary_patch_duplicate_with_include"
+    ],
+    "files": [
+      "0/*",
+      "constant/polyMesh/boundary"
+    ],
+    "target_entries": [
+      "boundaryField",
+      "#includeEtc",
+      "setConstraintTypes",
+      "cyclic",
+      "cyclicAMI",
+      "cyclicACMI",
+      "empty",
+      "wedge",
+      "symmetry"
+    ],
+    "fields": [],
+    "log_patterns": [
+      "setConstraintTypes",
+      "cyclicACMI",
+      "cyclicAMI",
+      "patchField type zeroGradient"
+    ],
+    "solvers": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "cyclic",
+      "cyclicAMI",
+      "cyclicACMI",
+      "empty",
+      "wedge",
+      "symmetry"
+    ],
+    "physics_tags": [],
+    "task_tags": [
+      "base_guideline",
+      "constraint_patch",
+      "setConstraintTypes",
+      "boundary_condition"
+    ],
+    "mesh_conditions": [],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "apply_when": [
+      "0/* field contains #includeEtc \"caseDicts/setConstraintTypes\"",
+      "mesh boundary has constraint patches such as cyclic, cyclicAMI, cyclicACMI, empty, wedge, symmetry, or symmetryPlane",
+      "static validation reports a boundary patch type mismatch or a duplicate explicit constraint patch block"
+    ],
+    "avoid_when": [
+      "do not convert constraint patches to zeroGradient, fixedValue, wall, or generic calculated patches",
+      "do not add explicit constraint patch blocks when setConstraintTypes already handles them",
+      "do not delete or edit constant/polyMesh/boundary"
+    ],
+    "required_error_types": [
+      "boundary_field_inconsistent",
+      "boundary_patch_type_mismatch",
+      "boundary_constraint_patch_duplicate_with_include"
+    ],
+    "required_tools": [
+      "inspect_mesh_boundary",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_mesh_boundary",
+      "inspect_boundary_condition_health",
+      "read_openfoam_file",
+      "remove_boundary_patch_block",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "high",
+      "generalization_basis": [
+        "OpenFOAM's setConstraintTypes include provides patchField entries for constraint mesh patch types.",
+        "Duplicating those patches explicitly in a field file can override or conflict with the include-provided constraint handling."
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "0/*",
+          "constant/polyMesh/boundary"
+        ],
+        "target_entries": [
+          "boundaryField",
+          "setConstraintTypes"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "boundary_field_inconsistent",
+          "boundary_patch_type_mismatch",
+          "boundary_constraint_patch_duplicate_with_include"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "boundary_constraint_policy",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "constraint_patch_setconstrainttypes_policy",
+      "summary": "Treat setConstraintTypes as the source of constraint patchField entries and remove only validator-proven duplicate explicit blocks.",
+      "operation_kind": "remove_boundary_patch_block",
+      "primary_target_entry": "boundaryField"
+    },
+    "required_evidence": [
+      "field file includes caseDicts/setConstraintTypes",
+      "mesh boundary patch type is a constraint patch type",
+      "validation finding names the exact duplicated or mismatched patch"
+    ],
+    "anti_conditions": [
+      "do not rewrite whole 0/* field files",
+      "do not edit mesh boundary files",
+      "do not replace cyclicAMI or cyclicACMI with zeroGradient"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "base_guideline": true,
+    "basic_guideline_layer": true,
+    "source": "basic_guideline",
+    "evolution_mutable": false
+  },
+  "preconditions": [
+    "Inspect the mesh patch types before deciding whether a field patch is missing.",
+    "If setConstraintTypes is included, constraint mesh patches may be intentionally absent from explicit boundaryField blocks."
+  ],
+  "forbidden_actions": [
+    "Do not add explicit cyclicACMI/cyclicAMI/cyclic/empty/wedge/symmetry field blocks when setConstraintTypes is included.",
+    "Do not convert constraint patch fields to zeroGradient.",
+    "Do not edit constant/polyMesh/boundary."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Run validate_case_static after any repair.",
+    "The repaired field should keep setConstraintTypes and omit duplicated explicit constraint patch blocks."
+  ],
+  "history": []
+}

@@ -1,0 +1,22 @@
+skill_id: repair_boundary_patch_guarded
+skill_type: repair
+retrieval:
+  error_types:
+  - patch_constraint_mismatch
+  - boundary_field_inconsistent
+  log_patterns:
+  - patch type
+  - missing mesh patches
+  - not present in mesh
+  affected_files:
+  - 0/U
+  - 0/p
+  - constant/polyMesh/boundary
+  solvers: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags: []
+negative_matches:
+  error_types:
+  - dictionary_parse_error
+  log_patterns: []

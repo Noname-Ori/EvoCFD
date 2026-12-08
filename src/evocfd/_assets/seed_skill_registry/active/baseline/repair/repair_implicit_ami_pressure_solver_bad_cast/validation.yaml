@@ -1,0 +1,14 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- inspect system/fvSolution solvers/p before patching
+- confirm the bad_cast stack mentions lduPrimitiveMeshAssembly or faceAreaPairGAMGAgglomeration
+- patch only the pressure solver sub-block unless further evidence requires more
+- validate_case_static succeeds after the patch
+- a follow-up solver run no longer reports the same bad_cast

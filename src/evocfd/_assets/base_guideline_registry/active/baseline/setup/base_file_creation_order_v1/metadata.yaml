@@ -1,0 +1,47 @@
+skill_id: base_file_creation_order_v1
+name: Base File Creation Order V1
+skill_type: setup
+version: 1.0.0
+status: active
+created_at: '2026-07-07T04:42:30.819339+00:00'
+updated_at: '2026-07-07T04:42:30.819339+00:00'
+created_from:
+  source_type: human_seed_base_guideline
+  trace_ids: []
+  case_id: null
+owner: human_seed_guideline
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - OpenFOAM setup dependencies are file-ordered
+  required_context:
+    solvers: []
+    files:
+    - system/controlDict
+    - system/fvSchemes
+    - system/fvSolution
+    - constant/*
+    - 0/*
+    target_entries: []
+    physics_tags: []
+    error_types: []
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+skill_mode: guidance
+stage: setup
+object: base_guideline
+mechanism:
+  name: ordered_openfoam_file_creation
+  summary: Create controlDict, schemes, solution, constants, then 0 fields, with validation
+    after writes.
+  operation_kind: setup_guidance
+  primary_target_entry: case_files
+base_guideline: true
+basic_guideline_layer: true
+evolution_mutable: false

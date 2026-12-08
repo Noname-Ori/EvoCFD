@@ -1,0 +1,73 @@
+skill_id: setup_rans_model_selection_guidance
+skill_type: setup
+retrieval:
+  error_types:
+  - missing_model_required_initial_fields
+  - missing_initial_field_from_solver_entry
+  - turbulence_initial_field_nonpositive
+  - solver_numerical_instability
+  log_patterns: []
+  affected_files:
+  - constant/turbulenceProperties
+  - system/fvSchemes
+  - system/fvSolution
+  - 0/k
+  - 0/epsilon
+  - 0/omega
+  - 0/nut
+  - 0/alphat
+  target_entries:
+  - simulationType
+  - RASModel
+  - turbulenceProperties
+  - wallDist
+  - div(phi,k)
+  - div(phi,omega)
+  - div(phi,epsilon)
+  fields:
+  - k
+  - epsilon
+  - omega
+  - nut
+  - alphat
+  - nuTilda
+  solvers:
+  - rhoSimpleFoam
+  - simpleFoam
+  - pimpleFoam
+  - rhoPimpleFoam
+  - rhoCentralFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - rans
+  - ras
+  - laminar
+  - external_aero
+  - airfoil
+  - wing
+  - jet
+  - nozzle
+  - compressible
+  - transonic
+  - supersonic
+  - separated_flow
+  - adverse_pressure_gradient
+  mesh_conditions: []
+  task_tags:
+  - setup
+  - model_selection
+  - flow_model_selection
+  - rans
+  - ras
+  - laminar
+  - turbulence_model_selection
+  scope_level: physics_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

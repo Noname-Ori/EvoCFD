@@ -1,0 +1,66 @@
+skill_mode: guidance
+apply_when:
+- starting setup of any OpenFOAM case
+- reviewing a generated case before first solver run
+avoid_when: &id001
+- do not use as permission to overwrite files
+- do not skip solver-specific evidence
+- do not proactively stabilize fvSchemes/fvSolution before a real runtime or validation
+  symptom
+- do not switch the turbulence model when the user or reference has locked it
+required_error_types: []
+required_tools:
+- inspect_case
+- inspect_mesh_boundary
+- validate_case_static
+allowed_tools:
+- inspect_case
+- inspect_mesh_boundary
+- inspect_control_dict_functions
+- validate_case_static
+scope:
+  level: universal
+  confidence: medium
+  generalization_basis:
+  - human_seeded_general_openfoam_workflow
+  required_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags:
+    - RANS
+    - turbulence_model_selection
+    error_types: []
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: diagnostic_guidance
+  can_modify_case: false
+  requires_llm_confirmation: false
+mechanism:
+  name: conservative_case_setup_workflow
+  summary: Follow a mesh-first, physics-aware setup workflow; choose a RANS model
+    from the physical scene when it is not locked, then keep its fields, schemes,
+    solvers, and wall-distance entries consistent before validation.
+  operation_kind: diagnostic_guidance
+  primary_target_entry: workflow
+required_evidence:
+- user requirement
+- mesh boundary inspection
+- selected solver
+- selected turbulence model or reason it remains inherited from reference
+- reference case context if present
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

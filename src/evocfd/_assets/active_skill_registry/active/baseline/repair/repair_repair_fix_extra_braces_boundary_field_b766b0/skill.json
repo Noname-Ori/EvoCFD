@@ -1,0 +1,156 @@
+{
+  "skill_id": "repair_repair_fix_extra_braces_boundary_field_b766b0",
+  "skill_type": "repair",
+  "intent": "Fix a dictionary parse error in 0/ field files (p, U, k, epsilon, nut, etc.) caused by an extra pair of braces wrapping each patch sub-dictionary inside the `boundaryField` block. The OpenFOAM parser expects plain `patch { ... }` entries, not `{ patch { ... } }`.",
+  "retrieval_keys": {
+    "error_types": [
+      "dictionary_parse_error"
+    ],
+    "files": [
+      "0/U",
+      "0/epsilon",
+      "0/k",
+      "0/nut",
+      "0/p",
+      "0/p/boundaryField/top"
+    ],
+    "target_entries": [
+      "boundaryField"
+    ],
+    "fields": [
+      "U",
+      "epsilon",
+      "k",
+      "nut",
+      "p"
+    ],
+    "solvers": [
+      "simpleFoam",
+      "icoFoam",
+      "pimpleFoam",
+      "pisoFoam"
+    ],
+    "log_patterns": [
+      "FOAM FATAL IO ERROR",
+      "Found { but expected }",
+      "Required entry 'freestreamValue' missing in dictionary"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "incompressible",
+      "rans",
+      "steady",
+      "turbulent"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "structural_dictionary_repair"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "dictionary_parse_error"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "write_openfoam_file"
+    ],
+    "allowed_tools": [
+      "read_openfoam_file",
+      "validate_case_static",
+      "write_openfoam_file",
+      "inspect_openfoam_dict",
+      "patch_boundary_field",
+      "patch_dictionary_entry"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "BoundaryField syntax is already correct and error is elsewhere",
+      "Do not change boundary types or values except to remove the extra braces",
+      "Do not delete the backup files",
+      "Do not modify constant/polyMesh files",
+      "The affected file is not a field file (e.g., system/ dictionary)",
+      "Do not alter other patch blocks or the internalField.",
+      "Do not change the patch type.",
+      "Do not rewrite the entire 0/p file; only modify the specific patch block.",
+      "the 0/p file does not exist or is not a pressure field",
+      "the freestreamPressure type is not used",
+      "the patch block already contains a freestreamValue entry"
+    ],
+    "apply_when": [
+      "Case mesh is valid and field files exist in 0/",
+      "Original field files are backed up as .bak",
+      "The solver log contains the exact error 'Required entry 'freestreamValue' missing in dictionary' with a path to 0/p/boundaryField/<patch>.",
+      "The file 0/p is readable and has a valid boundaryField dictionary.",
+      "The patch in question has type freestreamPressure."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "fix_extra_braces_boundary_field",
+      "summary": "Remove redundant nested braces in boundaryField blocks that cause 'Found { but expected }' parse errors in 0/ field files.",
+      "target_entries": [
+        "boundaryField"
+      ],
+      "fields": [
+        "p",
+        "U",
+        "k",
+        "epsilon",
+        "nut"
+      ],
+      "solvers": [
+        "simpleFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "dictionary_parse_error"
+      ],
+      "log_patterns": [
+        "FOAM FATAL IO ERROR",
+        "Found { but expected }"
+      ]
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "BoundaryField syntax is already correct and error is elsewhere",
+    "Do not change boundary types or values except to remove the extra braces",
+    "Do not delete the backup files",
+    "Do not modify constant/polyMesh files",
+    "The affected file is not a field file (e.g., system/ dictionary)",
+    "Do not alter other patch blocks or the internalField.",
+    "Do not change the patch type.",
+    "Do not rewrite the entire 0/p file; only modify the specific patch block.",
+    "the 0/p file does not exist or is not a pressure field",
+    "the freestreamPressure type is not used",
+    "the patch block already contains a freestreamValue entry"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Run validate_case_static after repair to confirm no new static issues",
+    "After adding the entry, run validate_case_static to ensure no new dictionary errors.",
+    "Optionally inspect the modified 0/p with inspect_openfoam_dict to confirm the entry is present."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 66.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

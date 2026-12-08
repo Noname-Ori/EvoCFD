@@ -1,0 +1,39 @@
+skill_id: repair_scalartransport_missing_t_solver_asymmetric
+skill_type: repair
+retrieval:
+  error_types:
+  - missing_fvsolution_entry
+  - invalid_solver_type
+  log_patterns:
+  - Entry 'T' not found in dictionary "system/fvSolution/solvers"
+  - Unknown asymmetric matrix solver type PCG
+  - Valid asymmetric matrix solver types
+  affected_files:
+  - system/fvSolution
+  target_entries:
+  - solvers/T
+  fields:
+  - T
+  solvers:
+  - scalarTransportFoam
+  equation_families:
+  - scalar_transport
+  matrix_types:
+  - asymmetric
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - fvSolution
+  - solver_block
+  - scalar_transport
+  scope_level: exact_signature
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: true
+negative_matches:
+  error_types:
+  - wrong_token_type
+  - protected_mesh_edit
+  log_patterns: []

@@ -1,0 +1,22 @@
+skill_id: repair_dictionary_parse_error_3f75f6
+skill_type: repair
+retrieval:
+  error_types:
+  - dictionary_parse_error
+  log_patterns:
+  - FOAM FATAL IO ERROR
+  affected_files:
+  - 0/p/boundaryField/outlet
+  target_entries: []
+  fields:
+  - p/boundaryField/outlet
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags: []
+negative_matches:
+  error_types: []
+  log_patterns: []

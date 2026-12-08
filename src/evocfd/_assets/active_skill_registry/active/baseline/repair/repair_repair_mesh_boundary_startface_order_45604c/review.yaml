@@ -1,0 +1,24 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment shows a successful repair of mesh_boundary_startface_order
+      via sort_poly_mesh_boundary_by_start_face, followed by static validation passing.
+      The error is detectable by validate_case_static and the fix is safe and reusable.
+      The skill is proposed as guidance because the required repair tool is not in
+      the currently available MCP tool set.
+    segment_id: e2e-tmr-2dwmh-20260623-batch050-full-tmr:repair:0

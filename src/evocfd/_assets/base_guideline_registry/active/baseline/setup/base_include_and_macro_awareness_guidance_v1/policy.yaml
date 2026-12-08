@@ -1,0 +1,69 @@
+skill_mode: guidance
+apply_when:
+- a file contains local include or includeEtc ./...
+- a field or dictionary uses macro references
+- editing the caller would duplicate an included entry
+avoid_when: &id001
+- do not patch caller and included owner with conflicting values
+- do not expand global includeEtc files as editable local files
+required_error_types:
+- dictionary_parse_error
+- missing_entry
+- boundary_field_inconsistent
+required_tools:
+- read_openfoam_file
+- inspect_openfoam_dict
+allowed_tools:
+- inspect_case
+- read_openfoam_file
+- inspect_openfoam_dict
+- patch_dictionary_entry
+- patch_dictionary_block
+- patch_boundary_field
+- validate_case_static
+scope:
+  level: openfoam_structural
+  confidence: high
+  generalization_basis:
+  - OpenFOAM dictionaries can delegate entries to local include files or macros
+  required_context:
+    solvers: []
+    files:
+    - 0/*
+    - system/*
+    - constant/*
+    target_entries:
+    - '#include'
+    - $macro
+    physics_tags: []
+    error_types: []
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: patch_dictionary_entry
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: include_macro_owner_awareness
+  summary: Patch the owner file of an included or macro-defined entry instead of duplicating
+    conflicting entries in the caller.
+  operation_kind: program_coupling_guidance
+  primary_target_entry: '#include'
+required_evidence:
+- local_include_graph
+- macro_graph
+- read file content showing include or macro references
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

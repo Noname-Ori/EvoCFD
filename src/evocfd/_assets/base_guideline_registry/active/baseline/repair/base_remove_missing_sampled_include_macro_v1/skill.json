@@ -1,0 +1,148 @@
+{
+  "skill_id": "base_remove_missing_sampled_include_macro_v1",
+  "skill_type": "repair",
+  "intent": "Remove one optional local sampling include when runtime evidence proves that its sampled registry objects are unavailable.",
+  "retrieval_keys": {
+    "error_types": [
+      "function_object_sampled_object_missing"
+    ],
+    "files": [
+      "system/controlDict"
+    ],
+    "target_entries": [
+      "functions"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [
+      "failed lookup of sampled.",
+      "Could not locate subRegion"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_macro",
+      "structural_dictionary_repair",
+      "optional_post_processing"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "function_object_sampled_object_missing"
+    ],
+    "required_tools": [
+      "remove_dictionary_include",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "remove_dictionary_include",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not clear the entire functions block.",
+      "Do not remove unrelated function objects or includes.",
+      "Do not create placeholder surfaces or sampled assets."
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_structural",
+      "confidence": "medium",
+      "generalization_basis": [
+        "openfoam_case_structure"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/controlDict"
+        ],
+        "target_entries": [
+          "functions"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "function_object_sampled_object_missing"
+        ],
+        "log_patterns": [
+          "failed lookup of sampled.",
+          "Could not locate subRegion"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "single_function_include_removal",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "remove_orphaned_sampling_include",
+      "summary": "Remove only the functions-level sampling include after runtime lookup failure proves its sampled registry objects are unavailable.",
+      "primary_target_entry": "functions"
+    },
+    "required_evidence": [
+      "function_object_sampled_object_missing signature",
+      "system/controlDict contains an exact functions-level local include named sampling"
+    ],
+    "anti_conditions": [
+      "Do not remove sampling requested by the user or required for the primary simulation result."
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not clear the entire functions block.",
+    "Do not remove unrelated function objects or includes.",
+    "Do not create placeholder surfaces or sampled assets."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "remove-sampling-include",
+      "tool_name": "remove_dictionary_include",
+      "arguments": {
+        "case_path": "${case_path}",
+        "relative_path": "system/controlDict",
+        "block_name": "functions",
+        "include_name": "sampling"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static succeeds after the include removal",
+    "only the exact sampling include is removed",
+    "the next solver run advances beyond the sampled-object lookup failure"
+  ],
+  "history": []
+}

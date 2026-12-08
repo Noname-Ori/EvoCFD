@@ -1,0 +1,86 @@
+skill_mode: guidance
+apply_when:
+- validate_case_static is clean or only reports unrelated warnings
+- solver fails with floating point exception, divergence, NaN, or exploding continuity
+  errors
+- a trusted matching tutorial, paper, or user-provided reference case is available
+avoid_when:
+- solver, mesh patches, cellZones, regions, or physics model do not match the reference
+- the reference is only loosely similar
+- a deterministic static repair tool already addresses the failure
+required_tools:
+- validate_case_static
+- analyze_solver_log
+- inspect_case
+- read_openfoam_file
+allowed_tools:
+- validate_case_static
+- analyze_solver_log
+- inspect_case
+- inspect_openfoam_dict
+- read_openfoam_file
+- inspect_boundary_condition_health
+scope:
+  level: case_family
+  confidence: medium
+  generalization_basis:
+  - physical initial and boundary values require a trusted local reference or user
+    requirement
+  required_context:
+    solvers: []
+    files:
+    - 0/*
+    - 0.orig/*
+    - constant/fvOptions
+    - constant/*Properties
+    - system/fvSchemes
+    - system/fvSolution
+    target_entries:
+    - internalField
+    - boundaryField
+    - fvOptions
+    - solvers
+    - relaxationFactors
+    physics_tags: []
+    error_types:
+    - numerical_instability
+    - floating_point_exception
+    - divergence
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: reference_guided_physical_initial_and_boundary_alignment
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: trusted_reference_case_alignment
+  summary: Use a trusted matching reference to align unstable physical fields and
+    numerics after deterministic static repairs are clean.
+  operation_kind: reference_guided_repair
+  primary_target_entry: 0/* and system/constant dictionaries
+required_evidence:
+- solver and physics model match the reference
+- mesh patch names and cellZones match or can be mapped unambiguously
+- the failing field or dictionary differs from the trusted reference in an entry relevant
+  to the logged instability
+- static validation is clean after deterministic tools have run
+anti_conditions:
+- Do not hardcode values from one case family into generic tools.
+- Do not copy reference values when the user description gives conflicting physical
+  values.
+- Do not change solver identity to match a reference unless the user-selected solver
+  was wrong and not locked.
+- Do not treat numerical divergence guidance as proof of a unique physical value.
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

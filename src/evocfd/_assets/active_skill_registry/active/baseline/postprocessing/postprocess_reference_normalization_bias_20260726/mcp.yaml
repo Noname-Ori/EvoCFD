@@ -1,0 +1,16 @@
+allowed_tools:
+- assess_openfoam_convergence
+- compare_postprocessing_results
+- inspect_openfoam_dict
+- patch_boundary_field
+- patch_dictionary_entry
+- read_openfoam_file
+- render_postprocessing_visualization
+- validate_case_static
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

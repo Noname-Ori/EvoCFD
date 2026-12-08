@@ -1,0 +1,37 @@
+skill_mode: guidance
+apply_when:
+- case_path exists
+- mesh boundary is available in constant/polyMesh/boundary
+- static validation has identified missing patches in zero field files
+- validate_case_static has been run and produced fatal boundary field findings (missing
+  patches, extra patches, or type mismatches)
+- Static validation (validate_case_static) has been run and returned boundary_field_inconsistent
+  findings with missing_patches evidence for one or more field files.
+avoid_when:
+- Do not manually edit mesh files
+- Do not remove existing patches that are present in the mesh
+- missing patches are of type 'empty' or 'symmetry' that must match exact mesh topology
+  (use with caution)
+- Do not delete fields or create new ones unless explicitly needed.
+- Do not manually edit individual boundary patches in field files; use reconcile_boundary_fields.
+- case is already valid (no boundary findings)
+- user explicitly prohibits boundary modifications
+- Do not manually edit field files to add missing patches; rely on reconcile_boundary_fields.
+- Do not remove extra patches without first checking whether they are required by
+  the case setup.
+- validation_only_reports_extra_patches_without_missing_patches
+required_error_types:
+- boundary_field_inconsistent
+- boundary_patch_type_mismatch
+required_tools:
+- reconcile_boundary_fields
+- validate_case_static
+allowed_tools:
+- reconcile_boundary_fields
+- validate_case_static
+- inspect_case
+- inspect_mesh_boundary
+- read_openfoam_file
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

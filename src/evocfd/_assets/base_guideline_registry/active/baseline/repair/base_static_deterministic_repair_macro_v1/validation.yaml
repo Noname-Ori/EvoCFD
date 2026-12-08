@@ -1,0 +1,13 @@
+success_criteria:
+  static:
+  - validate_case_static succeeds or advances to unsupported residual findings
+  execution: []
+evidence_required:
+- triggering_static_findings
+- selected_mcp_tools
+- mcp_results
+- after_validation
+protocol:
+- Every invocation records trigger_finding_types.
+- Every invocation records tool_plan_tools.
+- Every invocation ends with validate_case_static.

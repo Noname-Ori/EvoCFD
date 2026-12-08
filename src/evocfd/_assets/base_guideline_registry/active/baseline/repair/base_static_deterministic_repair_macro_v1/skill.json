@@ -1,0 +1,193 @@
+{
+  "skill_id": "base_static_deterministic_repair_macro_v1",
+  "skill_type": "repair",
+  "intent": "Purpose",
+  "retrieval_keys": {
+    "error_types": [
+      "field_dimension_contract_mismatch",
+      "boundary_condition_required_entry_missing",
+      "boundary_patch_value_missing",
+      "invalid_freestream_patch_type",
+      "thermophysical_thermotype_duplicate",
+      "thermophysical_thermotype_entry_missing",
+      "missing_model_required_initial_fields",
+      "missing_initial_field_from_solver_entry",
+      "local_include_file_missing",
+      "boundary_patch_duplicate_with_include",
+      "fvoptions_missing_cell_zone",
+      "rho_simple_pressure_control_entry_invalid",
+      "rho_simple_pressure_reference_missing",
+      "missing_phase_turbulence_initial_fields",
+      "fvsolution_combined_solver_preconditioner_token",
+      "fvsolution_solver_preconditioner_incompatible",
+      "dictionary_unquoted_regex_key",
+      "post_patch_dictionary_unquoted_regex_key",
+      "boundary_field_anonymous_nested_patch_body",
+      "boundary_patch_type_mismatch",
+      "boundary_patch_type_alias",
+      "mesh_boundary_startface_order",
+      "function_object_sampled_object_missing",
+      "phase_mean_velocity_zero_alpha_risk",
+      "boundary_field_inconsistent",
+      "thermophysical_energy_temperature_mismatch",
+      "absolute_pressure_nonpositive",
+      "thermophysical_temperature_nonpositive",
+      "thermophysical_internal_energy_nonpositive",
+      "stale_refinement_level_file"
+    ],
+    "files": [],
+    "target_entries": [
+      "boundaryField",
+      "fvSolution/solvers",
+      "fvSolution/SIMPLE",
+      "controlDict/functions",
+      "fvOptions"
+    ],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "openfoam_static_contract"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_macro",
+      "deterministic_repair",
+      "static_preflight",
+      "router"
+    ],
+    "scope_level": "openfoam_static_contract",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "deterministic_router",
+    "required_error_types": [],
+    "required_tools": [
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "normalize_alpha_contact_angle_boundary",
+      "normalize_cyclic_acmi_patch_order",
+      "materialize_openfoam_include_file",
+      "remove_stale_refinement_level_files",
+      "normalize_control_dict_duplicate_entries",
+      "normalize_freestream_boundary_condition",
+      "normalize_boundary_patch_required_values",
+      "normalize_invalid_freestream_patch_types",
+      "reconcile_perfect_gas_energy_temperature",
+      "normalize_turbulence_positive_initial_fields",
+      "materialize_thermal_shell_initial_fields",
+      "materialize_fvdom_radiation_intensity_field",
+      "normalize_compressible_alphat_wall_functions",
+      "normalize_acmi_turbulence_constraint_patches",
+      "normalize_openfoam2406_porosity_fvoptions",
+      "normalize_turbulence_model_names",
+      "normalize_const_transport_viscosity",
+      "ensure_pressure_reference_cell",
+      "normalize_fvsolution_relaxation_factors_alias",
+      "reconcile_case_field_dimensions",
+      "normalize_fvsolution_solver_blocks",
+      "normalize_fvsolution_model_solver_fields",
+      "normalize_rhosimplefoam_pressure_controls",
+      "initialize_bounded_thermo_startup_fields",
+      "initialize_positive_thermo_internal_energy",
+      "normalize_turbulence_transport_numerics",
+      "normalize_boundary_field_nested_patch_bodies",
+      "reconcile_boundary_fields",
+      "write_openfoam_file",
+      "validate_case_static",
+      "validate_case_modification_legality",
+      "normalize_nonwall_wall_function_patch_types",
+      "sort_poly_mesh_boundary_by_start_face",
+      "remove_boundary_patch_block",
+      "patch_boundary_field",
+      "remove_missing_zone_fvoptions",
+      "infer_patch_roles",
+      "patch_dictionary_block",
+      "remove_control_dict_functions",
+      "remove_dictionary_block"
+    ],
+    "negative_conditions": [
+      "numerical_instability_without_static_contract"
+    ],
+    "avoid_when": [
+      "the finding requires choosing solver, model, physical initial values, or stabilization strategy"
+    ],
+    "apply_when": [
+      "validate_case_static reports deterministic static-contract findings"
+    ],
+    "fallback": {
+      "if_uncertain": "continue_to_guidance_or_llm",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "openfoam_static_contract",
+      "confidence": "high",
+      "generalization_basis": [
+        "Static validation findings encode deterministic preconditions.",
+        "The router only dispatches allowlisted MCP tools."
+      ]
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "deterministic_static_contract_repair",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "static_finding_to_deterministic_mcp_router",
+      "summary": "Translate known static-validation findings into conservative MCP tool plans, then re-run validate_case_static.",
+      "operation_kind": "deterministic_router"
+    },
+    "required_evidence": [
+      "validate_case_static finding type",
+      "recommended_tool or static-contract evidence",
+      "post-repair validate_case_static result",
+      "deterministic static repair branch selected by RepairAgent router",
+      "trigger finding type is covered by base_static_deterministic_repair_macro_v1"
+    ],
+    "anti_conditions": [
+      "Do not call a tool when the finding lacks deterministic evidence.",
+      "Do not infer solver identity, model choices, or numerical stabilization.",
+      "Do not execute embedded deterministic static repair branches unless this base deterministic router skill is available."
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "the finding requires choosing solver, model, physical initial values, or stabilization strategy"
+  ],
+  "tool_plan": [
+    {
+      "action_id": "record-template-0:validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "record-template-1:validate_case_static",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "Every invocation records trigger_finding_types.",
+    "Every invocation records tool_plan_tools.",
+    "Every invocation ends with validate_case_static."
+  ],
+  "history": []
+}

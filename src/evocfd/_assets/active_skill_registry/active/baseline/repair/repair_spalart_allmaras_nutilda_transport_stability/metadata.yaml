@@ -1,0 +1,39 @@
+skill_id: repair_spalart_allmaras_nutilda_transport_stability
+name: Repair Spalart Allmaras Nutilda Transport Stability
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-08-20T00:00:00+00:00'
+updated_at: '2026-08-20T00:00:00+00:00'
+created_from:
+  source_type: human_directed_system_repair
+  trace_ids:
+  - tmr-2dzp-official-tmr-sa-success-bc-clean-e2e-glm52-r1-fullbudget
+owner: human_or_agent
+scope:
+  level: solver_family
+  rationale: Applies to simpleFoam Spalart-Allmaras cases with runtime nuTilda transport
+    stress.
+mechanism:
+  name: spalart_allmaras_nutilda_transport_stability
+  summary: Normalize bounded nuTilda transport numerics before generic transport solver
+    fallback.
+  target_entries:
+  - divSchemes/div(phi,nuTilda)
+  - wallDist/method
+  - relaxationFactors/equations/nuTilda
+  - fvSolution/solvers/nuTilda
+  fields:
+  - nuTilda
+  - nut
+  solvers:
+  - simpleFoam
+  equation_families:
+  - SIMPLE
+  - RAS
+  error_types:
+  - numerical_instability
+  - floating_point_exception
+  log_patterns:
+  - Solving for nuTilda
+  - bounding nuTilda

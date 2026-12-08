@@ -1,0 +1,24 @@
+skill_id: repair_repair_mesh_boundary_startface_order_45604c
+skill_type: repair
+retrieval:
+  error_types:
+  - mesh_boundary_startface_order
+  log_patterns:
+  - mesh boundary patch blocks are not ordered by startFace, which can make OpenFOAM
+    report patch-face inconsistency
+  affected_files:
+  - constant/polyMesh/boundary
+  target_entries: []
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - non-ordered startFace
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - mesh_repair
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,156 @@
+{
+  "skill_id": "postprocess_convergence_gate_extend_solver_20260726",
+  "skill_type": "postprocessing",
+  "intent": "After a successful solver run reaches postprocess feedback but reference comparison is unreliable because convergence is not established, prioritize residual and continuity evidence and continue the solve with bounded controlDict edits before physical setup edits.",
+  "retrieval_keys": {
+    "error_types": [
+      "postprocess_reference_mismatch",
+      "postprocess_physical_reference_mismatch"
+    ],
+    "files": [
+      "system/controlDict"
+    ],
+    "target_entries": [
+      "postprocess_quality_feedback",
+      "convergence_assessment",
+      "endTime",
+      "writeInterval"
+    ],
+    "fields": [
+      "p",
+      "U",
+      "k",
+      "epsilon",
+      "omega",
+      "nuTilda"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "postprocess_reference_mismatch",
+      "not_converged",
+      "convergence_assessment",
+      "extend_or_continue_solver_before_physical_repair"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "postprocess_reference_feedback",
+      "convergence_not_converged",
+      "convergence_uncertain"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "postprocess_feedback",
+      "postprocess_repair",
+      "convergence_gate"
+    ],
+    "scope_level": "openfoam_structural",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "postprocess_reference_mismatch",
+      "postprocess_physical_reference_mismatch"
+    ],
+    "required_tools": [
+      "assess_openfoam_convergence"
+    ],
+    "allowed_tools": [
+      "assess_openfoam_convergence",
+      "inspect_openfoam_dict",
+      "patch_dictionary_entry",
+      "read_openfoam_file",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not modify 0/* fields, turbulenceProperties, transportProperties, thermophysicalProperties, or RANS model solely from postprocess bias before convergence is established.",
+      "Do not treat a short smoke run as physically converged evidence.",
+      "Do not let smoke controls overwrite an endTime extension intended to continue convergence."
+    ],
+    "apply_when": [
+      "A solver run completed successfully and postprocess_quality_feedback is present.",
+      "convergence_assessment is present or assess_openfoam_convergence can be run on the solver log.",
+      "convergence_assessment.status is not_converged, uncertain, or unknown."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "physics_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [
+          "system/controlDict"
+        ],
+        "target_entries": [
+          "postprocess_quality_feedback",
+          "convergence_assessment",
+          "endTime",
+          "writeInterval"
+        ],
+        "physics_tags": [
+          "postprocess_reference_feedback",
+          "convergence_not_converged",
+          "convergence_uncertain"
+        ],
+        "error_types": [
+          "postprocess_reference_mismatch",
+          "postprocess_physical_reference_mismatch"
+        ],
+        "log_patterns": [
+          "postprocess_reference_mismatch",
+          "not_converged",
+          "convergence_assessment",
+          "extend_or_continue_solver_before_physical_repair"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "postprocess_bounded_runtime_control",
+      "can_modify_case": true,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "trigger_phase": "postprocess_quality_feedback_after_solver_success",
+      "primary_target_entry": "system/controlDict/endTime"
+    },
+    "required_evidence": [
+      "external_repair_evidence.postprocess_quality_feedback"
+    ],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not modify 0/* fields, turbulenceProperties, transportProperties, thermophysicalProperties, or RANS model solely from postprocess bias before convergence is established.",
+    "Do not treat a short smoke run as physically converged evidence.",
+    "Do not let smoke controls overwrite an endTime extension intended to continue convergence."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Run or inspect assess_openfoam_convergence output.",
+    "If not converged, patch system/controlDict endTime/writeInterval to continue a bounded solve and validate statically.",
+    "After rerun, compare residual status before interpreting physical reference mismatch."
+  ],
+  "history": []
+}

@@ -1,0 +1,57 @@
+skill_mode: macro_tool_plan
+apply_when:
+- checkMesh must confirm severe non-orthogonality
+- case must be valid structurally before applying
+- Case is structurally valid (passes static validation)
+- Solver is simpleFoam
+- Mesh has high non-orthogonality (max non-orthogonality > 80 degrees or many severely
+  non-orthogonal faces)
+- Solver log contains floating point exception and continuity error explosion
+- nNonOrthogonalCorrectors is 0 or insufficient
+avoid_when:
+- Do not alter boundary conditions unless evidence of mismatch is found.
+- Do not change the turbulence model or physical constants.
+- Do not modify mesh files.
+- Do not reduce the time step below 0.1 without separate evidence.
+- a different solver (e.g., pimpleFoam) is used
+- divergence is caused by non-mesh issues (e.g., wrong boundary conditions, missing
+  turbulence model)
+- the mesh is orthogonal or only mildly non-orthogonal (max <70 degrees)
+- do not alter solver type from GAMG for pressure
+- do not change physical boundary conditions
+- do not edit mesh files
+- do not modify turbulence model constants
+- instability is due to other causes (e.g., CFL limit, boundary conditions)
+- mesh orthogonality is good (max < 70 deg)
+- other repair skills are more appropriate
+- Do not change div schemes to unbounded or upwind without reason
+- Do not change turbulence model
+- Do not edit mesh files
+- Do not modify physical boundary conditions
+- Do not reduce relaxation factors below the bounded values used in the repair (p=0.1,
+  equations=0.5)
+- case does not have kOmegaSST or similar RAS turbulence model (because the repair
+  was validated for that class)
+- mesh is orthogonal or near-orthogonal
+- nNonOrthogonalCorrectors already >= 2 and relaxation factors already low
+- solver is not simpleFoam
+required_error_types:
+- floating_point_exception
+- numerical_instability
+required_tools:
+- analyze_solver_log
+- run_openfoam_utility
+- summarize_check_mesh_log
+- set_limited_nonorthogonal_schemes
+- set_simple_numerical_stabilization
+allowed_tools:
+- analyze_solver_log
+- run_openfoam_utility
+- summarize_check_mesh_log
+- set_limited_nonorthogonal_schemes
+- set_simple_numerical_stabilization
+- validate_case_static
+- run_openfoam_solver
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

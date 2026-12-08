@@ -1,0 +1,70 @@
+skill_id: base_rans_smoke_startup_divergence_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  - solver_numerical_instability
+  - floating_point_exception
+  - divergence
+  - continuity_error_explosion
+  - solver_numerical_warning
+  log_patterns:
+  - floating point exception
+  - SIGFPE
+  - bounding
+  - continuity error
+  - smoothSolver
+  - DICPCG
+  affected_files:
+  - 0/*
+  - constant/turbulenceProperties
+  - constant/transportProperties
+  - system/fvSchemes
+  - system/fvSolution
+  target_entries:
+  - internalField
+  - boundaryField
+  - relaxationFactors
+  - divSchemes
+  fields:
+  - U
+  - p
+  - k
+  - epsilon
+  - omega
+  - nut
+  solvers:
+  - simpleFoam
+  equation_families:
+  - momentum
+  - pressure
+  - turbulence
+  matrix_types:
+  - pressure_velocity_coupling
+  - turbulence_transport
+  mesh_features:
+  - high_aspect_ratio
+  - boundary_layer
+  - wall_bounded
+  physics_tags:
+  - incompressible
+  - RANS
+  - kEpsilon
+  - boundary_layer
+  - separated_flow
+  mesh_conditions:
+  - high_aspect_ratio
+  - wall_bounded
+  task_tags:
+  - base_guideline
+  - rans_smoke
+  - startup_divergence
+  - turbulence_initialization
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

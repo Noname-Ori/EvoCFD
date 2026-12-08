@@ -1,0 +1,120 @@
+{
+  "skill_id": "repair_dictionary_parse_error_956c70",
+  "skill_type": "repair",
+  "intent": "Reuse a validated repair segment for a similar OpenFOAM failure.",
+  "retrieval_keys": {
+    "error_types": [
+      "dictionary_parse_error",
+      "missing_fvsolution_entry",
+      "thermophysical_energy_solver_mismatch"
+    ],
+    "files": [
+      "system/fvSolution",
+      "system/fvSolution/solvers"
+    ],
+    "target_entries": [
+      "relaxationFactors-SIMPLE/equations",
+      "solvers/Ux",
+      "solvers/Uy",
+      "solvers/Uz",
+      "solvers/h",
+      "solvers/hFinal"
+    ],
+    "fields": [
+      "Ux",
+      "Uy",
+      "Uz",
+      "h",
+      "hFinal"
+    ],
+    "solvers": [],
+    "log_patterns": [
+      "Entry 'h' not found",
+      "FOAM FATAL IO ERROR"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "patch_dictionary_block"
+    ],
+    "allowed_tools": [
+      "analyze_solver_log",
+      "patch_dictionary_block",
+      "run_openfoam_solver",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not edit protected mesh files",
+      "do not apply without matching current failure evidence"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": "disabled_until_review",
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "dictionary_parse_error",
+      "target_entries": [
+        "relaxationFactors-SIMPLE/equations",
+        "solvers/Ux",
+        "solvers/Uy",
+        "solvers/Uz",
+        "solvers/h",
+        "solvers/hFinal"
+      ],
+      "fields": [
+        "Ux",
+        "Uy",
+        "Uz",
+        "h",
+        "hFinal"
+      ],
+      "solvers": [],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "dictionary_parse_error",
+        "missing_fvsolution_entry"
+      ],
+      "log_patterns": [
+        "Entry 'h' not found",
+        "FOAM FATAL IO ERROR"
+      ]
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not edit protected mesh files",
+    "do not apply without matching current failure evidence"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "apply generated MCP repair actions",
+    "validate_case_static returns success",
+    "run_openfoam_solver returns success when execution is available"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 8.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

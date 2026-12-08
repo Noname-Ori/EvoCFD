@@ -1,0 +1,29 @@
+skill_mode: guidance
+apply_when:
+- The static validation error is fvoptions_missing_cell_zone
+- The mesh has no cellZones (verify with inspect_mesh_boundary or inspect_openfoam_dict)
+- The fvOptions file contains only the block(s) that reference the missing cellZone
+  and no other blocks
+avoid_when:
+- Do not delete the file if the user intends to use fvOptions
+- Do not remove fvOptions if it contains other required blocks
+- fvOptions contains other functional blocks not related to missing cellZones
+- user explicitly needs fvOptions for physics
+- do not edit protected mesh files
+- do not apply without matching current failure evidence
+required_error_types:
+- fvoptions_missing_cell_zone
+required_tools:
+- read_openfoam_file
+- validate_case_static
+- write_openfoam_file
+allowed_tools:
+- inspect_mesh_boundary
+- read_openfoam_file
+- validate_case_static
+- write_openfoam_file
+- analyze_solver_log
+- run_openfoam_solver
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

@@ -1,0 +1,163 @@
+{
+  "skill_id": "setup_static_validate_openfoam_case",
+  "skill_type": "setup",
+  "intent": "After constructing a case, inspect and statically validate it before execution.",
+  "retrieval_keys": {
+    "error_types": [
+      "setup_openfoam_case"
+    ],
+    "files": [
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution",
+      "constant/polyMesh/boundary",
+      "0/U",
+      "0/p"
+    ],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [
+      "simpleFoam",
+      "pimpleFoam",
+      "icoFoam",
+      "interFoam"
+    ],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "setup",
+      "validation",
+      "openfoam_case"
+    ],
+    "scope_level": "solver_family",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [],
+    "required_tools": [
+      "inspect_case",
+      "infer_patch_roles",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "infer_patch_roles",
+      "inspect_case",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "solver_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "simpleFoam",
+          "pimpleFoam",
+          "icoFoam",
+          "interFoam"
+        ],
+        "files": [
+          "system/controlDict",
+          "system/fvSchemes",
+          "system/fvSolution",
+          "constant/polyMesh/boundary",
+          "0/U",
+          "0/p"
+        ],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": [
+          "setup_openfoam_case"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "high",
+      "mutation_type": "change_solver_controls",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {},
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [],
+  "tool_plan": [
+    {
+      "action_id": "template-inspect-case",
+      "tool_name": "inspect_case",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-infer-patch-roles",
+      "tool_name": "infer_patch_roles",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-reconcile-boundary-fields",
+      "tool_name": "reconcile_boundary_fields",
+      "arguments": {
+        "case_path": "${case_path}",
+        "apply_missing": true
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "template-static-validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": "${case_path}"
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static returns success with no fatal findings"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 100.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

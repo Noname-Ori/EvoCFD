@@ -1,0 +1,66 @@
+skill_mode: guidance
+apply_when:
+- steady or SIMPLE-like solver diverges
+- pressure or equation residuals are unstable
+- diagnostic recommends set_simple_numerical_stabilization
+avoid_when: &id001
+- do not add relaxation to solvers where algorithm does not use it
+- do not make extreme changes without evidence
+required_error_types:
+- numerical_instability
+- solver_divergence
+- pressure_solver_stress
+required_tools:
+- inspect_openfoam_dict
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- patch_dictionary_entry
+- set_simple_numerical_stabilization
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - relaxation factors apply to solver-family specific algorithms
+  required_context:
+    solvers: []
+    files:
+    - system/fvSolution
+    target_entries:
+    - relaxationFactors
+    physics_tags: []
+    error_types:
+    - numerical_instability
+    - solver_divergence
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: patch_dictionary_block
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: bounded_relaxation_factor_stabilization
+  summary: Lower relaxation factors conservatively when solver stress evidence supports
+    it.
+  operation_kind: patch_dictionary_block
+  primary_target_entry: relaxationFactors
+required_evidence:
+- fvSolution SIMPLE/PIMPLE/PISO algorithm block
+- residual behavior
+- diagnostic recommendation
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

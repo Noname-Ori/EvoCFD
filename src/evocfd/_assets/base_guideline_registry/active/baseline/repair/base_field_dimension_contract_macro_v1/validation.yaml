@@ -1,0 +1,12 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static succeeds after the dimensions-only patches
+- every changed 0/* dimensions entry has a recorded deterministic contract source
+- the next solver run removes or advances beyond the original dimension mismatch

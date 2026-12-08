@@ -1,0 +1,45 @@
+skill_id: base_case_setup_overall_workflow_v1
+name: Base Case Setup Overall Workflow V1
+skill_type: setup
+version: 1.0.0
+status: active
+created_at: '2026-07-07T04:42:30.819339+00:00'
+updated_at: '2026-07-07T04:42:30.819339+00:00'
+created_from:
+  source_type: human_seed_base_guideline
+  trace_ids: []
+  case_id: null
+owner: human_seed_guideline
+scope:
+  level: universal
+  confidence: medium
+  generalization_basis:
+  - human_seeded_general_openfoam_workflow
+  required_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags:
+    - RANS
+    - turbulence_model_selection
+    error_types: []
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+skill_mode: guidance
+stage: setup
+object: base_guideline
+mechanism:
+  name: conservative_case_setup_workflow
+  summary: Follow a mesh-first, physics-aware setup workflow; choose a RANS model
+    from the physical scene when it is not locked, then keep its fields, schemes,
+    solvers, and wall-distance entries consistent before validation.
+  operation_kind: diagnostic_guidance
+  primary_target_entry: workflow
+base_guideline: true
+basic_guideline_layer: true
+evolution_mutable: false

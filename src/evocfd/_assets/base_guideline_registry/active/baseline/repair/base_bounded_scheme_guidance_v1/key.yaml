@@ -1,0 +1,48 @@
+skill_id: base_bounded_scheme_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  - solver_numerical_instability
+  - floating_point_exception
+  - bounded_field_values
+  - divergence
+  - continuity_error_explosion
+  - turbulence_bounding_fpe
+  log_patterns:
+  - floating point exception
+  - Courant Number
+  - bounding
+  - bounding k
+  - bounding epsilon
+  affected_files:
+  - system/fvSchemes
+  target_entries:
+  - divSchemes
+  - laplacianSchemes
+  - snGradSchemes
+  fields:
+  - U
+  - k
+  - epsilon
+  - omega
+  - nuTilda
+  - alpha
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - bounded_schemes
+  - numerical_stability
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

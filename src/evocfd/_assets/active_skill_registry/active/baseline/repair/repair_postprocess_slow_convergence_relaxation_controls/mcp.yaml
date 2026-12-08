@@ -1,0 +1,29 @@
+allowed_tools:
+- inspect_case
+- inspect_openfoam_dict
+- inspect_numerical_settings
+- read_openfoam_file
+- assess_openfoam_convergence
+- raise_field_relaxation_factors
+- prepare_solver_continuation_from_latest_time
+- validate_case_static
+recommended_sequence:
+- inspect_numerical_settings
+- raise_field_relaxation_factors
+- prepare_solver_continuation_from_latest_time
+- validate_case_static
+tool_constraints:
+  raise_field_relaxation_factors:
+    protected_physical_files:
+    - 0/U
+    - 0/p
+    - 0/nuTilda
+    - constant/transportProperties
+    - constant/turbulenceProperties
+    bounded_targets:
+    - system/fvSolution/relaxationFactors
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

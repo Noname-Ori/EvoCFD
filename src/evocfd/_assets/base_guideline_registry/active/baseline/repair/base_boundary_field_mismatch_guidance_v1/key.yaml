@@ -1,0 +1,32 @@
+skill_id: base_boundary_field_mismatch_guidance_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - boundary_field_inconsistent
+  - missing_boundary_patch
+  - extra_boundary_patch
+  log_patterns: []
+  affected_files:
+  - 0/*
+  - constant/polyMesh/boundary
+  target_entries:
+  - boundaryField
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - base_guideline
+  - boundary_reconciliation
+  - repair
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

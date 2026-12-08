@@ -1,0 +1,174 @@
+{
+  "skill_id": "repair_repair_fvoptions_missing_cellzone_3c18d4",
+  "skill_type": "repair",
+  "intent": "Remove inherited `system/fvOptions` that contain references to cellZones not present in the mesh. The repair replaces the file with a minimal, valid dictionary declaring no options, allowing the solver to proceed without fvOptions.",
+  "retrieval_keys": {
+    "error_types": [
+      "fvoptions_missing_cell_zone"
+    ],
+    "files": [
+      "system/fvOptions"
+    ],
+    "target_entries": [
+      "cellZone",
+      "fvOptions/cellZone"
+    ],
+    "fields": [],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "fvOptions block porosity1 references missing cellZone: porousZone",
+      "references missing cellZone"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "no_cell_zones"
+    ],
+    "physics_tags": [],
+    "mesh_conditions": [
+      "no_cell_zones"
+    ],
+    "task_tags": [
+      "repair",
+      "static_validation",
+      "fvoptions_cleanup",
+      "fvOptions_cleanup",
+      "missing_cell_zone",
+      "remove_fvOptions"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "macro_tool_plan",
+    "required_error_types": [
+      "fvoptions_missing_cell_zone"
+    ],
+    "required_tools": [
+      "validate_case_static",
+      "write_openfoam_file",
+      "read_openfoam_file"
+    ],
+    "allowed_tools": [
+      "validate_case_static",
+      "write_openfoam_file",
+      "patch_dictionary_block",
+      "read_openfoam_file",
+      "inspect_mesh_boundary"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not apply without matching current observable evidence",
+      "do not edit protected mesh files",
+      "Do not delete fvOptions if other blocks are present and needed",
+      "Do not edit mesh files to add cell zones",
+      "Do not remove individual entries from fvOptions if the block is the only content; remove the whole file instead",
+      "fvOptions contains other active options that are needed",
+      "mesh cell zones exist but the name is misspelled (rename in fvOptions instead)",
+      "user explicitly requests porosity or other fvOptions",
+      "Do not remove fvOptions if the mesh has any cell zones, as this may delete valid fvOptions entries.",
+      "mesh_has_cell_zones",
+      "Do not alter any other case files",
+      "Do not attempt to add the missing cell zone unless explicitly requested by the user",
+      "Do not delete or modify fvOptions if the mesh contains any cell zones",
+      "fvOptions is explicitly required for the simulation (e.g., MRF, porous media)",
+      "mesh contains any cell zones",
+      "Do not delete or clear system/fvOptions if the mesh contains any cell zones.",
+      "Do not modify fvOptions before verifying the mesh cell-zone list.",
+      "Do not remove fvOptions if the user explicitly requires physical models such as porous media, MRF, or explicit source terms.",
+      "mesh has any cell zones",
+      "user intends to use fvOptions (e.g., porous media, MRF, body forces)",
+      "Do not modify any other fvOptions content if present; only apply when the file is fully replaceable.",
+      "system/fvOptions contains blocks that do not reference missing cell zones"
+    ],
+    "apply_when": [
+      "Case static validation reports a fatal finding of type 'fvoptions_missing_cell_zone' in system/fvOptions.",
+      "static validation error fvoptions_missing_cell_zone",
+      "system/fvOptions exists",
+      "the file contains only the block referencing the missing cell zone",
+      "system/fvOptions exists and contains a block that references a cellZone not present in the mesh.",
+      "The mesh has no cell zones (available_cell_zones is empty).",
+      "validate_case_static returns a fatal finding of type fvoptions_missing_cell_zone",
+      "inspect_mesh_boundary or inspect_case confirms no cell zones present in the mesh",
+      "Mesh has no cell zones (confirm via inspect_mesh_boundary or the diagnostics of validate_case_static).",
+      "system/fvOptions exists and contains at least one block that references a cell zone not present in the mesh.",
+      "No other evidence (e.g., user instruction) indicates that fvOptions are required for the simulation.",
+      "Validate case static check reports fvoptions_missing_cell_zone.",
+      "Mesh inspection confirms no cell zones are present."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": "disabled_until_review",
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "remove_inherited_fvoptions_with_missing_cellzone",
+      "summary": "When a case inherits system/fvOptions that references a cellZone not present in the mesh, replace the file with a minimal fvOptions dictionary containing no options.",
+      "target_entries": [],
+      "fields": [],
+      "solvers": [
+        "simpleFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [
+        "no_cell_zones"
+      ],
+      "error_types": [
+        "fvoptions_missing_cell_zone"
+      ],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not apply without matching current observable evidence",
+    "do not edit protected mesh files",
+    "Do not delete fvOptions if other blocks are present and needed",
+    "Do not edit mesh files to add cell zones",
+    "Do not remove individual entries from fvOptions if the block is the only content; remove the whole file instead",
+    "fvOptions contains other active options that are needed",
+    "mesh cell zones exist but the name is misspelled (rename in fvOptions instead)",
+    "user explicitly requests porosity or other fvOptions",
+    "Do not remove fvOptions if the mesh has any cell zones, as this may delete valid fvOptions entries.",
+    "mesh_has_cell_zones",
+    "Do not alter any other case files",
+    "Do not attempt to add the missing cell zone unless explicitly requested by the user",
+    "Do not delete or modify fvOptions if the mesh contains any cell zones",
+    "fvOptions is explicitly required for the simulation (e.g., MRF, porous media)",
+    "mesh contains any cell zones",
+    "Do not delete or clear system/fvOptions if the mesh contains any cell zones.",
+    "Do not modify fvOptions before verifying the mesh cell-zone list.",
+    "Do not remove fvOptions if the user explicitly requires physical models such as porous media, MRF, or explicit source terms.",
+    "mesh has any cell zones",
+    "user intends to use fvOptions (e.g., porous media, MRF, body forces)",
+    "Do not modify any other fvOptions content if present; only apply when the file is fully replaceable.",
+    "system/fvOptions contains blocks that do not reference missing cell zones"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "After writing the new fvOptions, run validate_case_static. The repair is successful if no fvOptions-related fatal findings remain.",
+    "After removal, run validate_case_static and ensure no fvOptions-related errors remain.",
+    "If the solver later runs successfully, the repair is confirmed.",
+    "Validate that the static check (validate_case_static) returns no new findings.",
+    "After the repair, run validate_case_static and confirm no findings remain.",
+    "Proceed to solver execution to verify the case runs to completion.",
+    "Run validate_case_static and confirm that the fvoptions_missing_cell_zone error is gone.",
+    "Optionally inspect_mesh_boundary to verify that the mesh still has no cell zones.",
+    "Rerun validate_case_static and confirm no fvOptions errors.",
+    "Run the solver to confirm successful start without fvOptions-related errors."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 62.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

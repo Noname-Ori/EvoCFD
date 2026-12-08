@@ -1,0 +1,72 @@
+skill_mode: guidance
+apply_when:
+- convection-related instability appears
+- turbulence or phase fields are repeatedly bounded
+- diagnostic recommends limited or upwind schemes
+avoid_when: &id001
+- do not replace stable reference schemes without evidence
+- do not apply one scheme to incompatible fields
+- do not use this during setup before a runtime instability or explicit missing-scheme
+  diagnostic
+required_error_types:
+- numerical_instability
+- bounded_field_values
+- divergence
+required_tools:
+- inspect_openfoam_dict
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- patch_dictionary_block
+- patch_dictionary_entry
+- set_limited_nonorthogonal_schemes
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - bounded schemes are solver and field dependent
+  required_context:
+    solvers: []
+    files:
+    - system/fvSchemes
+    target_entries:
+    - divSchemes
+    - laplacianSchemes
+    - snGradSchemes
+    physics_tags: []
+    error_types:
+    - numerical_instability
+    - bounded_field_values
+    - divergence
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: patch_dictionary_block
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: bounded_scheme_stabilization
+  summary: Patch fvSchemes toward bounded or limited forms when numerical evidence
+    supports more dissipative discretization.
+  operation_kind: patch_dictionary_block
+  primary_target_entry: divSchemes
+required_evidence:
+- solver log bounding records
+- Courant or continuity behavior
+- fvSchemes current entries
+- mesh nonorthogonality evidence
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

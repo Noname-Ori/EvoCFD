@@ -1,0 +1,217 @@
+{
+  "skill_id": "setup_rans_model_selection_guidance",
+  "skill_type": "setup",
+  "intent": "Choose the flow-model family before writing turbulenceProperties and initial fields: preserve explicit laminar/LES/DNS requirements, prefer kOmegaSST for external aerodynamic RANS flows, prefer kEpsilon only when internal/free-shear evidence supports it, and keep model-specific field contracts consistent.",
+  "retrieval_keys": {
+    "error_types": [
+      "missing_model_required_initial_fields",
+      "missing_initial_field_from_solver_entry",
+      "turbulence_initial_field_nonpositive",
+      "solver_numerical_instability"
+    ],
+    "files": [
+      "constant/turbulenceProperties",
+      "system/fvSchemes",
+      "system/fvSolution",
+      "0/k",
+      "0/epsilon",
+      "0/omega",
+      "0/nut",
+      "0/alphat"
+    ],
+    "target_entries": [
+      "simulationType",
+      "RASModel",
+      "turbulenceProperties",
+      "wallDist",
+      "div(phi,k)",
+      "div(phi,omega)",
+      "div(phi,epsilon)"
+    ],
+    "fields": [
+      "k",
+      "epsilon",
+      "omega",
+      "nut",
+      "alphat",
+      "nuTilda"
+    ],
+    "solvers": [
+      "rhoSimpleFoam",
+      "simpleFoam",
+      "pimpleFoam",
+      "rhoPimpleFoam",
+      "rhoCentralFoam"
+    ],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "rans",
+      "ras",
+      "laminar",
+      "external_aero",
+      "airfoil",
+      "wing",
+      "jet",
+      "nozzle",
+      "compressible",
+      "transonic",
+      "supersonic",
+      "separated_flow",
+      "adverse_pressure_gradient"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "setup",
+      "model_selection",
+      "flow_model_selection",
+      "rans",
+      "ras",
+      "laminar",
+      "turbulence_model_selection"
+    ],
+    "scope_level": "physics_family",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "apply_komega_sst_rans_template",
+      "infer_patch_roles",
+      "initialize_bounded_thermo_startup_fields",
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "inspect_openfoam_dict",
+      "normalize_turbulence_transport_numerics",
+      "read_openfoam_file",
+      "set_limit_temperature_startup_guard",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not blindly inherit kEpsilon from an internal-flow reference for an external aero airfoil/wing case.",
+      "Do not switch an explicitly laminar case to RAS just because a RANS-capable solver is used.",
+      "Do not change farfield boundary conditions as part of model selection.",
+      "Do not create epsilon fields for kOmegaSST unless another active model or solver entry requires them."
+    ],
+    "apply_when": [
+      "Target setup has turbulenceProperties, a RANS-capable solver, compressible jet/aero evidence, or user text naming laminar/RANS/LES/DNS.",
+      "The user has not explicitly required a different named model than the one selected."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "physics_family",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "rhoSimpleFoam",
+          "simpleFoam",
+          "pimpleFoam",
+          "rhoPimpleFoam",
+          "rhoCentralFoam"
+        ],
+        "files": [
+          "constant/turbulenceProperties",
+          "system/fvSchemes",
+          "system/fvSolution",
+          "0/k",
+          "0/epsilon",
+          "0/omega",
+          "0/nut",
+          "0/alphat"
+        ],
+        "target_entries": [
+          "simulationType",
+          "RASModel",
+          "turbulenceProperties",
+          "wallDist",
+          "div(phi,k)",
+          "div(phi,omega)",
+          "div(phi,epsilon)"
+        ],
+        "physics_tags": [
+          "rans",
+          "ras",
+          "laminar",
+          "external_aero",
+          "airfoil",
+          "wing",
+          "jet",
+          "nozzle",
+          "compressible",
+          "transonic",
+          "supersonic",
+          "separated_flow",
+          "adverse_pressure_gradient"
+        ],
+        "error_types": [
+          "missing_model_required_initial_fields",
+          "missing_initial_field_from_solver_entry",
+          "turbulence_initial_field_nonpositive",
+          "solver_numerical_instability"
+        ],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "high",
+      "mutation_type": "change_physics_model",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {},
+    "required_evidence": [
+      "constant/turbulenceProperties"
+    ],
+    "anti_conditions": [
+      "LES required",
+      "DNS required"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not blindly inherit kEpsilon from an internal-flow reference for an external aero airfoil/wing case.",
+    "Do not switch an explicitly laminar case to RAS just because a RANS-capable solver is used.",
+    "Do not change farfield boundary conditions as part of model selection.",
+    "Do not create epsilon fields for kOmegaSST unless another active model or solver entry requires them."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Record whether simulationType is laminar, RAS, LES, or DNS and cite the evidence from user text, reference, solver family, and patch roles.",
+    "If RAS/kOmegaSST is selected, include 0/k, 0/omega, 0/nut, compressible 0/alphat, wallDist meshWave, div(phi,k), div(phi,omega), and fvSolution coverage.",
+    "If RAS/kEpsilon is selected, include 0/k, 0/epsilon, 0/nut, compressible 0/alphat, div(phi,k), div(phi,epsilon), and fvSolution coverage.",
+    "If laminar is selected, remove model-specific turbulence field requirements and do not leave fvSolution solver entries for k/epsilon/omega/nut.",
+    "Run validate_case_static after the setup plan."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 28.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

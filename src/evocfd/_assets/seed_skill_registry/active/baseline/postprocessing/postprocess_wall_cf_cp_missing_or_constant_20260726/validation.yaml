@@ -1,0 +1,14 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- Inspect controlDict functions and mesh wall patch names.
+- Ensure upsert_openfoam_postprocessing is called with the requested wall_cp_cf patches.
+- Check wallShearStress output at the latest time and compare again.
+- If the flow is zero despite explicit freestream intent, repair 0/U inlet/internalField
+  consistency and validate.

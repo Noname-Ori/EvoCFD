@@ -1,0 +1,74 @@
+skill_id: postprocess_boundary_condition_text_consistency_audit_v1
+skill_type: postprocessing
+retrieval:
+  error_types:
+  - postprocess_physical_reference_mismatch
+  - postprocess_reference_mismatch
+  log_patterns:
+  - postprocess_reference_mismatch
+  - postprocess_series_physical_mismatch
+  - computed_high
+  - computed_low
+  - constant_like_actual
+  - boundary conditions
+  - wall treatment
+  - wall shear
+  affected_files:
+  - 0/U
+  - 0/p
+  - 0/nuTilda
+  - 0/nut
+  - constant/transportProperties
+  - constant/turbulenceProperties
+  - constant/polyMesh/boundary
+  - system/controlDict
+  - system/fvSolution
+  - system/fvSchemes
+  target_entries:
+  - boundaryField
+  - U outlet
+  - pressureInletOutletVelocity
+  - inletValue
+  - nuTilda inlet
+  - nuTilda top
+  - nuTilda outlet
+  - inletOutlet
+  - nut bottom
+  - nutLowReWallFunction
+  - calculated
+  - wall patch
+  - bottom
+  fields:
+  - U
+  - p
+  - nuTilda
+  - nut
+  - Cf
+  - wallShearStress
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - postprocess_reference_feedback
+  - physical_quality_mismatch
+  - wall_friction
+  - rans_wall_treatment
+  - boundary_layer
+  - boundary_conditions
+  mesh_conditions: []
+  task_tags:
+  - postprocess_feedback
+  - postprocess_repair
+  - boundary_condition_consistency
+  - explicit_text_consistency
+  - tmr
+  - 2DZP
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

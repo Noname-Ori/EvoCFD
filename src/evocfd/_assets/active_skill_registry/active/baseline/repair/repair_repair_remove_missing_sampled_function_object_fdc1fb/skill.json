@@ -1,0 +1,131 @@
+{
+  "skill_id": "repair_repair_remove_missing_sampled_function_object_fdc1fb",
+  "skill_type": "repair",
+  "intent": "Resolve the fatal error `function_object_sampled_object_missing` that occurs when a sampled function object in system/controlDict (or its included files) references STL surface files that do not exist in the case directory. The repair removes the offending function object block from the include chain, allowing the solver to start when surface sampling is not required.",
+  "retrieval_keys": {
+    "error_types": [
+      "function_object_sampled_object_missing",
+      "fvsolution_pressure_control_legacy_density_limit",
+      "fvsolution_pressure_reference_missing",
+      "thermophysical_energy_solver_mismatch"
+    ],
+    "files": [
+      "system/controlDict",
+      "system/fieldTransfer",
+      "system/fvSolution"
+    ],
+    "target_entries": [
+      "SIMPLE",
+      "functions",
+      "sampled",
+      "solvers/h"
+    ],
+    "fields": [
+      "h"
+    ],
+    "solvers": [
+      "rhoSimpleFoam"
+    ],
+    "log_patterns": [
+      "controlDict functions reference sampled surface objects whose source surface files are missing",
+      "could not locate subregion",
+      "could not locate subregion \"sampled.plane-0.25",
+      "could not locate subregion \"sampled.plane-0.25\"",
+      "could not locate subregion \"sampled.plane-0.45",
+      "could not locate subregion \"sampled.plane-0.45\"",
+      "could not locate subregion \"sampled.plane-0.55",
+      "could not locate subregion \"sampled.plane-0.55\"",
+      "failed lookup of sampled.",
+      "rhoSimpleFoam SIMPLE controls should define pRefCell or pRefPoint before solver execution",
+      "rhoSimpleFoam SIMPLE controls should define pRefValue before solver execution",
+      "rhoSimpleFoam SIMPLE uses legacy rhoMax; OpenFOAM 2406 can fail when reference density cannot be evaluated, so use pMax or pMaxFactor instead",
+      "rhoSimpleFoam SIMPLE uses legacy rhoMin; OpenFOAM 2406 can fail when reference density cannot be evaluated, so use pMin or pMinFactor instead",
+      "thermoType energy sensibleEnthalpy requires an fvSolution solver entry covering h, but none was found"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "function_object_repair"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "function_object_sampled_object_missing"
+    ],
+    "required_tools": [
+      "inspect_control_dict_functions"
+    ],
+    "allowed_tools": [
+      "inspect_control_dict_functions",
+      "remove_dictionary_block",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not delete the functions block if it contains other necessary function objects like abort or scalarTransport.",
+      "Do not remove the entire functions block unless only the problematic function object remains.",
+      "surface sampling is required for post-processing",
+      "the user explicitly requests to keep the function objects"
+    ],
+    "apply_when": [
+      "The case must be a valid OpenFOAM case with system/controlDict containing a functions block that includes a sampled function object referencing missing STL files."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "remove_sampled_function_object_missing_surface",
+      "summary": "When a sampled function object in system/controlDict includes references to missing STL surface files, causing a fatal startup error, the function object block can be removed from the controlDict include chain to allow the solver to proceed, provided surface sampling is not required for the current workflow.",
+      "target_entries": [
+        "functions"
+      ],
+      "fields": [],
+      "solvers": [
+        "rhoSimpleFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "function_object_sampled_object_missing"
+      ],
+      "log_patterns": [
+        "could not locate subregion",
+        "failed lookup of sampled.",
+        "could not locate subregion \"sampled.plane-0.25\"",
+        "could not locate subregion \"sampled.plane-0.45\"",
+        "could not locate subregion \"sampled.plane-0.55\""
+      ]
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not delete the functions block if it contains other necessary function objects like abort or scalarTransport.",
+    "Do not remove the entire functions block unless only the problematic function object remains.",
+    "surface sampling is required for post-processing",
+    "the user explicitly requests to keep the function objects"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "After removing the function object block, run validate_case_static to ensure no remaining findings."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 60.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

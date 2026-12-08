@@ -1,0 +1,66 @@
+skill_id: base_numerical_deterministic_repair_macro_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - floating_point_exception
+  - numerical_instability
+  - solver_failed
+  files:
+  - system/fvSolution
+  - system/fvSchemes
+  - constant/fvOptions
+  - 0/U
+  - 0/p
+  - 0/e
+  - 0/T
+  target_entries:
+  - solvers
+  - SIMPLE
+  - PIMPLE
+  - relaxationFactors
+  - divSchemes
+  - laplacianSchemes
+  - snGradSchemes
+  - limitVelocity
+  - internalField
+  fields:
+  - p
+  - p_rgh
+  - U
+  - e
+  - T
+  - rho
+  - k
+  - epsilon
+  - omega
+  - nuTilda
+  log_patterns:
+  - Foam::sigFpe::sigHandler
+  - time step continuity errors
+  - No Iterations 1000
+  - 'GAMG:  Solving for p'
+  - 'pressureControl: p max'
+  - Unknown asymmetric matrix solver type PCG
+  - transonic true
+  - 'smoothSolver:  Solving for Ux'
+  solvers: []
+  equation_families: []
+  matrix_types:
+  - symmetric
+  - asymmetric
+  mesh_features: []
+  physics_tags: []
+  task_tags:
+  - base_macro
+  - base_guideline
+  - deterministic_repair
+  - numerical_stabilization
+  mesh_conditions: []
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

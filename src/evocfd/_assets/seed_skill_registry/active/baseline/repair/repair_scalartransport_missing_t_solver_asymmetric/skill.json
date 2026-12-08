@@ -1,0 +1,140 @@
+{
+  "skill_id": "repair_scalartransport_missing_t_solver_asymmetric",
+  "skill_type": "repair",
+  "intent": "Repair scalarTransportFoam fvSolution solver entries for scalar field T using an asymmetric solver family.",
+  "retrieval_keys": {
+    "error_types": [
+      "missing_fvsolution_entry",
+      "invalid_solver_type"
+    ],
+    "files": [
+      "system/fvSolution"
+    ],
+    "target_entries": [
+      "solvers/T"
+    ],
+    "fields": [
+      "T"
+    ],
+    "solvers": [
+      "scalarTransportFoam"
+    ],
+    "log_patterns": [
+      "Entry 'T' not found in dictionary \"system/fvSolution/solvers\"",
+      "Unknown asymmetric matrix solver type PCG",
+      "Valid asymmetric matrix solver types"
+    ],
+    "equation_families": [
+      "scalar_transport"
+    ],
+    "matrix_types": [
+      "asymmetric"
+    ],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "fvSolution",
+      "solver_block",
+      "scalar_transport"
+    ],
+    "scope_level": "exact_signature",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "missing_fvsolution_entry",
+      "invalid_solver_type"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "read_openfoam_file",
+      "validate_case_static"
+    ],
+    "negative_conditions": [
+      "wrong_token_type",
+      "protected_mesh_edit"
+    ],
+    "avoid_when": [
+      "do not use PCG for an asymmetric scalarTransportFoam T equation",
+      "do not edit constant/polyMesh files",
+      "do not infer scalar field names without log or 0/ field evidence"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "exact_signature",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "scalarTransportFoam"
+        ],
+        "files": [
+          "system/fvSolution"
+        ],
+        "target_entries": [
+          "solvers/T"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "missing_fvsolution_entry",
+          "invalid_solver_type"
+        ],
+        "log_patterns": [
+          "Entry 'T' not found in dictionary \"system/fvSolution/solvers\"",
+          "Unknown asymmetric matrix solver type PCG",
+          "Valid asymmetric matrix solver types"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "high",
+      "mutation_type": "change_solver_controls",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {},
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not use PCG for an asymmetric scalarTransportFoam T equation",
+    "do not edit constant/polyMesh files",
+    "do not infer scalar field names without log or 0/ field evidence"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "inspect system/fvSolution and current scalar field files before patching",
+    "solvers/T uses an asymmetric solver accepted by OpenFOAM, such as PBiCGStab with DILU when appropriate",
+    "validate_case_static succeeds after the patch",
+    "a follow-up solver run no longer reports missing solvers/T or invalid asymmetric solver type"
+  ],
+  "history": []
+}

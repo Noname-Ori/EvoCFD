@@ -1,0 +1,159 @@
+schema_id: openfoam-com-v2406-safe-fill-scope
+version_family: openfoam.com-v2406
+purpose: >
+  Finite safe-fill scope for generated OpenFOAM case dictionaries. This is not an
+  exhaustive OpenFOAM reference; values outside this scope require a reference case,
+  validated skill evidence, or explicit human approval.
+
+case_structure:
+  required_files:
+    - system/controlDict
+    - system/fvSchemes
+    - system/fvSolution
+    - constant/polyMesh/boundary
+  required_directories:
+    - "0"
+    - constant
+    - system
+  protected_paths:
+    - constant/polyMesh
+
+system/controlDict:
+  required_entries:
+    - application
+    - startFrom
+    - stopAt
+    - endTime
+    - deltaT
+    - writeControl
+    - writeInterval
+  entries:
+    application:
+      allowed:
+        - icoFoam
+        - simpleFoam
+        - pimpleFoam
+        - pisoFoam
+        - scalarTransportFoam
+        - buoyantBoussinesqSimpleFoam
+        - buoyantPimpleFoam
+        - rhoSimpleFoam
+        - rhoPimpleFoam
+        - rhoCentralFoam
+        - interFoam
+        - shallowWaterFoam
+        - twoPhaseEulerFoam
+        - reactingFoam
+        - cavitatingFoam
+    startFrom:
+      allowed: [startTime, firstTime, latestTime]
+    stopAt:
+      allowed: [endTime, writeNow, noWriteNow, nextWrite]
+    writeControl:
+      allowed: [timeStep, runTime, adjustableRunTime, cpuTime, clockTime]
+    writeFormat:
+      allowed: [ascii, binary]
+    writeCompression:
+      allowed: ["off", "on"]
+    timeFormat:
+      allowed: [general, fixed, scientific]
+    runTimeModifiable:
+      allowed: ["true", "false"]
+
+system/fvSchemes:
+  sections:
+    ddtSchemes:
+      default:
+        allowed:
+          - steadyState
+          - Euler
+          - backward
+          - localEuler
+          - CrankNicolson 0.5
+    gradSchemes:
+      default:
+        allowed:
+          - Gauss linear
+          - leastSquares
+          - cellLimited Gauss linear 1
+          - faceLimited Gauss linear 1
+    divSchemes:
+      default:
+        allowed:
+          - none
+          - Gauss linear
+          - Gauss upwind
+          - Gauss linearUpwind grad(U)
+          - Gauss limitedLinear 1
+          - bounded Gauss upwind
+    laplacianSchemes:
+      default:
+        allowed:
+          - Gauss linear corrected
+          - Gauss linear limited 0.5
+          - Gauss linear uncorrected
+    interpolationSchemes:
+      default:
+        allowed:
+          - linear
+          - upwind
+    snGradSchemes:
+      default:
+        allowed:
+          - corrected
+          - limited 0.5
+          - uncorrected
+    wallDist:
+      method:
+        allowed: [meshWave]
+
+system/fvSolution:
+  linear_solvers:
+    allowed: [GAMG, smoothSolver, PCG, PBiCG, PBiCGStab, diagonal]
+  smoothers:
+    allowed: [GaussSeidel, symGaussSeidel, DIC, DILU]
+  algorithms:
+    allowed: [SIMPLE, PISO, PIMPLE]
+  algorithm_entries:
+    nCorrectors: int
+    nOuterCorrectors: int
+    nNonOrthogonalCorrectors: int
+    momentumPredictor: bool
+    consistent: bool
+    correctPhi: bool
+
+constant/turbulenceProperties:
+  simulationType:
+    allowed: [laminar, RAS, LES]
+  RASModel:
+    allowed: [kEpsilon, realizableKE, RNGkEpsilon, kOmega, kOmegaSST, SpalartAllmaras]
+  LESModel:
+    allowed: [Smagorinsky, WALE, kEqn, dynamicKEqn]
+
+boundaryField:
+  mesh_patch_type_rules:
+    wall:
+      U: [noSlip, fixedValue, movingWallVelocity]
+      p: [zeroGradient, fixedValue]
+      T: [fixedValue, zeroGradient]
+      k: [kqRWallFunction, fixedValue, zeroGradient]
+      epsilon: [epsilonWallFunction, fixedValue, zeroGradient]
+      omega: [omegaWallFunction, fixedValue, zeroGradient]
+      nut: [nutkWallFunction, nutUSpaldingWallFunction, calculated]
+      alphat: [compressible::alphatWallFunction, alphatWallFunction, calculated]
+      default: [zeroGradient, fixedValue, calculated]
+    patch:
+      U: [fixedValue, zeroGradient, inletOutlet, pressureInletOutletVelocity]
+      p: [fixedValue, zeroGradient, totalPressure]
+      T: [fixedValue, zeroGradient, inletOutlet]
+      default: [fixedValue, zeroGradient, inletOutlet, calculated]
+    empty:
+      default: [empty]
+    symmetryPlane:
+      default: [symmetryPlane]
+    wedge:
+      default: [wedge]
+    cyclic:
+      default: [cyclic]
+    processor:
+      default: [processor]

@@ -1,0 +1,122 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: 'The segment shows a clear, reusable pattern: a function object
+      fatal error caused by missing sample cells is resolved by clearing the entire
+      functions block in system/controlDict, allowing the solver to complete the smoke
+      test. The repair is well-justified for initial setup and can be safely replayed
+      as a guidance skill with appropriate warnings.'
+    segment_id: e2e-tmr-2dzp-20260621-batch003:repair:1
+merged_candidates:
+- proposal_id: proposal-repair_function_object_sample_cell_missing_d609a3-296ffc2b
+  candidate_skill_id: repair_function_object_sample_cell_missing_d609a3
+  similarity: 0.8571428571428571
+  source_trace_ids:
+  - e2e-tmr-2dzp-20260622-batch014-regression
+  created_at: '2026-06-21T16:12:51.217596+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+    candidate_skill_id: repair_function_object_sample_cell_missing_d609a3
+    similarity: 0.8571428571428571
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sample_cell_missing_106953-2953cac2
+  candidate_skill_id: repair_function_object_sample_cell_missing_106953
+  similarity: 0.8571428571428571
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260622-batch014-regression
+  created_at: '2026-06-21T16:21:03.747680+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+    candidate_skill_id: repair_function_object_sample_cell_missing_106953
+    similarity: 0.8571428571428571
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sample_cell_missing_f502a3-90bb10be
+  candidate_skill_id: repair_function_object_sample_cell_missing_f502a3
+  similarity: 0.8571428571428571
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260623-batch047-full-tmr
+  created_at: '2026-06-24T03:33:21.758754+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_function_object_sample_cell_missing_f04aa3-5e3a9bdd
+  candidate_skill_id: repair_function_object_sample_cell_missing_f04aa3
+  similarity: 0.8571428571428571
+  source_trace_ids:
+  - e2e-tmr-three-hard-bfstmr-20260624-batch071
+  created_at: '2026-06-24T10:33:44.887949+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+    candidate_skill_id: repair_function_object_sample_cell_missing_f04aa3
+    similarity: 0.8571428571428571
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sample_cell_missing_d8a5dd-ddfce444
+  candidate_skill_id: repair_function_object_sample_cell_missing_d8a5dd
+  similarity: 0.8571428571428571
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dwmh-20260624-batch071
+  created_at: '2026-06-24T10:41:09.574361+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+    candidate_skill_id: repair_function_object_sample_cell_missing_d8a5dd
+    similarity: 0.8571428571428571
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sample_cell_missing_65142e-1c112cb0
+  candidate_skill_id: repair_function_object_sample_cell_missing_65142e
+  similarity: 0.8571428571428571
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dml-20260624-batch071
+  created_at: '2026-06-24T10:55:28.654783+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+    candidate_skill_id: repair_function_object_sample_cell_missing_65142e
+    similarity: 0.8571428571428571
+    threshold: 0.62
+- proposal_id: proposal-repair_function_object_sample_cell_missing_dbbc03-c9de565c
+  candidate_skill_id: repair_function_object_sample_cell_missing_dbbc03
+  similarity: 0.8285714285714285
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dfdctmr-20260624-batch071
+  created_at: '2026-06-24T11:00:06.677713+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+    candidate_skill_id: repair_function_object_sample_cell_missing_dbbc03
+    similarity: 0.8285714285714285
+    threshold: 0.62
+maintenance:
+  latest_mcp_audit:
+    action: mcp_audit_repair
+    actions:
+    - cleared_guidance_tool_plan_templates
+    created_at: '2026-06-24T11:01:30.754824+00:00'
+    diagnostics:
+    - skill_id: repair_repair_clear_controldict_functions_for_smoke_1cdb87
+      severity: error
+      issue_type: tool_plan_missing_required_argument
+      message: 'patch_dictionary_block action is missing required argument(s): relative_path,
+        block_name, block_body'
+      evidence:
+        tool_name: patch_dictionary_block
+        missing:
+        - relative_path
+        - block_name
+        - block_body

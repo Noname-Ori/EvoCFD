@@ -1,0 +1,162 @@
+{
+  "skill_id": "repair_simplefoam_missing_fvsolution_p_u_solvers",
+  "skill_type": "repair",
+  "intent": "Repair missing simpleFoam fvSolution solver entries for incompressible pressure/velocity fields and any current turbulence fields required by 0/* files or residualControl.",
+  "retrieval_keys": {
+    "error_types": [
+      "missing_fvsolution_entry"
+    ],
+    "files": [
+      "system/fvSolution"
+    ],
+    "target_entries": [
+      "solvers/p",
+      "solvers/U",
+      "solvers/k",
+      "solvers/epsilon",
+      "solvers/omega"
+    ],
+    "fields": [
+      "p",
+      "U",
+      "k",
+      "epsilon",
+      "omega"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "Entry 'p' not found in dictionary \"system/fvSolution/solvers\"",
+      "Entry 'U' not found in dictionary \"system/fvSolution/solvers\"",
+      "Entry 'k' not found in dictionary \"system/fvSolution/solvers\"",
+      "Entry 'epsilon' not found in dictionary \"system/fvSolution/solvers\"",
+      "Entry 'omega' not found in dictionary \"system/fvSolution/solvers\""
+    ],
+    "equation_families": [
+      "incompressible_pressure_velocity"
+    ],
+    "matrix_types": [
+      "pressure_symmetric",
+      "velocity_vector",
+      "turbulence_scalar"
+    ],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "fvSolution",
+      "solver_block",
+      "incompressible",
+      "turbulence_transport"
+    ],
+    "scope_level": "exact_signature",
+    "hard_filters": {
+      "require_file_overlap": true,
+      "require_target_entry_overlap": true,
+      "require_solver_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "missing_fvsolution_entry"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "patch_dictionary_block",
+      "read_openfoam_file",
+      "validate_case_static"
+    ],
+    "negative_conditions": [
+      "wrong_token_type",
+      "protected_mesh_edit",
+      "bad_cast"
+    ],
+    "avoid_when": [
+      "do not edit constant/polyMesh files",
+      "do not add solver entries for fields that are absent from the current 0/ directory",
+      "do not omit k, epsilon, omega, or related turbulence fields when current 0/ files or residualControl require them",
+      "do not use this skill for scalarTransportFoam T solver entries",
+      "do not use GAMG blindly when AMI assembled-matrix bad_cast evidence is present"
+    ],
+    "apply_when": [],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "exact_signature",
+      "confidence": "medium",
+      "generalization_basis": [
+        "source_trace_signature"
+      ],
+      "required_context": {
+        "solvers": [
+          "simpleFoam"
+        ],
+        "files": [
+          "system/fvSolution"
+        ],
+        "target_entries": [
+          "solvers/p",
+          "solvers/U",
+          "solvers/k",
+          "solvers/epsilon",
+          "solvers/omega"
+        ],
+        "physics_tags": [],
+        "error_types": [
+          "missing_fvsolution_entry"
+        ],
+        "log_patterns": [
+          "Entry 'p' not found in dictionary \"system/fvSolution/solvers\"",
+          "Entry 'U' not found in dictionary \"system/fvSolution/solvers\"",
+          "Entry 'k' not found in dictionary \"system/fvSolution/solvers\"",
+          "Entry 'epsilon' not found in dictionary \"system/fvSolution/solvers\"",
+          "Entry 'omega' not found in dictionary \"system/fvSolution/solvers\""
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "high",
+      "mutation_type": "change_solver_controls",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {},
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not edit constant/polyMesh files",
+    "do not add solver entries for fields that are absent from the current 0/ directory",
+    "do not omit k, epsilon, omega, or related turbulence fields when current 0/ files or residualControl require them",
+    "do not use this skill for scalarTransportFoam T solver entries",
+    "do not use GAMG blindly when AMI assembled-matrix bad_cast evidence is present"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "inspect system/fvSolution and the current 0/ field files before patching",
+    "system/fvSolution keeps a top-level solvers block",
+    "all added solver entries correspond to current field files, residualControl entries, or the triggering log entry",
+    "validate_case_static succeeds after the patch",
+    "a follow-up solver run no longer reports the same missing fvSolution solver entry"
+  ],
+  "history": []
+}

@@ -1,0 +1,75 @@
+review_status: active
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment captures a successful repair of a dictionary_parse_error
+      in system/fvSolution caused by an extra opening brace in the SIMPLE block. The
+      repair used patch_dictionary_block to replace the block with corrected syntax,
+      and validate_case_static confirmed the fix. This is a structural dictionary
+      repair, and a guidance skill is appropriate because the exact block content
+      must be derived from the current file, not from a hardcoded template.
+    segment_id: e2e-tmr-atb-20260622-batch036-setup-revision:repair:1
+merged_candidates:
+- proposal_id: proposal-repair_repair_extra_brace_in_fvsolution_simple_f397cd-4b05c9a6
+  candidate_skill_id: repair_repair_extra_brace_in_fvsolution_simple_f397cd
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-atb-20260622-batch037-patch-preflight
+  created_at: '2026-06-22T13:45:07.847862+00:00'
+  diagnostics: []
+- proposal_id: proposal-repair_dictionary_parse_error_17abdf-411739fa
+  candidate_skill_id: repair_dictionary_parse_error_17abdf
+  similarity: 0.8333333333333334
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dwmh-20260624-batch071
+  created_at: '2026-06-24T10:41:08.411006+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_extra_brace_in_fvsolution_simple_0cf71a
+    candidate_skill_id: repair_dictionary_parse_error_17abdf
+    similarity: 0.8333333333333334
+    threshold: 0.62
+- proposal_id: proposal-repair_dictionary_parse_error_3b8a78-bd274083
+  candidate_skill_id: repair_dictionary_parse_error_3b8a78
+  similarity: 0.6904761904761905
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dwmh-20260624-batch071
+  created_at: '2026-06-24T10:41:09.008600+00:00'
+  diagnostics:
+  - type: macro_candidate_merged_into_active
+    target_skill_id: repair_repair_extra_brace_in_fvsolution_simple_0cf71a
+    candidate_skill_id: repair_dictionary_parse_error_3b8a78
+    similarity: 0.6904761904761905
+    threshold: 0.62
+maintenance:
+  latest_mcp_audit:
+    action: mcp_audit_repair
+    actions:
+    - cleared_guidance_tool_plan_templates
+    created_at: '2026-06-24T10:42:51.989078+00:00'
+    diagnostics:
+    - skill_id: repair_repair_extra_brace_in_fvsolution_simple_0cf71a
+      severity: error
+      issue_type: tool_plan_missing_required_argument
+      message: 'patch_dictionary_block action is missing required argument(s): relative_path,
+        block_name, block_body'
+      evidence:
+        tool_name: patch_dictionary_block
+        missing:
+        - relative_path
+        - block_name
+        - block_body

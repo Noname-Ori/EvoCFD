@@ -1,0 +1,85 @@
+skill_mode: guidance
+apply_when:
+- the current solver is simpleFoam
+- runtime evidence shows U, k, epsilon, omega, or nuTilda transport solver stall,
+  high iterations, or FPE
+- pressure continuity is not the earliest catastrophic signal
+- implicated transport field files exist in 0/
+- mesh quality or aspect-ratio evidence supports a startup robustness repair
+avoid_when:
+- do not replace pressure solver blocks with this skill
+- do not blanket-replace all smoothSolver blocks
+- do not add solver regex tokens for absent turbulence fields such as R
+- do not apply to rhoSimpleFoam or compressible thermo FPE
+- do not change description-specified velocity or turbulence magnitudes
+- do not continue this skill if the next signature becomes pressure runaway
+required_error_types: []
+required_tools: []
+allowed_tools:
+- analyze_solver_log
+- run_openfoam_solver
+- set_field_relaxation_factors
+- set_transport_solver_fallback
+- validate_case_static
+scope:
+  level: exact_signature
+  confidence: medium
+  generalization_basis:
+  - source_trace_signature
+  required_context:
+    solvers:
+    - simpleFoam
+    files:
+    - system/fvSolution
+    - 0/U
+    - 0/k
+    - 0/epsilon
+    target_entries:
+    - solvers/U
+    - solvers/k
+    - solvers/epsilon
+    - relaxationFactors/equations/U
+    - relaxationFactors/equations/k
+    - relaxationFactors/equations/epsilon
+    physics_tags: []
+    error_types:
+    - floating_point_exception
+    - numerical_instability
+    log_patterns:
+    - 'smoothSolver:  Solving for Ux'
+    - 'smoothSolver:  Solving for k'
+    - 'smoothSolver:  Solving for epsilon'
+    - No Iterations 1000
+    - Foam::sigFpe::sigHandler
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: high
+  mutation_type: change_solver_controls
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: simplefoam_transport_startup_stabilization
+  summary: Repair non-pressure transport solver startup stress with field-specific
+    solver fallback and relaxation controls.
+  operation_kind: bounded_transport_solver_repair
+  primary_target_entry: system/fvSolution/solvers
+required_evidence:
+- solver application is simpleFoam
+- failing solver log tail or analyze_solver_log output
+- first failing field family is U, k, epsilon, omega, or nuTilda
+- current 0/ field inventory
+- current system/fvSolution solver and relaxation blocks
+- pressure continuity is not the first runaway signal
+anti_conditions:
+- compressible solver family
+- pressure-control or pressure-continuity runaway as first signal
+- final accuracy or convergence study
+- physical initial-value tuning without explicit user permission
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

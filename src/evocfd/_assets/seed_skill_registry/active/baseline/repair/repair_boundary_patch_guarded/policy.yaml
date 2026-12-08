@@ -1,0 +1,48 @@
+skill_mode: guidance
+apply_when: []
+avoid_when:
+- do not change patch type without mesh boundary evidence
+required_error_types:
+- patch_constraint_mismatch
+- boundary_field_inconsistent
+required_tools:
+- inspect_mesh_boundary
+allowed_tools:
+- inspect_mesh_boundary
+scope:
+  level: openfoam_structural
+  confidence: medium
+  generalization_basis:
+  - openfoam_case_structure
+  required_context:
+    solvers: []
+    files:
+    - 0/U
+    - 0/p
+    - constant/polyMesh/boundary
+    target_entries: []
+    physics_tags: []
+    error_types:
+    - patch_constraint_mismatch
+    - boundary_field_inconsistent
+    log_patterns:
+    - patch type
+    - missing mesh patches
+    - not present in mesh
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: diagnostic_guidance
+  can_modify_case: false
+  requires_llm_confirmation: false
+mechanism: {}
+required_evidence: []
+anti_conditions: []
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

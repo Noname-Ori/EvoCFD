@@ -1,0 +1,12 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- apply setup-stage MCP actions
+- validate_case_static returns success
+- solver execution should be attempted after successful setup validation

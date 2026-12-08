@@ -1,0 +1,117 @@
+review_status: refine
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The segment shows a successful setup of initial field files for
+      a simpleFoam RANS flat plate case. The agent wrote 0/U, 0/p, 0/k, 0/epsilon,
+      0/nut with boundary conditions adapted to the mesh patches and user boundary
+      requirements. This pattern is reusable for similar incompressible steady RANS
+      cases with known boundary types. A guidance skill is appropriate because the
+      field values should be derived from the user's requirements and reference case,
+      not hardcoded.
+    segment_id: e2e-tmr-2dzp-20260621-batch004-after-wsl-move:setup:0
+merged_candidates:
+- proposal_id: proposal-setup_setup_simplefoam_rans_initial_fields_2d_guidance_6b7326-024a8c36
+  candidate_skill_id: setup_setup_simplefoam_rans_initial_fields_2d_guidance_6b7326
+  similarity: 0.896969696969697
+  source_trace_ids:
+  - e2e-tmr-2danw-20260621-batch004-after-wsl-move
+  created_at: '2026-06-21T12:19:12.695666+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_initial_fields_simplefoam_ras_2d4d7e-5521019f
+  candidate_skill_id: setup_setup_initial_fields_simplefoam_ras_2d4d7e
+  similarity: 0.9818181818181819
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260621-batch005-fallback-probe
+  created_at: '2026-06-21T12:55:22.831449+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_simplefoam_rans_initial_fields_with_reconc_a7e62b-b14c2fda
+  candidate_skill_id: setup_setup_simplefoam_rans_initial_fields_with_reconc_a7e62b
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-2dzp-20260621-batch006-expanded-fallback
+  created_at: '2026-06-21T13:37:34.099022+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_reconcile_boundary_fields_after_copy_5f2435-babc0d69
+  candidate_skill_id: setup_setup_reconcile_boundary_fields_after_copy_5f2435
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260621-batch006-expanded-fallback
+  created_at: '2026-06-21T13:48:15.015536+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_simplefoam_rans_airfoil_fields_from_mesh_42ca60-22c010e9
+  candidate_skill_id: setup_setup_simplefoam_rans_airfoil_fields_from_mesh_42ca60
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-2danw-20260622-batch028-skill-evolution
+  created_at: '2026-06-22T08:09:52.882108+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_simplefoam_rans_fields_from_ref_mesh_fb53b9-be504a76
+  candidate_skill_id: setup_setup_simplefoam_rans_fields_from_ref_mesh_fb53b9
+  similarity: 0.95
+  source_trace_ids:
+  - e2e-tmr-bfstmr-20260622-batch028-skill-evolution
+  created_at: '2026-06-22T08:13:39.327427+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_reconcile_inherited_fields_to_mesh_9713ad-54ac41f8
+  candidate_skill_id: setup_setup_reconcile_inherited_fields_to_mesh_9713ad
+  similarity: 0.8727272727272727
+  source_trace_ids:
+  - e2e-tmr-2dml-20260622-batch028-skill-evolution
+  created_at: '2026-06-22T08:31:04.751943+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_simplefoam_rans_airfoil_field_files_b6a30a-1fcde71d
+  candidate_skill_id: setup_setup_simplefoam_rans_airfoil_field_files_b6a30a
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-naca-20260622-batch028-skill-evolution
+  created_at: '2026-06-22T08:58:52.817260+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_reconcile_field_files_to_mesh_after_create_59a4af-f7e36989
+  candidate_skill_id: setup_setup_reconcile_field_files_to_mesh_after_create_59a4af
+  similarity: 1.0
+  source_trace_ids:
+  - e2e-tmr-2dzp-20260623-batch047-full-tmr
+  created_at: '2026-06-23T06:13:12.337493+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_nut_calculated_patch_value_required_5c5fbc-f0fb539d
+  candidate_skill_id: setup_setup_nut_calculated_patch_value_required_5c5fbc
+  similarity: 0.6558441558441559
+  source_trace_ids:
+  - e2e-tmr-naca-20260623-batch052
+  created_at: '2026-06-23T13:08:07.936748+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_simplefoam_laminar_implicit_ami_initial_fields_a5afc0-b2d308ee
+  candidate_skill_id: setup_simplefoam_laminar_implicit_ami_initial_fields_a5afc0
+  similarity: 0.9545454545454546
+  source_trace_ids:
+  - e2e-openfoam_tutorial-basic_simplefoam_implicitami-20260623-batch052
+  created_at: '2026-06-23T13:38:37.203865+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_remove_fvoptions_block_missing_cellzone_166f66-b9983883
+  candidate_skill_id: setup_setup_remove_fvoptions_block_missing_cellzone_166f66
+  similarity: 0.712121212121212
+  source_trace_ids:
+  - e2e-tmr-three-hard-bfstmr-20260624-batch071
+  created_at: '2026-06-24T10:35:15.544006+00:00'
+  diagnostics: []
+maintenance:
+  latest:
+    action: refine
+    score: 38
+    threshold: 45
+    created_at: '2026-06-21T16:24:51.480026+00:00'

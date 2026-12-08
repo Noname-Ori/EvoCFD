@@ -1,0 +1,21 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- After writing the new fvOptions, run validate_case_static. The repair is successful
+  if no fvOptions-related fatal findings remain.
+- After removal, run validate_case_static and ensure no fvOptions-related errors remain.
+- If the solver later runs successfully, the repair is confirmed.
+- Validate that the static check (validate_case_static) returns no new findings.
+- After the repair, run validate_case_static and confirm no findings remain.
+- Proceed to solver execution to verify the case runs to completion.
+- Run validate_case_static and confirm that the fvoptions_missing_cell_zone error
+  is gone.
+- Optionally inspect_mesh_boundary to verify that the mesh still has no cell zones.
+- Rerun validate_case_static and confirm no fvOptions errors.
+- Run the solver to confirm successful start without fvOptions-related errors.

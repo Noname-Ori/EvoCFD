@@ -1,0 +1,91 @@
+{
+  "skill_id": "repair_repair_mesh_boundary_startface_order_45604c",
+  "skill_type": "repair",
+  "intent": "Fix the `mesh_boundary_startface_order` fatal validation error by reordering the patches in `constant/polyMesh/boundary` so that `startFace` values are strictly increasing. This error can cause OpenFOAM to report patch-face inconsistency and may prevent solver execution.",
+  "retrieval_keys": {
+    "error_types": [
+      "mesh_boundary_startface_order"
+    ],
+    "files": [
+      "constant/polyMesh/boundary"
+    ],
+    "target_entries": [],
+    "fields": [],
+    "solvers": [],
+    "log_patterns": [
+      "mesh boundary patch blocks are not ordered by startFace, which can make OpenFOAM report patch-face inconsistency"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [
+      "non-ordered startFace"
+    ],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [
+      "mesh_repair"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "mesh_boundary_startface_order"
+    ],
+    "required_tools": [],
+    "allowed_tools": [
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not ignore the validation error and attempt solver execution.",
+      "Do not manually edit constant/polyMesh/boundary without using the dedicated sort tool or understanding the implications."
+    ],
+    "apply_when": [
+      "validate_case_static reports mesh_boundary_startface_order"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "sort_poly_mesh_boundary_by_start_face",
+      "summary": "Reorder polyMesh/boundary patches by increasing startFace to resolve mesh_boundary_startface_order validation error",
+      "target_entries": [],
+      "fields": [],
+      "solvers": [],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [
+        "non-ordered startFace"
+      ],
+      "error_types": [
+        "mesh_boundary_startface_order"
+      ],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not ignore the validation error and attempt solver execution.",
+    "Do not manually edit constant/polyMesh/boundary without using the dedicated sort tool or understanding the implications."
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Run validate_case_static after repair; the error must be absent and no new mesh-boundary errors should appear.",
+    "Optionally inspect mesh boundary with inspect_mesh_boundary to confirm patches are still present and types unchanged."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 48.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

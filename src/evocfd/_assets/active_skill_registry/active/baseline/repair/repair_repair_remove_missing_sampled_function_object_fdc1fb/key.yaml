@@ -1,0 +1,51 @@
+skill_id: repair_repair_remove_missing_sampled_function_object_fdc1fb
+skill_type: repair
+retrieval:
+  error_types:
+  - function_object_sampled_object_missing
+  - fvsolution_pressure_control_legacy_density_limit
+  - fvsolution_pressure_reference_missing
+  - thermophysical_energy_solver_mismatch
+  log_patterns:
+  - controlDict functions reference sampled surface objects whose source surface files
+    are missing
+  - could not locate subregion
+  - could not locate subregion "sampled.plane-0.25
+  - could not locate subregion "sampled.plane-0.25"
+  - could not locate subregion "sampled.plane-0.45
+  - could not locate subregion "sampled.plane-0.45"
+  - could not locate subregion "sampled.plane-0.55
+  - could not locate subregion "sampled.plane-0.55"
+  - failed lookup of sampled.
+  - rhoSimpleFoam SIMPLE controls should define pRefCell or pRefPoint before solver
+    execution
+  - rhoSimpleFoam SIMPLE controls should define pRefValue before solver execution
+  - rhoSimpleFoam SIMPLE uses legacy rhoMax; OpenFOAM 2406 can fail when reference
+    density cannot be evaluated, so use pMax or pMaxFactor instead
+  - rhoSimpleFoam SIMPLE uses legacy rhoMin; OpenFOAM 2406 can fail when reference
+    density cannot be evaluated, so use pMin or pMinFactor instead
+  - thermoType energy sensibleEnthalpy requires an fvSolution solver entry covering
+    h, but none was found
+  affected_files:
+  - system/controlDict
+  - system/fieldTransfer
+  - system/fvSolution
+  target_entries:
+  - SIMPLE
+  - functions
+  - sampled
+  - solvers/h
+  fields:
+  - h
+  solvers:
+  - rhoSimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - function_object_repair
+negative_matches:
+  error_types: []
+  log_patterns: []

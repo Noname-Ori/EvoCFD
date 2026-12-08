@@ -1,0 +1,32 @@
+skill_id: repair_boundary_patch_guarded
+skill_type: repair
+retrieval:
+  error_types:
+  - patch_constraint_mismatch
+  - boundary_field_inconsistent
+  log_patterns:
+  - patch type
+  - missing mesh patches
+  - not present in mesh
+  affected_files:
+  - 0/U
+  - 0/p
+  - constant/polyMesh/boundary
+  target_entries: []
+  fields: []
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags: []
+  scope_level: openfoam_structural
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types:
+  - dictionary_parse_error
+  log_patterns: []

@@ -1,0 +1,18 @@
+allowed_tools:
+- read_openfoam_file
+- find_reference_field_file
+- copy_field_file_from_reference
+- reconcile_boundary_fields
+- create_field_file
+- inspect_boundary_condition_health
+- set_internal_field_from_boundary_value
+- patch_dictionary_entry
+- patch_boundary_field
+- validate_case_static
+recommended_sequence: []
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

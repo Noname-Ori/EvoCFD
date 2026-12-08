@@ -1,0 +1,194 @@
+{
+  "skill_id": "repair_simplefoam_sa_nutilda_transport_iteration_limit_20260810",
+  "skill_type": "repair",
+  "intent": "Repair simpleFoam SpalartAllmaras runs where a postprocess or setup repair activates nuTilda but the nuTilda transport equation repeatedly reaches the linear-solver iteration limit while the run is still progressing.",
+  "retrieval_keys": {
+    "error_types": [
+      "numerical_instability"
+    ],
+    "files": [
+      "system/fvSolution",
+      "0/nuTilda"
+    ],
+    "target_entries": [
+      "solvers/nuTilda",
+      "relaxationFactors/equations/nuTilda"
+    ],
+    "fields": [
+      "nuTilda"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "Solving for nuTilda",
+      "No Iterations 1000",
+      "solver_timeout_progressing",
+      "transport_solver_iteration_limit"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "SpalartAllmaras",
+      "RAS",
+      "turbulent"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "numerical_stabilization",
+      "transport_solver_fallback",
+      "postprocess_repair_followup"
+    ],
+    "scope_level": "exact_signature",
+    "hard_filters": {
+      "require_solver_overlap": true,
+      "require_file_overlap": true
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "numerical_instability"
+    ],
+    "required_tools": [],
+    "allowed_tools": [
+      "analyze_solver_log",
+      "prepare_solver_continuation_from_latest_time",
+      "set_field_relaxation_factors",
+      "set_transport_solver_fallback",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not change the turbulence model, mesh, viscosity, freestream speed, or reference normalization.",
+      "Do not undo nonzero nuTilda freestream/internal-field seeding.",
+      "Do not patch pressure solver blocks unless a separate pressure-runaway signature becomes primary."
+    ],
+    "apply_when": [
+      "The current solver is simpleFoam with SpalartAllmaras/RAS evidence.",
+      "Runtime log analysis reports numerical_instability caused by transport_solver_iteration_limit or repeated Solving for nuTilda with No Iterations 1000.",
+      "The case contains 0/nuTilda and system/fvSolution.",
+      "Pressure continuity is controlled enough that nuTilda is the implicated stalled transport field."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "exact_signature",
+      "confidence": "medium",
+      "generalization_basis": [
+        "2DZP SA nuTilda iteration-limit follow-up after postprocess physical repair"
+      ],
+      "required_context": {
+        "solvers": [
+          "simpleFoam"
+        ],
+        "files": [
+          "system/fvSolution",
+          "0/nuTilda"
+        ],
+        "target_entries": [
+          "solvers/nuTilda",
+          "relaxationFactors/equations/nuTilda"
+        ],
+        "physics_tags": [
+          "SpalartAllmaras",
+          "RAS",
+          "turbulent"
+        ],
+        "error_types": [
+          "numerical_instability"
+        ],
+        "log_patterns": [
+          "Solving for nuTilda",
+          "No Iterations 1000",
+          "solver_timeout_progressing",
+          "transport_solver_iteration_limit"
+        ]
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "medium",
+      "mutation_type": "change_solver_controls",
+      "can_modify_case": true,
+      "requires_llm_confirmation": true
+    },
+    "mechanism": {
+      "name": "sa_nutilda_transport_solver_stabilization",
+      "summary": "Switch only the existing nuTilda transport solver away from fragile smoothSolver settings, optionally lower nuTilda equation relaxation, then continue from the latest written time."
+    },
+    "required_evidence": [
+      "simpleFoam RAS SpalartAllmaras context",
+      "analyze_solver_log reports repeated nuTilda No Iterations 1000 or transport_solver_iteration_limit",
+      "0/nuTilda exists",
+      "system/fvSolution has a solver block covering nuTilda",
+      "pressure continuity is not the earliest catastrophic signal"
+    ],
+    "anti_conditions": [
+      "do not apply to pressure-only GAMG startup runaway",
+      "do not change turbulence model selection",
+      "do not zero or reduce physical nuTilda seed values that were introduced to activate SA",
+      "do not edit velocity, freestream normalization, mesh, viscosity, or boundary-condition physics with this skill",
+      "do not use when the solver ended normally and only postprocess quality remains"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not change the turbulence model, mesh, viscosity, freestream speed, or reference normalization.",
+    "Do not undo nonzero nuTilda freestream/internal-field seeding.",
+    "Do not patch pressure solver blocks unless a separate pressure-runaway signature becomes primary."
+  ],
+  "tool_plan": [
+    {
+      "action_id": "sa-nutilda-transport-fallback",
+      "tool_name": "set_transport_solver_fallback",
+      "arguments": {
+        "case_path": "",
+        "fields": [
+          "nuTilda"
+        ],
+        "tolerance": 1e-06,
+        "rel_tol": 0.05
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "sa-nutilda-relaxation",
+      "tool_name": "set_field_relaxation_factors",
+      "arguments": {
+        "case_path": "",
+        "equation_relaxations": {
+          "nuTilda": 0.1
+        }
+      },
+      "preconditions": [],
+      "constraints": {}
+    },
+    {
+      "action_id": "sa-nutilda-validate",
+      "tool_name": "validate_case_static",
+      "arguments": {
+        "case_path": ""
+      },
+      "preconditions": [],
+      "constraints": {}
+    }
+  ],
+  "validation_protocol": [
+    "validate_case_static must pass after solver-control edits.",
+    "The next simpleFoam run should no longer show nuTilda reaching No Iterations 1000 repeatedly.",
+    "If the next primary failure moves to pressure or continuity runaway, stop using this skill and reroute to the matching numerical repair."
+  ],
+  "history": []
+}

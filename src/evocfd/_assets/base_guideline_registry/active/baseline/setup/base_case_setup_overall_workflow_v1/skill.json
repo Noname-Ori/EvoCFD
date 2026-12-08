@@ -1,0 +1,144 @@
+{
+  "skill_id": "base_case_setup_overall_workflow_v1",
+  "skill_type": "setup",
+  "intent": "Use a conservative OpenFOAM case setup order: understand the requirement, inspect mesh patches, choose solver and physics, build system and constant files, then build 0 fields, validate, and only then run a short smoke test.",
+  "retrieval_keys": {
+    "error_types": [],
+    "files": [],
+    "target_entries": [],
+    "fields": [
+      "k",
+      "epsilon",
+      "omega",
+      "nuTilda",
+      "nut",
+      "R",
+      "v2",
+      "f",
+      "alphat"
+    ],
+    "solvers": [],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "RANS",
+      "SpalartAllmaras",
+      "kEpsilon",
+      "RNGkEpsilon",
+      "realizableKE",
+      "kOmega",
+      "kOmegaSST",
+      "v2f",
+      "RSM",
+      "turbulence_model_selection"
+    ],
+    "mesh_conditions": [],
+    "task_tags": [
+      "base_guideline",
+      "setup_workflow",
+      "openfoam_case"
+    ],
+    "scope_level": "universal",
+    "hard_filters": {
+      "require_file_overlap": false,
+      "require_target_entry_overlap": false,
+      "require_solver_overlap": false
+    }
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [],
+    "required_tools": [
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "validate_case_static"
+    ],
+    "allowed_tools": [
+      "inspect_case",
+      "inspect_mesh_boundary",
+      "inspect_control_dict_functions",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "do not use as permission to overwrite files",
+      "do not skip solver-specific evidence",
+      "do not proactively stabilize fvSchemes/fvSolution before a real runtime or validation symptom",
+      "do not switch the turbulence model when the user or reference has locked it"
+    ],
+    "apply_when": [
+      "starting setup of any OpenFOAM case",
+      "reviewing a generated case before first solver run"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": {
+      "level": "universal",
+      "confidence": "medium",
+      "generalization_basis": [
+        "human_seeded_general_openfoam_workflow"
+      ],
+      "required_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [
+          "RANS",
+          "turbulence_model_selection"
+        ],
+        "error_types": [],
+        "log_patterns": []
+      },
+      "disallowed_context": {
+        "solvers": [],
+        "files": [],
+        "target_entries": [],
+        "physics_tags": [],
+        "error_types": []
+      }
+    },
+    "risk": {
+      "level": "low",
+      "mutation_type": "diagnostic_guidance",
+      "can_modify_case": false,
+      "requires_llm_confirmation": false
+    },
+    "mechanism": {
+      "name": "conservative_case_setup_workflow",
+      "summary": "Follow a mesh-first, physics-aware setup workflow; choose a RANS model from the physical scene when it is not locked, then keep its fields, schemes, solvers, and wall-distance entries consistent before validation.",
+      "operation_kind": "diagnostic_guidance",
+      "primary_target_entry": "workflow"
+    },
+    "required_evidence": [
+      "user requirement",
+      "mesh boundary inspection",
+      "selected solver",
+      "selected turbulence model or reason it remains inherited from reference",
+      "reference case context if present"
+    ],
+    "anti_conditions": [
+      "do not use as permission to overwrite files",
+      "do not skip solver-specific evidence",
+      "do not proactively stabilize fvSchemes/fvSolution before a real runtime or validation symptom",
+      "do not switch the turbulence model when the user or reference has locked it"
+    ]
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "do not use as permission to overwrite files",
+    "do not skip solver-specific evidence",
+    "do not proactively stabilize fvSchemes/fvSolution before a real runtime or validation symptom",
+    "do not switch the turbulence model when the user or reference has locked it"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "Validate structural consistency after any write-capable action.",
+    "Run a smoke solver test only after static validation is clean."
+  ],
+  "history": []
+}

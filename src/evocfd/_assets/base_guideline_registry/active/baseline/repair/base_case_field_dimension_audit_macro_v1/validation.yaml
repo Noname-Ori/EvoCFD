@@ -1,0 +1,11 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- all changed dimensions entries match their contracts
+- validate_case_static advances beyond field_dimension_contract_mismatch

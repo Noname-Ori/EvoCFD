@@ -1,0 +1,69 @@
+skill_mode: macro_tool_plan
+apply_when:
+- analyze_solver_log reports field_dimension_mismatch
+- signature evidence includes valid found_dimensions and expected_dimensions
+- the logged mismatch uniquely identifies one primary field contract
+avoid_when:
+- Do not edit phi or unknown custom fields without formulation-specific contract evidence.
+- Do not change internalField, boundaryField, solver selection, or thermophysical
+  model.
+- Do not infer pressure dimensions when solver and thermophysical context are inconclusive.
+required_error_types:
+- field_dimension_mismatch
+required_tools:
+- reconcile_field_dimensions
+- validate_case_static
+allowed_tools:
+- reconcile_field_dimensions
+- validate_case_static
+scope:
+  level: exact_signature
+  confidence: high
+  generalization_basis:
+  - Core OpenFOAM fields have fixed physical dimensions.
+  - Contextual alphat dimensions are fixed by the selected wall-function family.
+  - The solver log provides found and expected dimension sets.
+  required_context:
+    solvers: []
+    files:
+    - 0/*
+    target_entries:
+    - dimensions
+    physics_tags:
+    - compressible
+    - incompressible
+    - turbulent
+    - multiphase
+    error_types:
+    - field_dimension_mismatch
+    log_patterns:
+    - Different dimensions for
+  disallowed_context:
+    solvers: []
+    files:
+    - 0/phi
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: low
+  mutation_type: bounded_case_dimension_contract_reconciliation
+  can_modify_case: true
+  requires_llm_confirmation: false
+mechanism:
+  name: unique_field_dimension_contract_repair
+  summary: Match one logged mismatch, then reconcile all field dimensions that have
+    deterministic case-context contracts.
+  operation_kind: reconcile_field_dimensions
+  primary_target_entry: dimensions
+required_evidence:
+- field_dimension_mismatch signature
+- found_dimensions and expected_dimensions from the solver log
+- exactly one primary field matching the logged mismatch
+- case-level solver or thermophysical context for formulation-dependent pressure fields
+anti_conditions:
+- Do not infer phi or unknown custom-field dimensions from field name alone.
+- Skip when the logged mismatch has no unique primary contract match.
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill

@@ -1,0 +1,14 @@
+success_criteria:
+  static: []
+  execution: []
+evidence_required:
+- triggering_context
+- mcp_actions
+- mcp_results
+- after_validation
+protocol:
+- validate_case_static must pass after solver-control edits.
+- The next simpleFoam run should no longer show nuTilda reaching No Iterations 1000
+  repeatedly.
+- If the next primary failure moves to pressure or continuity runaway, stop using
+  this skill and reroute to the matching numerical repair.

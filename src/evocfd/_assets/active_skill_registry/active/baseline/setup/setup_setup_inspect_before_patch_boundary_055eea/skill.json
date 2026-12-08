@@ -1,0 +1,118 @@
+{
+  "skill_id": "setup_setup_inspect_before_patch_boundary_055eea",
+  "skill_type": "setup",
+  "intent": "Avoid unnecessary and potentially harmful boundary field patching when setting up an OpenFOAM case from a reference, especially when the reference field files already satisfy the user's boundary condition requirements.",
+  "retrieval_keys": {
+    "error_types": [
+      "setup_openfoam_case"
+    ],
+    "files": [
+      "0/U",
+      "0/p",
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution"
+    ],
+    "target_entries": [
+      "application"
+    ],
+    "fields": [
+      "U",
+      "p"
+    ],
+    "solvers": [
+      "potentialFoam"
+    ],
+    "log_patterns": [],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [
+      "external_flow",
+      "incompressible",
+      "inviscid",
+      "potential_flow",
+      "steady"
+    ],
+    "mesh_conditions": [
+      "patches:cylinder,defaultFaces,down,left,right,up"
+    ],
+    "task_tags": [
+      "boundary_condition_setup",
+      "openfoam_case",
+      "reconcile",
+      "setup"
+    ],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "setup_openfoam_case"
+    ],
+    "required_tools": [],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "reconcile_boundary_fields",
+      "validate_case_static"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not assume thermal conditions apply to non-thermal solvers.",
+      "Do not call patch_boundary_field for a patch unless the existing boundary condition type differs from the user requirement.",
+      "mesh patches have no corresponding entries in reference field files",
+      "user explicitly requests different boundary condition types for all patches"
+    ],
+    "apply_when": [
+      "Case has been constructed from a reference case with initial field files.",
+      "reconcile_boundary_fields has been called and returned no missing patches."
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "inspect_before_patch_boundary",
+      "summary": "Before patching boundary fields, inspect the existing boundary conditions to avoid overwriting correct settings.",
+      "target_entries": [],
+      "fields": [
+        "p",
+        "U"
+      ],
+      "solvers": [
+        "potentialFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not assume thermal conditions apply to non-thermal solvers.",
+    "Do not call patch_boundary_field for a patch unless the existing boundary condition type differs from the user requirement.",
+    "mesh patches have no corresponding entries in reference field files",
+    "user explicitly requests different boundary condition types for all patches"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "After skipping unnecessary patching, run validate_case_static.",
+    "If the solver starts and completes without boundary condition errors, the skill is effective."
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 30.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

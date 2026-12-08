@@ -1,0 +1,6 @@
+score:
+  confidence: 0.7
+  generality: 0.75
+  risk: 0.45
+  evidence_count: 1
+  promoted: true

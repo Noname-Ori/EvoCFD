@@ -1,0 +1,74 @@
+skill_mode: guidance
+apply_when:
+- OpenFOAM reports a missing discretization scheme
+- static validation detects absent required fvSchemes entry
+- solver-family fields imply missing div or laplacian schemes
+avoid_when: &id001
+- do not replace all schemes with unstable high-order choices
+- do not ignore existing reference style
+- do not remove valid stress, turbulence, or macro scheme entries during setup
+required_error_types:
+- missing_scheme_entry
+- fvschemes_missing_entry
+required_tools:
+- inspect_openfoam_dict
+- validate_case_static
+allowed_tools:
+- inspect_openfoam_dict
+- read_openfoam_file
+- patch_dictionary_block
+- patch_dictionary_entry
+- set_limited_nonorthogonal_schemes
+- validate_case_static
+scope:
+  level: solver_family
+  confidence: medium
+  generalization_basis:
+  - fvSchemes required entries vary by solver family
+  required_context:
+    solvers: []
+    files:
+    - system/fvSchemes
+    - 0/*
+    target_entries:
+    - ddtSchemes
+    - gradSchemes
+    - divSchemes
+    - laplacianSchemes
+    - interpolationSchemes
+    - snGradSchemes
+    physics_tags: []
+    error_types:
+    - missing_scheme_entry
+    - fvschemes_missing_entry
+    log_patterns: []
+  disallowed_context:
+    solvers: []
+    files: []
+    target_entries: []
+    physics_tags: []
+    error_types: []
+risk:
+  level: medium
+  mutation_type: patch_dictionary_block
+  can_modify_case: true
+  requires_llm_confirmation: true
+mechanism:
+  name: fvschemes_required_entry_completion
+  summary: Patch required fvSchemes entries based on solver-family needs and current
+    fields.
+  operation_kind: patch_dictionary_block
+  primary_target_entry: fvSchemes
+required_evidence:
+- system/fvSchemes content
+- selected solver
+- existing 0 fields
+- log names missing scheme
+anti_conditions: *id001
+fallback:
+  if_uncertain: skip_or_ask
+  if_repair_fails: continue_without_skill
+base_guideline: true
+basic_guideline_layer: true
+source: basic_guideline
+evolution_mutable: false

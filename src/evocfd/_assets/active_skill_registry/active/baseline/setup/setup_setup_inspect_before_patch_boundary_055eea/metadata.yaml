@@ -1,0 +1,32 @@
+skill_id: setup_setup_inspect_before_patch_boundary_055eea
+name: Setup Setup Inspect Before Patch Boundary 055Eea
+skill_type: setup
+version: 1.0.0
+status: active
+created_at: '2026-06-23T13:26:53.499008+00:00'
+updated_at: '2026-06-23T13:26:53.499008+00:00'
+created_from:
+  source_type: skill_evolution_agent
+  trace_ids:
+  - e2e-openfoam_tutorial-basic_potentialfoam_cylinder-20260623-batch052
+  segment_id: e2e-openfoam_tutorial-basic_potentialfoam_cylinder-20260623-batch052:setup:0
+  case_id: potential_cylinder
+owner: human_or_agent
+skill_mode: guidance
+stage: setup
+object: zero_field_files
+mechanism:
+  name: inspect_before_patch_boundary
+  summary: Before patching boundary fields, inspect the existing boundary conditions
+    to avoid overwriting correct settings.
+  target_entries: []
+  fields:
+  - p
+  - U
+  solvers:
+  - potentialFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,22 @@
+score:
+  current: 66
+  initial: 60
+  max: 100
+  min: 0
+thresholds:
+  refine: 45
+  restrict: 25
+  retire: 0
+counters:
+  retrieved: 0
+  adopted: 0
+  success: 19
+  failure: 15
+  policy_rejected: 0
+  replay_success: 0
+  replay_failure: 0
+last_evaluation:
+  trace_id: model-gradient-qwen3.5-122b-a10b-r3-0191
+  outcome: workflow_failed_after_repair
+  score_delta: -6
+  token_delta: null

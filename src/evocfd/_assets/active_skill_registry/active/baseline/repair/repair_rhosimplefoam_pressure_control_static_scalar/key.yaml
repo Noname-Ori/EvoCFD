@@ -1,0 +1,44 @@
+skill_id: repair_rhosimplefoam_pressure_control_static_scalar
+skill_type: repair
+retrieval:
+  error_types:
+  - fvsolution_pressure_control_scalar_invalid
+  - fvsolution_pressure_control_duplicate_entry
+  - fvsolution_pressure_control_legacy_density_limit
+  - dictionary_parse_error
+  log_patterns:
+  - Wrong token type - expected scalar value
+  - SIMPLE/pMin
+  - SIMPLE/pMax
+  affected_files:
+  - system/fvSolution
+  target_entries:
+  - SIMPLE/pMin
+  - SIMPLE/pMax
+  - SIMPLE/pMinFactor
+  - SIMPLE/pMaxFactor
+  - rhoMin
+  - rhoMax
+  fields:
+  - p
+  solvers:
+  - rhoSimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - compressible
+  mesh_conditions: []
+  task_tags:
+  - repair
+  - rhoSimpleFoam
+  - pressure_control
+  - dictionary_static_repair
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: true
+    require_target_entry_overlap: true
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,40 @@
+skill_id: base_setup_deterministic_guard_router_v1
+skill_type: setup
+retrieval:
+  error_types:
+  - boundary_field_inconsistent
+  - missing_initial_field_from_reference
+  - thermophysical_energy_temperature_mismatch
+  - fvsolution_solver_block_structural_risk
+  files:
+  - 0/*
+  - system/fvSolution
+  - constant/thermophysicalProperties
+  - constant/polyMesh/boundary
+  target_entries:
+  - boundaryField
+  - thermophysicalProperties
+  - fvSolution/solvers
+  fields: []
+  solvers: []
+  log_patterns: []
+  equation_families: []
+  matrix_types: []
+  mesh_features:
+  - mesh_patch_coverage
+  physics_tags:
+  - openfoam_setup_contract
+  mesh_conditions: []
+  task_tags:
+  - base_macro
+  - deterministic_setup
+  - setup_guard
+  - router
+  scope_level: openfoam_setup_contract
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

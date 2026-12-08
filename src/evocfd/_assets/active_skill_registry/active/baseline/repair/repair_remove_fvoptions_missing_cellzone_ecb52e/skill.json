@@ -1,0 +1,114 @@
+{
+  "skill_id": "repair_remove_fvoptions_missing_cellzone_ecb52e",
+  "skill_type": "repair",
+  "intent": "Repair a static validation failure where `system/fvOptions` contains a block (e.g., `porosity1`) that references a cell zone that does not exist in the mesh. If the file contains no other fvOptions that are required by the case, the safest repair is to replace the entire file with a minimal no-op dictionary.",
+  "retrieval_keys": {
+    "error_types": [
+      "boundary_field_inconsistent",
+      "fvoptions_missing_cell_zone"
+    ],
+    "files": [
+      "0/U",
+      "0/epsilon",
+      "0/k",
+      "0/nut",
+      "system/fvOptions"
+    ],
+    "target_entries": [
+      "porosity1"
+    ],
+    "fields": [
+      "U",
+      "epsilon",
+      "k",
+      "nut"
+    ],
+    "solvers": [
+      "simpleFoam"
+    ],
+    "log_patterns": [
+      "field contains patches not present in mesh: wall",
+      "fvOptions block porosity1 references missing cellZone: porousZone"
+    ],
+    "equation_families": [],
+    "matrix_types": [],
+    "mesh_features": [],
+    "physics_tags": [],
+    "mesh_conditions": [],
+    "task_tags": [],
+    "scope_level": null,
+    "hard_filters": {}
+  },
+  "policy": {
+    "skill_mode": "guidance",
+    "required_error_types": [
+      "fvoptions_missing_cell_zone"
+    ],
+    "required_tools": [
+      "read_openfoam_file",
+      "write_openfoam_file"
+    ],
+    "allowed_tools": [
+      "inspect_openfoam_dict",
+      "read_openfoam_file",
+      "validate_case_static",
+      "write_openfoam_file"
+    ],
+    "negative_conditions": [],
+    "avoid_when": [
+      "Do not delete or overwrite system/fvOptions if any other valid fvOptions blocks are present",
+      "Do not modify the file without first reading its content to confirm only the problematic block exists",
+      "The fvOptions file contains other active fvOptions that are needed",
+      "The user intent explicitly requires porosity or other fvOptions"
+    ],
+    "apply_when": [
+      "The system/fvOptions file contains only the problematic block (e.g., porosity1) that references a missing cell zone",
+      "No user requirement or case physics necessitate fvOptions"
+    ],
+    "fallback": {
+      "if_uncertain": "skip_or_ask",
+      "if_repair_fails": "continue_without_skill"
+    },
+    "automatic_adoption": null,
+    "scope": null,
+    "risk": null,
+    "mechanism": {
+      "name": "remove_unnecessary_fvOptions_missing_cellzone",
+      "summary": "When a static validation finds that an fvOptions block references a missing cell zone and the file contains no other valid options, replace the whole file with a minimal no-op fvOptions dictionary.",
+      "target_entries": [
+        "porosity1"
+      ],
+      "fields": [],
+      "solvers": [
+        "simpleFoam"
+      ],
+      "equation_families": [],
+      "matrix_types": [],
+      "mesh_features": [],
+      "error_types": [
+        "fvoptions_missing_cell_zone"
+      ],
+      "log_patterns": []
+    },
+    "required_evidence": [],
+    "anti_conditions": []
+  },
+  "preconditions": [],
+  "forbidden_actions": [
+    "Do not delete or overwrite system/fvOptions if any other valid fvOptions blocks are present",
+    "Do not modify the file without first reading its content to confirm only the problematic block exists",
+    "The fvOptions file contains other active fvOptions that are needed",
+    "The user intent explicitly requires porosity or other fvOptions"
+  ],
+  "tool_plan": [],
+  "validation_protocol": [
+    "After replacement, run validate_case_static to ensure no remaining fvOptions errors"
+  ],
+  "history": [
+    {
+      "type": "runtime_score_snapshot",
+      "score_after": 92.0,
+      "note": "Latest score used by the original setup retriever; bulky event history remains external."
+    }
+  ]
+}

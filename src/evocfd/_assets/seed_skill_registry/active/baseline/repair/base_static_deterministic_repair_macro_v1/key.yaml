@@ -1,0 +1,81 @@
+skill_id: base_static_deterministic_repair_macro_v1
+skill_type: repair
+retrieval:
+  error_types:
+  - static_validation_failed
+  - missing_initial_field_from_solver_entry
+  - missing_model_required_initial_fields
+  - thermophysical_energy_temperature_mismatch
+  - thermophysical_internal_energy_nonpositive
+  - absolute_pressure_nonpositive
+  - thermophysical_temperature_nonpositive
+  - function_object_sampled_object_missing
+  - control_dict_function_include_outside_functions
+  - control_dict_invalid_word_enum_value
+  - orphan_initial_field_file
+  - fvsolution_pressure_reference_missing
+  - fvsolution_pressure_control_scalar_invalid
+  - fvsolution_pressure_control_duplicate_entry
+  - turbulence_initial_field_nonpositive
+  - fvschemes_missing_turbulence_transport_div_scheme
+  - fvsolution_missing_turbulence_transport_solver
+  - mesh_boundary_startface_order
+  - fvoptions_missing_cell_zone
+  log_patterns: []
+  affected_files:
+  - system/controlDict
+  - system/fvSolution
+  - system/fvSchemes
+  - constant/fvOptions
+  - constant/thermophysicalProperties
+  - 0/p
+  - 0/T
+  - 0/e
+  - 0/k
+  - 0/epsilon
+  - 0/omega
+  - 0/nuTilda
+  - 0/cellToRegion
+  target_entries:
+  - functions
+  - solvers
+  - SIMPLE/pRefCell
+  - SIMPLE/pRefValue
+  - PIMPLE/pRefCell
+  - PIMPLE/pRefValue
+  - PISO/pRefCell
+  - PISO/pRefValue
+  - SIMPLE/pMin
+  - SIMPLE/pMax
+  - divSchemes
+  - wallDist
+  - writeControl
+  - initial_fields
+  fields:
+  - p
+  - T
+  - e
+  - k
+  - epsilon
+  - omega
+  - nuTilda
+  - alphat
+  - cellToRegion
+  solvers: []
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - static_validation
+  - deterministic_repair
+  - base_guideline
+  scope_level: universal
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: false
+negative_matches:
+  error_types: []
+  log_patterns: []

@@ -1,0 +1,30 @@
+skill_id: repair_repair_extra_brace_in_fvsolution_simple_0cf71a
+skill_type: repair
+retrieval:
+  error_types:
+  - dictionary_parse_error
+  - missing_fvsolution_entry
+  log_patterns:
+  - FOAM FATAL IO ERROR
+  - Found { but expected }
+  - Entry 'pRefValue' not found
+  affected_files:
+  - system/fvSolution
+  - system/fvSolution/SIMPLE
+  target_entries:
+  - SIMPLE
+  - solvers/pRefValue
+  fields:
+  - pRefValue
+  solvers:
+  - rhoSimpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - structural_dictionary_repair
+negative_matches:
+  error_types: []
+  log_patterns: []

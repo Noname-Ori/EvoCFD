@@ -1,0 +1,17 @@
+skill_id: base_static_deterministic_repair_macro_v1
+name: Base Static Deterministic Repair Macro V1
+skill_type: repair
+version: 1.0.0
+status: active
+created_at: '2026-07-17T00:00:00+00:00'
+updated_at: '2026-07-17T00:00:00+00:00'
+created_from:
+  source_type: human_seed_base_router
+  trace_ids: []
+owner: human_or_agent
+scope:
+  level: openfoam_static_contract
+  confidence: high
+  generalization_basis:
+  - Static validation findings encode deterministic preconditions.
+  - The router only dispatches allowlisted MCP tools.

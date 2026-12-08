@@ -1,0 +1,67 @@
+review_status: restrict
+review_required: false
+reviewers: []
+approval:
+  approved: true
+  approved_at: null
+  approved_by: null
+blocking_issues: []
+review_notes: []
+promotion_requirements:
+- replay_on_source_case_success
+- no_extra_protected_file_edits
+- cost_not_worse_than_no_candidate_replay
+promotion_decision:
+  status: pending
+  basis:
+  - type: candidate_extraction
+    method: skill_evolution_agent
+    agent_reason: The trace shows a successful setup of initial field files (0/U,
+      p, T, k, epsilon, nut, alphat, tracer0) adapted from a reference case to a new
+      mesh with different patch names. The agent used inspect_mesh_boundary, infer_patch_roles,
+      and write_openfoam_file to map old patches to new ones with appropriate boundary
+      condition types. This pattern is reusable for any compressible turbulent rhoSimpleFoam
+      setup whenever a reference case provides initial field templates.
+    segment_id: e2e-tmr-three-hard-2dcj-20260624-batch063:setup:0
+merged_candidates:
+- proposal_id: proposal-setup_setup_adapt_initial_fields_from_reference_22238f-44a59c30
+  candidate_skill_id: setup_setup_adapt_initial_fields_from_reference_22238f
+  similarity: 0.9090909090909091
+  source_trace_ids:
+  - e2e-tmr-three-hard-asj-20260624-batch063
+  created_at: '2026-06-24T06:57:40.063092+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_rhosimplefoam_normalize_pressure_controls_02dd1f-04570aee
+  candidate_skill_id: setup_setup_rhosimplefoam_normalize_pressure_controls_02dd1f
+  similarity: 0.8333333333333333
+  source_trace_ids:
+  - e2e-tmr-three-hard-atb-20260624-batch067
+  created_at: '2026-06-24T08:33:52.337756+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_adapt_boundary_fields_to_mesh_951871-50995131
+  candidate_skill_id: setup_setup_adapt_boundary_fields_to_mesh_951871
+  similarity: 0.8344988344988344
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dcj-20260624-batch068
+  created_at: '2026-06-24T08:40:35.668994+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_rhosimplefoam_fix_fvsolution_blocks_ab768c-33eec4e3
+  candidate_skill_id: setup_setup_rhosimplefoam_fix_fvsolution_blocks_ab768c
+  similarity: 0.9349206349206348
+  source_trace_ids:
+  - e2e-tmr-three-hard-asj-20260624-batch069
+  created_at: '2026-06-24T09:18:49.217675+00:00'
+  diagnostics: []
+- proposal_id: proposal-setup_setup_reconcile_initial_fields_to_mesh_6cf607-b4e633a8
+  candidate_skill_id: setup_setup_reconcile_initial_fields_to_mesh_6cf607
+  similarity: 0.7424242424242423
+  source_trace_ids:
+  - e2e-tmr-three-hard-2dcj-20260624-batch070
+  created_at: '2026-06-24T09:42:54.471400+00:00'
+  diagnostics: []
+maintenance:
+  latest:
+    action: restrict
+    score: 24
+    threshold: 25
+    created_at: '2026-06-24T11:29:32.660390+00:00'

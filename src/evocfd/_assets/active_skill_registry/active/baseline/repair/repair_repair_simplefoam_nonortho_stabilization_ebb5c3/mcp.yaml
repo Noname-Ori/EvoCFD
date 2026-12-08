@@ -1,0 +1,18 @@
+allowed_tools:
+- analyze_solver_log
+- run_openfoam_utility
+- summarize_check_mesh_log
+- set_limited_nonorthogonal_schemes
+- set_simple_numerical_stabilization
+- validate_case_static
+- run_openfoam_solver
+recommended_sequence:
+- set_simple_numerical_stabilization
+- set_limited_nonorthogonal_schemes
+- validate_case_static
+tool_constraints:
+  write_openfoam_file:
+    require_case_relative_path: true
+    forbidden_prefixes:
+    - constant/polyMesh/
+    - polyMesh/

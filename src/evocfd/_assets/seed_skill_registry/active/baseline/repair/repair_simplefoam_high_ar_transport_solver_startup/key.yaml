@@ -1,0 +1,47 @@
+skill_id: repair_simplefoam_high_ar_transport_solver_startup
+skill_type: repair
+retrieval:
+  error_types:
+  - floating_point_exception
+  - numerical_instability
+  log_patterns:
+  - 'smoothSolver:  Solving for Ux'
+  - 'smoothSolver:  Solving for k'
+  - 'smoothSolver:  Solving for epsilon'
+  - No Iterations 1000
+  - Foam::sigFpe::sigHandler
+  affected_files:
+  - system/fvSolution
+  - 0/U
+  - 0/k
+  - 0/epsilon
+  target_entries:
+  - solvers/U
+  - solvers/k
+  - solvers/epsilon
+  - relaxationFactors/equations/U
+  - relaxationFactors/equations/k
+  - relaxationFactors/equations/epsilon
+  fields:
+  - U
+  - k
+  - epsilon
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags: []
+  mesh_conditions: []
+  task_tags:
+  - numerical_stabilization
+  - transport_solver_fallback
+  - high_aspect_ratio_rans
+  scope_level: solver_family
+  hard_filters:
+    require_file_overlap: false
+    require_target_entry_overlap: false
+    require_solver_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

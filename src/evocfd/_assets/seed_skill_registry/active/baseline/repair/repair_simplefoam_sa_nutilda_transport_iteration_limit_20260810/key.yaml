@@ -1,0 +1,39 @@
+skill_id: repair_simplefoam_sa_nutilda_transport_iteration_limit_20260810
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  log_patterns:
+  - Solving for nuTilda
+  - No Iterations 1000
+  - solver_timeout_progressing
+  - transport_solver_iteration_limit
+  affected_files:
+  - system/fvSolution
+  - 0/nuTilda
+  target_entries:
+  - solvers/nuTilda
+  - relaxationFactors/equations/nuTilda
+  fields:
+  - nuTilda
+  solvers:
+  - simpleFoam
+  equation_families: []
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - SpalartAllmaras
+  - RAS
+  - turbulent
+  mesh_conditions: []
+  task_tags:
+  - numerical_stabilization
+  - transport_solver_fallback
+  - postprocess_repair_followup
+  scope_level: exact_signature
+  hard_filters:
+    require_solver_overlap: true
+    require_file_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []

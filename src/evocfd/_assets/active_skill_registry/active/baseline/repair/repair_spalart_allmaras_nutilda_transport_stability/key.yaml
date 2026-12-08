@@ -1,0 +1,52 @@
+skill_id: repair_spalart_allmaras_nutilda_transport_stability
+skill_type: repair
+retrieval:
+  error_types:
+  - numerical_instability
+  - floating_point_exception
+  - solver_numerical_instability
+  log_patterns:
+  - Solving for nuTilda
+  - bounding nuTilda
+  - SpalartAllmaras
+  - Foam::sigFpe::sigHandler
+  affected_files:
+  - system/fvSchemes
+  - system/fvSolution
+  - 0/nuTilda
+  - constant/turbulenceProperties
+  target_entries:
+  - divSchemes/div(phi,nuTilda)
+  - wallDist/method
+  - relaxationFactors/equations/nuTilda
+  - fvSolution/solvers/nuTilda
+  fields:
+  - nuTilda
+  - nut
+  solvers:
+  - simpleFoam
+  equation_families:
+  - SIMPLE
+  - RAS
+  - turbulence
+  matrix_types: []
+  mesh_features: []
+  physics_tags:
+  - SpalartAllmaras
+  - RAS
+  - turbulent
+  - incompressible
+  - wall_bounded
+  mesh_conditions: []
+  task_tags:
+  - numerical_stabilization
+  - nuTilda_transport
+  - SpalartAllmaras
+  scope_level: solver_family
+  hard_filters:
+    require_solver_overlap: true
+    require_file_overlap: true
+    require_target_entry_overlap: true
+negative_matches:
+  error_types: []
+  log_patterns: []
